@@ -1,6 +1,6 @@
 # Recap
 
-> Recap is an iPhone and iPad app that organizes the photos you already have into weekly recaps, city memories and themed collections. Categories, search and the assistant run on the device. There is no Recap account.
+> Recap is an iPhone and iPad app that organizes the photos you already have into weekly recaps, city memories and themed collections. Organizing, search and the assistant run on the device. There is no Recap account.
 
 App Store name: Recap – Your Weekly Photos (Chinese: Recap - 相册整理与回顾). Subtitle: Organize, Explore, Share (Chinese: 整理，发现，美化).
 
@@ -8,12 +8,14 @@ The website is published at https://www.recapmoments.app/ (English) and https://
 
 ## Features
 
-- Weekly recaps: every week gets a card of its own, newest first.
+- Weekly recaps: every week gets a card of its own, newest first. Tap the title to revisit the same week in any past year, free.
 - Place Memories: photos with location are gathered by city.
-- Smart Categories: pets, flowers, the sea, sunsets and similar themes, recognized on the device.
+- Memories: pick a theme such as pets, sunsets or the sea; Recap gathers new matches and turns past weeks into memory cards. Recognition runs on the device.
+- Rewind (Chinese: 快闪视频): turn a week of photos into a fast-cut video ending in an archive grid, ready to save or share.
+- Instant prints & sharing: four paper styles (Even Border, instax Mini, instax Square, instax Wide), custom paper tint, toggleable watermarks, and direct sharing to Instagram Stories, Threads and X.
 - Clean up: similar shots are grouped so you can keep the best of each set.
 - Recap Assistant: describe what you are looking for in a few words. It needs an Apple Intelligence device on iOS 26 or later, with Apple Intelligence turned on; it is not available yet on devices sold in mainland China. You can still search photos with Siri.
-- Shuffle Mode, Live Photo sharing, this week two or more years back, and more share templates are part of Absolute.
+- Memories, Drift (Chinese: 漂流模式 — floating depth, falling prints and flipping tiles), Live Photo sharing and more share templates are part of Absolute.
 
 ## Scope
 
@@ -29,8 +31,8 @@ The website is published at https://www.recapmoments.app/ (English) and https://
 
 ## Pricing
 
-- Free: weekly recaps, Place Memories, Smart Categories and share cards. No payment details needed.
-- Absolute yearly or lifetime: more Smart Categories, Shuffle Mode, Live Photo sharing, this week two or more years back, and more share templates.
+- Free: weekly recaps, this week in past years, Place Memories, Rewind and share cards. No payment details needed.
+- Absolute yearly or lifetime: Memories, Drift, Live Photo sharing and more share templates.
 - Current prices are listed on the [homepage](https://www.recapmoments.app/#pricing): US App Store $0 / $9.99 per year / $19.99 lifetime; Chinese App Store ¥0 / ¥68 per year / ¥128 lifetime. Other regions follow local App Store pricing. Monthly is not offered on this site.
 
 ## Docs

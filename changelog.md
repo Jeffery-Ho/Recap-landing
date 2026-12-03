@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-03
+
+- 「每周回顾」卡片的中英文录屏与封面使用本地演示图库重新采集，展示从图库打开第 48 周再返回。通过 `npm run build` 与 `npm run verify`。
+
+- 配合 App 最新功能更新，全面对齐 Rewind、Drift、Share、相纸与往年同周免费（中英文同步）：
+  - **Rewind / 快闪视频**：中文统一本地化为「快闪视频」（英文保留 `Rewind`）；`scenes/RewindScene.astro` 对齐 App 的 `RecapOnboardingRewindPage`（满幅封面「快闪视频 · 第 48 周」→ 满幅快闪照片与底部「星期 · 时刻」→ 3×3 圆角拼图逐格淡入 → 末尾黑场过渡，去掉旧的上下黑边、文件夹图标、分享按钮与底部比例胶囊）。
+  - **Drift / 漂流模式**：中文恢复「漂流模式」（英文保留 `Drift`），底部信息栏、正文、定价、FAQ 与照片来源说明同步；正文涵盖景深漂浮、相纸落桌、方块轮换三种照片流样式。
+  - **相纸（拍立得）**：对齐 App 最新的四种相纸规格（四周等宽 4:5、instax Mini 2:3、instax Square 1:1、instax Wide 25:14，移除旧 Polaroid Classic）；`PolaroidEditor.astro` 与 `interactive.ts` 新增四种规格的实时比例切换。
+  - **Share（分享）**：`Share.astro` 模板卡移除过时的 Polaroid 与「更多模板即将推出」文案，更新为默认卡片 + 四周等宽 + instax Mini 的真实比例组合，并补充四种相纸与可开关水印说明。
+  - **往年同周免费与全站文案精简**：整理章节「每周回顾」补充点按标题翻看任意往年同周；收紧全站功能卡片、定价列表与 FAQ 里的多余技术/规格细节，保持平实简短；定价与 FAQ 同步对齐往年同周免费与 Absolute 四项权益，`public/llms.txt`、`docs/asset-sources.md` 同步。
+- 验证：`npx astro check`（0 错误、0 警告）、`npm run build`（13 页构建完成）与 `npm run verify`（12 静态路由、362 内部链接、SEO、图片唯一性与 FAQ 校验）全部通过；未在真机/浏览器中做视觉交互复测。
+
 ## 2026-11-25
 
 - 站点地图 `lastmod` 由 2026-11-23 更新为 2026-11-25（`astro.config.mjs` 与 `src/data/seo.ts` 两处常量）；robots.txt 内容已是最新（站点地图地址、llms 链接、AI 爬虫放行），未改。

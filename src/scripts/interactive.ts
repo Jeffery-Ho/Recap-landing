@@ -122,9 +122,8 @@ for (const scene of document.querySelectorAll<HTMLElement>('[data-places-scene]'
   }, { threshold: 0.4 }).observe(scene);
 }
 
-// Shuffle Mode demo: the CSS loop (turn, lay out, controls, scrolling wall, turn back) runs only while the phone is
-// on screen, from its first frame each time.
-for (const demo of document.querySelectorAll<HTMLElement>('[data-shuffle]')) {
+// Drift and Rewind demos: each CSS loop runs only while it is on screen, from its first frame each time.
+for (const demo of document.querySelectorAll<HTMLElement>('[data-shuffle], [data-rewind]')) {
   if (reduceMotion.matches) break;
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting && !demo.classList.contains('is-playing')) {
@@ -144,14 +143,35 @@ for (const stage of document.querySelectorAll<HTMLElement>('[data-live-share]'))
   }, { threshold: 0.4 }).observe(stage);
 }
 
-// Instant print editor: paper color and flip; the caption types itself, a few lines in turn, while on screen.
+// Instant print editor: paper style, paper color and flip; the caption types itself, a few lines in turn, while on screen.
 for (const editor of document.querySelectorAll<HTMLElement>('[data-print]')) {
   const card = editor.querySelector<HTMLElement>('[data-print-card]');
   const caption = editor.querySelector<HTMLElement>('[data-print-caption]');
   const flip = editor.querySelector<HTMLButtonElement>('[data-print-flip]');
   const swatches = [...editor.querySelectorAll<HTMLButtonElement>('[data-print-color]')];
+  const variants = [...editor.querySelectorAll<HTMLButtonElement>('[data-print-variant]')];
   if (!card || !caption || !flip) continue;
   editor.classList.add('is-ready');
+  const pickVariant = (button: HTMLButtonElement) => {
+    variants.forEach((other) => {
+      other.setAttribute('aria-checked', String(other === button));
+      other.tabIndex = other === button ? 0 : -1;
+    });
+    card.dataset.variant = button.dataset.printVariant ?? 'even';
+  };
+  variants.forEach((button, i) => {
+    button.tabIndex = i === 0 ? 0 : -1;
+    button.addEventListener('click', () => pickVariant(button));
+    button.addEventListener('keydown', (event) => {
+      const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+      const back = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+      if (!forward && !back) return;
+      event.preventDefault();
+      const next = variants[(i + (forward ? 1 : -1) + variants.length) % variants.length];
+      pickVariant(next);
+      next.focus();
+    });
+  });
   const pick = (swatch: HTMLButtonElement) => {
     swatches.forEach((other) => {
       other.setAttribute('aria-checked', String(other === swatch));

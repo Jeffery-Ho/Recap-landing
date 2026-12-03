@@ -1,30 +1,40 @@
 ---
-// Shuffle Mode, built in CSS on a real iPhone Air bezel: the phone shows Recap's Home (a simulator capture of the latest build, iPhone 18 Pro Max scaled to the Air screen), the
-// Shuffle Mode button is tapped, the phone turns sideways and photos lay themselves out in the app's staggered grid,
-// the controls show and fade, and for about 20 seconds the photo columns scroll upward at an even pace, as Shuffle
-// Mode plays, then the phone turns back. One 24-second loop, played only while on screen (interactive.ts adds .is-playing). Without JavaScript, or under reduced motion, it rests on the
-// sideways frame with the first set of photos.
+// Drift, built in CSS on a real iPhone Air bezel: the phone shows Recap's Home (a simulator capture of the latest build, iPhone 18 Pro Max scaled to the Air screen), the
+// Drift button is tapped, the phone turns sideways and photos float up in the default depth style: far photos small, soft
+// and slow, near ones large and quick, on a dark field. The info bar shows, then tucks away while photos move, and the phone
+// turns back. One 24-second loop, played only while on screen (interactive.ts adds .is-playing). Without JavaScript, or under
+// reduced motion, it rests on the sideways frame with the photos in place.
 import { Image } from 'astro:assets';
 import bezel from '../assets/mockups/air-frame.png';
 import homeZh from '../assets/mockups/air-home-v2-zh.png';
 import homeEn from '../assets/mockups/air-home-v2-en.png';
 import { slot } from '../data/photos';
 import type { Locale } from '../data/site';
-interface Props { locale: Locale; label: string; change: string; }
-const { locale, label, change } = Astro.props;
+interface Props { locale: Locale; title: string; range: string; }
+const { locale, title, range } = Astro.props;
 const photos = slot('shuffle');
-// Five columns that each scroll up at their own steady pace, as Shuffle Mode plays; every column is repeated once so
-// the loop is seamless. Tile heights vary like the app's masonry.
-const columnCount = 5;
-// Three tiles per column keep each track taller than the screen. When the pool is short of 15, the pool wraps and the
-// repeats are marked as loop copies, like the second pass of every column.
-const perColumn = 3;
-const columns = Array.from({ length: columnCount }, (_, c) => Array.from({ length: perColumn }, (_, k) => {
-  const i = k * columnCount + c;
-  return { photo: photos[i % photos.length], repeat: i >= photos.length };
-}));
-const ratios = [1.25, 0.8, 1, 1.33, 0.75];
-// The Shuffle Mode button on each capture, as a share of the screen.
+// Three depth layers, as in the app: width (share of the landscape screen), rise time and softness. A negative delay spreads
+// each photo through its rise, so the field is full from the first frame; a near photo starts in the middle.
+const layers = {
+  far: { width: 13, duration: 30, blur: 2.2, opacity: .45 },
+  middle: { width: 19, duration: 19, blur: .6, opacity: .82 },
+  near: { width: 27, duration: 12, blur: 0, opacity: 1 },
+} as const;
+const floaters = [
+  { layer: 'far', x: 10, ratio: 1.25, phase: .1 },
+  { layer: 'far', x: 37, ratio: .75, phase: .62 },
+  { layer: 'far', x: 63, ratio: 1.25, phase: .3 },
+  { layer: 'far', x: 90, ratio: 1, phase: .8 },
+  { layer: 'far', x: 77, ratio: .75, phase: .02 },
+  { layer: 'middle', x: 20, ratio: 1.33, phase: .45 },
+  { layer: 'middle', x: 50, ratio: .75, phase: .05 },
+  { layer: 'middle', x: 82, ratio: 1.25, phase: .55 },
+  { layer: 'middle', x: 33, ratio: 1, phase: .92 },
+  { layer: 'near', x: 50, ratio: 1.25, phase: .5 },
+  { layer: 'near', x: 17, ratio: .75, phase: .9 },
+  { layer: 'near', x: 84, ratio: 1, phase: .15 },
+] as const;
+// The Drift button on each capture, as a share of the screen.
 const tap = locale === 'zh' ? { x: 83.3, y: 8.7 } : { x: 79.5, y: 8.7 };
 ---
 <div class="shuffle-demo" data-shuffle aria-hidden="true">
@@ -33,23 +43,24 @@ const tap = locale === 'zh' ? { x: 83.3, y: 8.7 } : { x: 79.5, y: 8.7 };
       <Image class="shuffle-home" src={locale === 'zh' ? homeZh : homeEn} alt="" widths={[320, 640]} sizes="220px" format="webp" loading="lazy" />
       <span class="shuffle-tap" style={`--x:${tap.x}%;--y:${tap.y}%`}></span>
       <div class="shuffle-land">
-        <div class="shuffle-cols">
-          {columns.map((column, c) => (
-            <div class="shuffle-col" style={`--c:${c}`}>
-              <div class="shuffle-track">
-                {[false, true].map((copy) => column.map(({ photo, repeat }, k) => (
-                  <div class="shuffle-tile" style={`--h:${ratios[(c + k) % ratios.length]}`}>
-                    <Image src={photo} alt="" widths={[240, 480]} sizes="140px" format="webp" loading="lazy" data-loop-copy={copy || repeat ? '' : undefined} />
-                  </div>
-                )))}
+        <div class="drift-field">
+          {floaters.map((f, i) => {
+            const layer = layers[f.layer];
+            return (
+              <div class={`drift-photo drift-photo--${f.layer}`}
+                style={`--x:${f.x};--w:${layer.width};--r:${f.ratio};--d:${layer.duration}s;--p:${f.phase};--o:${(f.phase * layer.duration).toFixed(2)}s;--b:${layer.blur}px;--a:${layer.opacity}`}>
+                <Image src={photos[i % photos.length]} alt="" widths={[240, 480]} sizes="140px" format="webp" loading="lazy" />
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         <div class="shuffle-bar">
-          <span>{label}<svg viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" /></svg></span>
-          <svg class="shuffle-pause" viewBox="0 0 12 12"><rect x="3" y="2.5" width="2" height="7" rx=".6" /><rect x="7" y="2.5" width="2" height="7" rx=".6" /></svg>
-          <span><svg viewBox="0 0 16 16"><path d="M2 4.5h2.5c1.4 0 2.3.6 3 1.7l1 1.6c.7 1.1 1.6 1.7 3 1.7H14M2 11.5h2.5c1.4 0 2.3-.6 3-1.7M10.5 6.2c.7-1.1 1.6-1.7 3-1.7H14M12.5 2.8 14 4.5l-1.5 1.7M12.5 9.8l1.5 1.7-1.5 1.7" /></svg>{change}</span>
+          <span class="drift-name"><strong>{title}</strong><small>{range}<svg viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" /></svg></small></span>
+          <span class="drift-buttons">
+            <i><svg viewBox="0 0 16 16"><path d="M3 6.5 8 4l5 2.5L8 9 3 6.5ZM3 9.5 8 12l5-2.5" /></svg></i>
+            <i><svg class="shuffle-pause" viewBox="0 0 12 12"><rect x="3" y="2.5" width="2" height="7" rx=".6" /><rect x="7" y="2.5" width="2" height="7" rx=".6" /></svg></i>
+            <i><svg viewBox="0 0 16 16"><path d="M12.5 6A5 5 0 0 0 3.6 5.2M3.5 10a5 5 0 0 0 8.9.8M12.8 3v3h-3M3.2 13v-3h3" /></svg></i>
+          </span>
         </div>
       </div>
     </div>

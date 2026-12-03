@@ -1,0 +1,90 @@
+---
+// Rewind, matching the app's RecapOnboardingRewindPage: a dark 9:16 player with a full-bleed cover ("Rewind · Week 48"),
+// hard-cut full-bleed flash photos with weekday and time, then a clean 3×3 rounded photo grid whose tiles reveal in order,
+// dipping to black at the end of the loop. Plays only while on screen (interactive.ts adds .is-playing to [data-rewind]);
+// without JavaScript, or under reduced motion, it rests on the archive grid.
+import { Image } from 'astro:assets';
+import { slot } from '../../data/photos';
+interface Props {
+  copy: { tag: string; week: string; moments: readonly string[] };
+}
+const { copy } = Astro.props;
+const photos = slot('rewind');
+const cover = photos[1] ?? photos[0];
+const flash = [photos[0], ...photos.slice(2, 1 + copy.moments.length)];
+
+const coverTime = 1.4;
+const beat = 0.5;
+const archiveStart = coverTime + beat * flash.length;
+const archiveDuration = 4.4;
+const fadeDuration = 0.4;
+const period = archiveStart + archiveDuration;
+const pct = (seconds: number) => `${((seconds / period) * 100).toFixed(2)}%`;
+const just = (seconds: number) => `${((seconds / period) * 100 + 0.01).toFixed(2)}%`;
+
+const show = (name: string, from: number, to: number) => from === 0
+  ? `@keyframes ${name} { 0%, ${pct(to)} { opacity: 1; } ${just(to)}, 100% { opacity: 0; } }`
+  : `@keyframes ${name} { 0%, ${pct(from)} { opacity: 0; } ${just(from)}, ${pct(to)} { opacity: 1; } ${just(to)}, 100% { opacity: 0; } }`;
+const fill = (name: string, from: number, to: number) =>
+  `@keyframes ${name} { 0%, ${pct(from)} { transform: scaleX(0); } ${pct(to)}, 100% { transform: scaleX(1); } }`;
+
+const segments = [
+  [0, coverTime],
+  ...flash.map((_, i) => [coverTime + beat * i, coverTime + beat * (i + 1)]),
+  [archiveStart, archiveStart + 0.01],
+];
+const cellReveal = (i: number) => {
+  const start = archiveStart + archiveDuration * 0.02 * i;
+  const end = start + archiveDuration * 0.06;
+  return `@keyframes rw-cell-${i} { 0%, ${pct(start)} { opacity: 0; } ${pct(end)}, 100% { opacity: 1; } }`;
+};
+const css = [
+  show('rw-cover', 0, coverTime),
+  ...flash.map((_, i) => show(`rw-flash-${i}`, coverTime + beat * i, coverTime + beat * (i + 1))),
+  `@keyframes rw-archive { 0%, ${pct(archiveStart)} { opacity: 0; } ${just(archiveStart)}, 100% { opacity: 1; } }`,
+  ...photos.map((_, i) => cellReveal(i)),
+  `@keyframes rw-fade { 0%, ${pct(period - fadeDuration)} { opacity: 0; } 100% { opacity: 1; } }`,
+  ...segments.map(([from, to], i) => fill(`rw-seg-${i}`, from, to)),
+  `.rewind-demo.is-playing .rewind-cover { animation: rw-cover ${period}s linear infinite; }`,
+  ...flash.map((_, i) => `.rewind-demo.is-playing .rewind-flash:nth-of-type(${i + 1}) { animation: rw-flash-${i} ${period}s linear infinite; }`),
+  `.rewind-demo.is-playing .rewind-archive { animation: rw-archive ${period}s linear infinite; }`,
+  ...photos.map((_, i) => `.rewind-demo.is-playing .rewind-cell:nth-child(${i + 1}) { animation: rw-cell-${i} ${period}s linear infinite; }`),
+  `.rewind-demo.is-playing .rewind-fade { animation: rw-fade ${period}s linear infinite; }`,
+  ...segments.map((_, i) => `.rewind-demo.is-playing .rewind-seg:nth-child(${i + 1}) > i { animation: rw-seg-${i} ${period}s linear infinite; }`),
+].join('\n');
+---
+<div class="rewind-demo" data-rewind aria-hidden="true">
+  <div class="rewind-screen">
+    <div class="rewind-cover">
+      <Image class="rewind-photo" src={cover} alt="" widths={[360, 720]} sizes="240px" format="webp" loading="lazy" />
+      <div class="rewind-cover-meta">
+        <span>{copy.tag}</span>
+        <strong>{copy.week}</strong>
+      </div>
+    </div>
+    {flash.map((photo, i) => (
+      <div class="rewind-flash">
+        <Image class="rewind-photo" src={photo} alt="" widths={[360, 720]} sizes="240px" format="webp" loading="lazy" />
+        <p>{copy.moments[i]}</p>
+      </div>
+    ))}
+    <div class="rewind-archive">
+      <div class="rewind-archive-head">
+        <span>{copy.tag}</span>
+        <strong>{copy.week}</strong>
+      </div>
+      <div class="rewind-grid">
+        {photos.map((photo) => (
+          <div class="rewind-cell">
+            <Image src={photo} alt="" widths={[120, 240]} sizes="70px" format="webp" loading="lazy" data-loop-copy="" />
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="rewind-bar">
+      {segments.map(() => <span class="rewind-seg"><i></i></span>)}
+    </div>
+    <div class="rewind-fade"></div>
+  </div>
+</div>
+<style is:global set:html={css}></style>

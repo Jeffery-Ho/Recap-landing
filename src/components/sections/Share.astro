@@ -80,7 +80,7 @@ const xPath = 'M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1
             </figcaption>
           </figure>
           {s.templates.items.map((item, i) => (
-            <figure class:list={['app-print template', i === 0 ? 'app-print--polaroid' : 'app-print--instax']}><div class="print-front">
+            <figure class:list={['app-print template', i === 0 ? 'app-print--even' : 'app-print--mini']}><div class="print-front">
               <div class="print-photo"><Image src={templatePhotos[i + 1]} alt="" widths={[240, 480]} sizes="(max-width: 860px) 36vw, 180px" format="webp" loading="lazy" /></div>
               <figcaption class="print-row"><span class="print-caption">{item.place}<small>{item.date}</small></span><span class="print-brand">Recap<img src={withBase('/app-icon.png')} width="42" height="42" alt="" loading="lazy" /></span></figcaption>
             </div></figure>

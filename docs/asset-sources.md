@@ -9,9 +9,9 @@
 | `public/app-icon.png` | `Recap/Assets.xcassets/AppIconFish.appiconset/AppIconFishDefault.png` | 当前项目配置使用的主图标 |
 | `src/assets/mockups/duo-open-{zh,en}.png` | iPhone Duo 模拟器展开内屏（2853×2007）截图，合成进官方外框 `iPhone Duo - Star White - Inner Open Landscape.png` | Recap `mock` 分支 Debug 构建，2026-11-07 采集，状态栏 9:41；中文以已付费身份重拍，英文仅将随机模式按钮的锁替换为星形图标 |
 | `src/assets/mockups/hero-duo-gallery-v3-{zh,en}[-dark].png` | 首屏双手横握图：App 随机模式引导页素材 `OnboardingRandomHandTrailing`（右手，镜像后兼作左手）与 `OnboardingRandomBezelLeading/Trailing`（两半展开机身），按 `RecapOnboardingRandomPage.swift` 的坐标 4 倍合成；屏幕为 iPhone Duo 模拟器展开横屏内屏（2853×2007）的图库第 42 周截图（顶部封面取老街一帧，头像为空头像占位）（`-recap-testing-pro-entitlement`，已付费、未充电，深色版用 `simctl ui appearance dark`） | Recap `mock` 分支 Debug 构建，2026-11-08 采集 |
-| `src/assets/mockups/air-home-v2-{zh,en}.png` | 随机模式演示里的主页：iPhone Air 模拟器（iOS 27.0，1260×2736）新版主页截图（地点回顾双列卡片），`-recap-photo-library-provider unsplash-lite -recap-website-photos -recap-testing-pro-entitlement`，先用 `scripts/photos/load-simulator.mjs` 装入官网照片集；状态栏 9:41 满电未充电。App 当前 fixture 不带人像头像，头像圆形区域从上一版截图原位贴回 | Recap `hos-mbp14`（9ce1ec6b）Debug 构建，2026-11-15 在临时 Air 模拟器采集，采集后模拟器已删除；中英文各一张 |
+| `src/assets/mockups/air-home-v2-{zh,en}.png` | 漂流模式 / Drift 演示里的主页：iPhone Air 模拟器（iOS 27.0，1260×2736）新版主页截图（地点回顾双列卡片），`-recap-photo-library-provider unsplash-lite -recap-website-photos -recap-testing-pro-entitlement`，先用 `scripts/photos/load-simulator.mjs` 装入官网照片集；状态栏 9:41 满电未充电。App 当前 fixture 不带人像头像，头像圆形区域从上一版截图原位贴回 | Recap `hos-mbp14`（9ce1ec6b）Debug 构建，2026-11-15 在临时 Air 模拟器采集，采集后模拟器已删除；中英文各一张 |
 | `src/assets/mockups/air-frame.png` | Apple Design Resources 的 iPhone Air Cloud White 竖屏外框（屏幕区 60,72 起 1260×2736） | 用于“本周”录屏，CSS 叠加 |
-| `public/onboarding/week-{zh,en}.{mp4,jpg}` | iPhone Air 模拟器“本周”流程录屏，剪去静止段后 630 宽 H.264 | `mock` 分支构建，`-recap-website-photos` 演示数据 |
+| `public/onboarding/week-{zh,en}.{mp4,jpg}` | iPhone 模拟器从图库打开第 48 周再返回的录屏及首帧封面，630×1368、25 fps、H.264 | 2026-12-03，Recap 1.0.2 (267)，本地演示图库，中英文各一版 |
 
 首屏两台设备的演示数据（2026-11-07 采集）：用 Recap 仓库 `mock` 分支的官网截图模式 `-recap-website-photos`（`WebsiteScreenshotFixture`）启动，本周为 18 张 Retro 风格、不露人脸的无分类生活照，42 张分类照片整体前移一周（均为内置 onboarding 照片），城市归入京都、镰仓、河口湖并指定封面，智能分类解锁，跳过引导页；步骤见 Recap 仓库 `Recap/Doc/App Store Screenshot Capture.md`。Duo 用本机已展开的模拟器采集，采集前备份 App 与数据、采集后装回原构建并恢复；Air 使用临时模拟器，采集后已删除。
 | `src/assets/library/strip/remote-*.jpg` | App 演示图库（`UnsplashMockPhotoLibraryProvider.swift` 中的 Unsplash 链接），长边缩至 900px | 功能区照片条：本周区块的第 44、43 周，地点区块的雷克雅未克，以及部分智能分类 |
@@ -55,6 +55,8 @@
 ## 引导页录屏
 
 `public/onboarding/{random,live-zh,live-en,past}.{mp4,jpg}`：在临时 iPhone Air 模拟器上安装 Recap `mock` 分支 Debug 构建，以 `-recap-website-photos` 启动，从设置的“回顾使用介绍”进入引导页，用 `xcrun simctl io recordVideo` 录屏（2026-11-07）。每段截取一个完整动画周期（随机模式 14 秒、Live Photo 8 秒、往年同周 12 秒），逐帧找出与底色不同的像素，按动画内容的外接框（含阴影）裁剪，再在 RGB 下用同色补成正方形（随机模式顶部的返回、关闭按钮用底色盖掉），输出随机模式 960px、其余 720px 的 30fps H.264；封面帧取自循环内。网页容器同为 1:1，视频铺满容器，底色设为浏览器实际渲染的 `#f2f0ee`。照片均为 App 内置的引导页照片。临时模拟器录完已删除。
+
+2026-12-03：往年同周改为免费后，官网「发现」章节的往年同周录屏换成 CSS 绘制的 Rewind 演示（`src/components/scenes/RewindScene.astro`，照片为 `manifest.json` 的 `rewind` 组），`past.{mp4,jpg}` 已删除。
 
 ## 统一照片素材库（2026-11-12）
 

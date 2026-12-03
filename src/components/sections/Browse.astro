@@ -1,11 +1,11 @@
 ---
 // Chapter 02, browsing: a centred two-part title, then the same slide gallery as chapter 01 (motion.ts drives every
-// [data-feature-gallery]). Shuffle Mode is a CSS demo on a real iPhone bezel (tap the button, turn sideways, photos lay out), the instant print is editable in the page,
-// and this week in past years plays the onboarding recording.
+// [data-feature-gallery]). Drift is a CSS demo on a real iPhone bezel (tap the button, turn sideways, photos float up in depth),
+// the instant print is editable in the page, and Rewind plays a week as the app's player and archive grid.
 import ChapterHeader from '../ChapterHeader.astro';
 import ShuffleFrame from '../ShuffleFrame.astro';
 import PolaroidEditor from '../PolaroidEditor.astro';
-import OnboardingVideo from '../OnboardingVideo.astro';
+import RewindScene from '../scenes/RewindScene.astro';
 import { copy, type Locale } from '../../data/site';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
@@ -28,9 +28,9 @@ const b = t.browse;
             {item.absolute && <p class="browse-note">{b.absolute}</p>}
           </div>
           <div class={`feature-slide-visual browse-visual--${item.id}`}>
-            {item.id === 'random' && <ShuffleFrame locale={locale} label={b.shuffleBar.label} change={b.shuffleBar.change} />}
+            {item.id === 'random' && <ShuffleFrame locale={locale} title={b.driftBar.title} range={b.driftBar.range} />}
             {item.id === 'print' && <PolaroidEditor copy={b.print} />}
-            {item.id === 'past' && <div class="browse-video video-frame"><OnboardingVideo name="past" /></div>}
+            {item.id === 'rewind' && <RewindScene copy={b.rewind} />}
           </div>
         </article>
       ))}

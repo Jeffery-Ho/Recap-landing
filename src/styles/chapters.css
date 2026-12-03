@@ -55,10 +55,8 @@
 /* Chapter 02, Browse: the same slide gallery as chapter 01. */
 .browse-note { margin-top: 18px; color: var(--subtle); font-size: 13px; }
 .browse-video { width: min(440px, 100%); aspect-ratio: 1; border-radius: 0; background: transparent; }
-/* The past-weeks recording has a #f2f0ee ground baked in; the slide visual takes the same color so no inner card shows. */
-.feature-slide-visual.browse-visual--past { background: #f2f0ee; }
 
-/* Shuffle Mode demo on the iPhone Air bezel (screen inset matches .week-phone). The resting state is the sideways
+/* Drift demo on the iPhone Air bezel (screen inset matches .week-phone). The resting state is the sideways
    frame; .is-playing runs one 24 s loop: Home, tap, turn sideways, the photos already scrolling, controls show and fade, the
    photo columns scroll upward at an even pace, turn back. */
 .shuffle-demo { --t: 24s; position: relative; width: 100%; height: 100%; min-height: 320px; container-type: size; }
@@ -68,23 +66,30 @@
 .shuffle-home { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .shuffle-tap { position: absolute; left: var(--x); top: var(--y); width: 16cqw; aspect-ratio: 1; border-radius: 50%; background: rgb(28 27 26 / .2); transform: translate(-50%, -50%) scale(.3); opacity: 0; }
 /* The sideways screen: laid out landscape, turned 90° inside the portrait screen so the turned phone shows it upright. */
-.shuffle-land { position: absolute; left: 50%; top: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); padding: 0 3cqw; overflow: hidden; background: #f3f1ee; }
-.shuffle-cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2cqw; height: 100%; }
-.shuffle-col { overflow: hidden; }
-.shuffle-track { display: flex; flex-direction: column; gap: 2cqw; }
-.shuffle-tile { position: relative; flex: none; aspect-ratio: 1 / var(--h); overflow: hidden; border-radius: 3cqw; background: #e6e3de; }
-.shuffle-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.shuffle-bar { position: absolute; left: 50%; bottom: 7cqw; display: flex; align-items: center; gap: 4.5cqw; padding: 2.4cqw 6cqw; border-radius: 999px; background: rgb(250 249 247 / .9); box-shadow: 0 4px 16px -6px rgb(0 0 0 / .25); color: #1c1b1a; font-size: max(7px, 3.6cqw); font-weight: 600; white-space: nowrap; transform: translateX(-50%); opacity: 0; }
-.shuffle-bar span { display: inline-flex; align-items: center; gap: 1.2cqw; }
+.shuffle-land { position: absolute; left: 50%; top: 50%; width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg); overflow: hidden; background: radial-gradient(ellipse at center, #23272a, #0e1012 70%); }
+/* Depth float: each photo rises from below the screen to above it; the resting frame places it at its phase. */
+.drift-field { position: absolute; inset: 0; }
+.drift-photo { position: absolute; left: calc(var(--x) * 1%); top: 100%; width: calc(var(--w) * 1cqh); aspect-ratio: 1 / var(--r); overflow: hidden; border-radius: .6cqh; filter: blur(var(--b)); opacity: var(--a); transform: translate(-50%, calc(var(--p) * (-100cqw - 100%))); }
+.drift-photo img { width: 100%; height: 100%; object-fit: cover; }
+.drift-photo--far { z-index: 1; }
+.drift-photo--middle { z-index: 2; }
+.drift-photo--near { z-index: 3; box-shadow: 0 1.6cqw 4cqw rgb(0 0 0 / .45); }
+.shuffle-bar { position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 4cqw; padding: 8cqw 4cqh 3.4cqw; background: linear-gradient(transparent, rgb(14 16 18 / .9)); color: #fff; font-size: max(7px, 3.2cqw); white-space: nowrap; opacity: 0; }
+.drift-name { display: flex; flex-direction: column; gap: .6cqw; }
+.drift-name strong { font-family: var(--font-serif); font-size: max(8px, 4.6cqw); font-weight: 600; }
+.drift-name small { display: inline-flex; align-items: center; gap: 1cqw; font-size: max(6px, 3cqw); opacity: .72; }
+.drift-buttons { display: flex; gap: 2cqw; }
+.drift-buttons i { display: grid; place-items: center; width: 7.4cqw; height: 7.4cqw; border-radius: 50%; background: rgb(255 255 255 / .16); }
 .shuffle-bar svg { width: 3.6cqw; height: 3.6cqw; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-.shuffle-bar .shuffle-pause { fill: currentColor; stroke: none; width: 4cqw; height: 4cqw; }
+.shuffle-bar .shuffle-pause { fill: currentColor; stroke: none; }
 
 .shuffle-demo.is-playing .shuffle-device { animation: shuffle-turn var(--t) linear infinite; }
 .shuffle-demo.is-playing .shuffle-home { animation: shuffle-home var(--t) linear infinite; }
 .shuffle-demo.is-playing .shuffle-tap { animation: shuffle-tap var(--t) linear infinite; }
 .shuffle-demo.is-playing .shuffle-land { animation: shuffle-land var(--t) linear infinite; }
-.shuffle-demo.is-playing .shuffle-track { animation: shuffle-scroll calc(26s + var(--c) * 3s) linear infinite; animation-delay: calc(var(--c) * -4s); }
 .shuffle-demo.is-playing .shuffle-bar { animation: shuffle-bar var(--t) linear infinite; }
+.shuffle-demo.is-playing .drift-photo { animation: drift-rise var(--d) linear infinite; animation-delay: calc(var(--o) * -1); }
+@keyframes drift-rise { from { transform: translate(-50%, 0); } to { transform: translate(-50%, calc(-100cqw - 100%)); } }
 @keyframes shuffle-turn {
   0%, 7.5% { transform: translate(-50%, -50%) rotate(0deg); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
   12%, 93% { transform: translate(-50%, -50%) rotate(-90deg); animation-timing-function: cubic-bezier(.6, 0, .2, 1); }
@@ -97,20 +102,33 @@
   7%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4); }
 }
 @keyframes shuffle-land { 0%, 7% { opacity: 0; } 8.5%, 94% { opacity: 1; } 96%, 100% { opacity: 0; } }
-@keyframes shuffle-scroll { from { transform: translateY(0); } to { transform: translateY(calc(-50% - 1cqw)); } }
 @keyframes shuffle-bar { 0%, 14% { opacity: 0; } 16%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .shuffle-demo .shuffle-device, .shuffle-demo .shuffle-track, .shuffle-demo .shuffle-bar { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .shuffle-demo .shuffle-device, .shuffle-demo .drift-photo, .shuffle-demo .shuffle-bar { animation: none !important; } }
 
 
-/* Instant print editor: swatches, caption and flip. The card flips in 3D; the back carries date, place and signature. */
-.print-editor { display: grid; justify-items: center; gap: 28px; width: 100%; }
-/* The print follows Recap's instax Mini paper on the app's 344pt reference: everything is sized in cqw of the card. */
-.print-stage { perspective: 1400px; width: min(250px, 62%); }
-.print-card, .app-print { --paper: #ffffff; --ink: #3d3d3b; --brand: #70706d; position: relative; container-type: inline-size; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, 1.3, .5, 1); cursor: pointer; }
+/* Instant print editor: paper variants, swatches, caption and flip. The card flips in 3D; the back carries time and place. */
+.print-editor { display: grid; justify-items: center; gap: 20px; width: 100%; }
+/* The print follows Recap's four paper variants (WeeklyPhotoPolaroidVariant): sizes in cqw of the card. */
+.print-stage { display: flex; justify-content: center; align-items: center; perspective: 1400px; width: 100%; min-height: 300px; }
+.print-card { width: min(244px, 62%); }
+.print-card[data-variant="mini"] { width: min(198px, 52%); }
+.print-card[data-variant="square"] { width: min(246px, 64%); }
+.print-card[data-variant="wide"] { width: min(312px, 84%); }
+.print-card, .app-print { --paper: #ffffff; --ink: #3d3d3b; --brand: #70706d; position: relative; container-type: inline-size; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, 1.3, .5, 1), width .35s var(--ease-out); cursor: pointer; }
 .print-card.is-flipped { transform: rotateY(180deg); }
 .print-face, .app-print .print-front { border-radius: 1.16cqw; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 2.9cqw 5.8cqw rgb(0 0 0 / .09), 0 .9cqw 2.3cqw rgb(0 0 0 / .07); }
-.print-front { display: flex; flex-direction: column; padding: 7.41cqw; background: linear-gradient(135deg, rgb(255 255 255 / .35), transparent 45%, rgb(0 0 0 / .05)), var(--paper); box-shadow: inset 0 0 0 .26cqw rgb(219 214 204 / .72), inset 0 0 0 .55cqw rgb(255 255 255 / .5), 0 2.9cqw 5.8cqw rgb(0 0 0 / .09), 0 .9cqw 2.3cqw rgb(0 0 0 / .07); transition: background-color .35s ease; }
+.print-front { display: flex; flex-direction: column; padding: 5.56cqw; background: linear-gradient(135deg, rgb(255 255 255 / .35), transparent 45%, rgb(0 0 0 / .05)), var(--paper); box-shadow: inset 0 0 0 .26cqw rgb(219 214 204 / .72), inset 0 0 0 .55cqw rgb(255 255 255 / .5), 0 2.9cqw 5.8cqw rgb(0 0 0 / .09), 0 .9cqw 2.3cqw rgb(0 0 0 / .07); transition: background-color .35s ease, padding .35s var(--ease-out); }
 .print-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: .3cqw; background: #ece8e2; }
+.print-card[data-variant="mini"] .print-front { padding: 7.69cqw 7.69cqw 16cqw; }
+.print-card[data-variant="mini"] .print-photo { aspect-ratio: 2 / 3; }
+.print-card[data-variant="square"] .print-front { padding: 6.94cqw 6.94cqw 14cqw; }
+.print-card[data-variant="square"] .print-photo { aspect-ratio: 1 / 1; }
+.print-card[data-variant="wide"] .print-front { padding: 3.7cqw 3.7cqw 9cqw; }
+.print-card[data-variant="wide"] .print-photo { aspect-ratio: 25 / 14; }
+.print-card[data-variant="wide"] .print-row { margin-top: 2.6cqw; }
+.print-card[data-variant="wide"] .print-caption { font-size: 3.4cqw; line-height: 4.5cqw; }
+.print-card[data-variant="wide"] .print-brand { font-size: 3.6cqw; }
+.print-card[data-variant="wide"] .print-brand img { width: 4.8cqw; height: 4.8cqw; }
 .print-photo img { width: 100%; height: 100%; object-fit: cover; }
 .print-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(rgb(0 0 0 / .12), transparent 40%), linear-gradient(225deg, rgb(255 255 255 / .12), transparent 50%, rgb(255 255 255 / .04)); box-shadow: inset 0 0 0 .3cqw rgb(0 0 0 / .08); }
 .print-row { display: flex; align-items: baseline; gap: 4.65cqw; margin-top: 3.7cqw; }
@@ -131,8 +149,14 @@
 .print-back-date { font-family: var(--font-mono); font-size: 3.78cqw; font-weight: 600; }
 .print-back-time { font-family: var(--font-mono); font-size: 2.9cqw; font-weight: 500; }
 .print-back-place { font-size: 2.9cqw; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.print-controls { display: none; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.print-controls { display: none; flex-direction: column; align-items: center; gap: 10px; }
 .print-editor.is-ready .print-controls { display: flex; }
+.print-variants { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 4px; border-radius: var(--radius-pill); background: var(--card); border: 1px solid var(--border); }
+.print-variant { padding: 5px 11px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast); }
+.print-variant:hover { color: var(--ink); }
+.print-variant[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+.print-variant:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.print-control-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
 .print-swatches { display: flex; gap: 6px; padding: 6px 8px; border-radius: var(--radius-pill); background: var(--card); border: 1px solid var(--border); }
 .print-swatch { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid rgb(28 27 26 / .16); background: var(--swatch); cursor: pointer; transition: box-shadow var(--dur-fast), transform var(--dur-fast); }
 .print-swatch:hover { transform: scale(1.08); }
@@ -200,16 +224,16 @@
 .template .print-caption small { display: block; font-family: var(--font-mono); font-size: 3.4cqw; line-height: 1.4; color: var(--brand); }
 .live-badge { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 6px; border-radius: var(--radius-pill); background: rgb(255 255 255 / .82); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #1c1b1a; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
 .live-badge svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
-/* The three templates fanned out and overlapping, the Polaroid in front. */
+/* The three templates fanned out and overlapping, Even Border in front. */
 .templates { display: flex; justify-content: center; align-items: flex-end; padding: 8px 0 4px; }
 .templates > * { flex: none; width: 31%; }
 .templates > .tpl-cover { transform: rotate(-6deg) translate(14%, 2%); z-index: 1; }
-.templates > .app-print--polaroid { transform: translateY(-4%); z-index: 2; width: 33%; }
-.templates > .app-print--instax { transform: rotate(6deg) translate(-14%, 2%); z-index: 1; }
+.templates > .app-print--even { transform: translateY(-4%); z-index: 2; width: 33%; }
+.templates > .app-print--mini { transform: rotate(6deg) translate(-14%, 2%); z-index: 1; }
 .bento-text { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.55; }
 /* App share templates. The default card (WeeklyShareTemplateCaption): full-bleed photo on a 327 × 436 canvas, a bottom
-   gradient, white 10pt text in two rows split by a hairline. The prints use the app's paper sizes:
-   Polaroid Classic 88.47 × 107.52 with a 76.8 × 78.94 window, instax Mini 54 × 86 with a 46 × 62 window. */
+   gradient, white 10pt text in two rows split by a hairline. The prints use the app's paper sizes (WeeklyPhotoPolaroidVariant):
+   Even Border 72 × 88 with a 64 × 80 (4:5) window, instax Mini 52 × 92 with a 44 × 66 (2:3) window. */
 .tpl-cover { position: relative; margin: 0; container-type: inline-size; aspect-ratio: 327 / 436; overflow: hidden; border-radius: 12px; box-shadow: 0 6px 14px rgb(0 0 0 / .09), 0 2px 6px rgb(0 0 0 / .07); }
 .tpl-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .tpl-cover::after { content: ''; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, rgb(0 0 0 / .08), rgb(0 0 0 / .48)); }
@@ -217,10 +241,10 @@
 .tpl-cover figcaption span { display: flex; justify-content: space-between; gap: 2.4cqw; }
 .tpl-cover figcaption b { font-weight: 500; }
 .tpl-cover figcaption i { height: max(.5px, .3cqw); background: #fff; }
-.app-print--polaroid .print-front { aspect-ratio: 88.47 / 107.52; padding: 6.6cqw 6.6cqw 0; }
-.app-print--polaroid .print-photo { aspect-ratio: 76.8 / 78.94; }
-.app-print--instax .print-front { aspect-ratio: 54 / 86; padding: 7.41cqw 7.41cqw 0; }
-.app-print--instax .print-photo { aspect-ratio: 46 / 62; }
+.app-print--even .print-front { aspect-ratio: 72 / 88; padding: 5.56cqw 5.56cqw 0; }
+.app-print--even .print-photo { aspect-ratio: 4 / 5; }
+.app-print--mini .print-front { aspect-ratio: 52 / 92; padding: 7.69cqw 7.69cqw 0; }
+.app-print--mini .print-photo { aspect-ratio: 2 / 3; }
 /* Templates as small prints: the photo stays clean; place, date and the app icon sit on the paper below it. */
 
 /* Chapter 04, Stats: a year as a calendar heatmap. */
@@ -392,3 +416,28 @@
 .assistant.is-live .assistant-photo { opacity: 0; scale: .9; transition: opacity .35s var(--ease-out), scale .35s var(--ease-out); transition-delay: calc(.25s + var(--k) * .09s); }
 .assistant.is-live .assistant-turn.is-answered .assistant-photo { opacity: 1; scale: 1; }
 @media (max-width: 640px) { .assistant-window { border-radius: 22px; } .assistant-bubble { font-size: 13px; } }
+
+/* Rewind demo: matching RecapOnboardingRewindPage (236 × 420 dark 9:16 player, full-bleed cover & flash photos,
+   clean 3×3 rounded archive grid with staggered reveal, fade-to-black dip). Resting state = the archive grid. */
+.rewind-demo { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 380px; padding: 12px 0; }
+.rewind-screen { position: relative; height: min(440px, 88%); aspect-ratio: 236 / 420; overflow: hidden; border-radius: 28px; background: #141716; box-shadow: 0 0 0 .75px rgb(255 255 255 / .08) inset, 0 14px 36px -6px rgb(30 38 34 / .36); container-type: size; color: #fff; }
+.rewind-cover, .rewind-flash, .rewind-archive { position: absolute; inset: 0; opacity: 0; }
+.rewind-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.93); }
+.rewind-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 45%, rgb(0 0 0 / .62)); }
+.rewind-cover-meta { position: absolute; left: 0; right: 0; bottom: 7.1cqh; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1cqh; text-align: center; }
+.rewind-cover-meta span { font-family: var(--font-rounded); font-size: 4.2cqw; font-weight: 600; letter-spacing: .2em; color: rgb(255 255 255 / .72); }
+.rewind-cover-meta strong { font-family: var(--font-serif); font-size: 10.2cqw; font-weight: 500; line-height: 1.1; color: #fff; }
+.rewind-flash::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 65%, rgb(0 0 0 / .5)); }
+.rewind-flash p { position: absolute; left: 0; right: 0; bottom: 5.2cqh; z-index: 1; margin: 0; text-align: center; font-size: 5.1cqw; font-weight: 500; font-variant-numeric: tabular-nums; color: rgb(255 255 255 / .9); }
+.rewind-archive { opacity: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.3cqh; padding: 3.8cqh 7.6cqw 0; }
+.rewind-archive-head { display: flex; flex-direction: column; align-items: center; gap: .7cqh; text-align: center; }
+.rewind-archive-head span { font-family: var(--font-rounded); font-size: 3.8cqw; font-weight: 600; letter-spacing: .2em; color: rgb(255 255 255 / .5); }
+.rewind-archive-head strong { font-family: var(--font-serif); font-size: 7.6cqw; font-weight: 500; line-height: 1.15; color: #fff; }
+.rewind-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.7cqw; width: 100%; }
+.rewind-cell { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 2.5cqw; }
+.rewind-cell img { width: 100%; height: 100%; object-fit: cover; }
+.rewind-bar { position: absolute; left: 5.9cqw; right: 5.9cqw; top: 3.3cqh; z-index: 2; display: flex; gap: 1.25cqw; }
+.rewind-seg { flex: 1; height: 2px; overflow: hidden; border-radius: 1px; background: rgb(255 255 255 / .28); }
+.rewind-seg i { display: block; height: 100%; background: #fff; transform-origin: left; }
+.rewind-fade { position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .rewind-demo * { animation: none !important; } }

@@ -79,7 +79,7 @@ export const copy = {
     description: aso.appName.en,
     ogImageAlt: 'Recap – Your Weekly Photos: Organize, Explore, Share, beside the Recap app icon',
     installFaqAnswer: 'Open the public invitation using a TestFlight button on this page. Install Apple’s TestFlight, accept the invitation, then install Recap. TestFlight availability is managed by Apple and the developer.',
-    creditsDescription: 'Apart from the island photos at the top of the home page, in the iPhone Duo screen and in Shuffle Mode, every travel, theme, and demo photograph on this site is sourced from Unsplash.',
+    creditsDescription: 'Apart from the island photos at the top of the home page, in the iPhone Duo screen and in Drift, every travel, theme, and demo photograph on this site is sourced from Unsplash.',
     skip: 'Skip to content',
     nav: { features: 'Features', pricing: 'Pricing', faq: 'FAQ', updates: 'Updates', menu: 'Main navigation' },
     join: 'Join TestFlight', pending: 'TestFlight invitations coming soon',
@@ -90,7 +90,7 @@ export const copy = {
     chapters: { sort: 'Organize', browse: 'Explore', share: 'Share', stats: 'Stats' },
     featuresIntro: {
       title: ['Thousands of photos, and never the one you want.', 'Recap organizes them for you.'],
-      body: 'An auto photo organizer: by week, by place and by what’s in them, the near-duplicates cleared out, and an assistant to ask. No albums to build.',
+      body: 'An auto photo organizer: by week, by place and by theme, the near-duplicates cleared out, and an assistant to ask. No albums to build.',
       label: 'How Recap organizes your photos',
       choose: 'Choose a way to organize',
     },
@@ -98,7 +98,7 @@ export const copy = {
       {
         id: 'week', label: 'Weekly recap', icon: 'calendar',
         title: ['The camera roll only gets longer.', 'Recap organizes it week by week.'],
-        body: 'A weekly photo organizer: every week gets a card of its own, newest first. Scroll back and every week is still there.',
+        body: 'A weekly photo organizer: every week gets a card of its own, newest first. Tap the title to revisit the same week in any past year.',
         states: ['This Week · 18 photos', 'Week 44 · 12 photos', 'Week 43 · 12 photos'],
       },
       {
@@ -108,10 +108,11 @@ export const copy = {
         states: ['Kyoto · 42 photos', 'Okinawa · 36 photos', 'Tokyo · 28 photos', 'Nagoya · 19 photos'],
       },
       {
-        id: 'categories', label: 'Smart Categories', icon: 'sparkle',
-        title: ['Finding the dog photos takes forever.', 'Recap sorts by what’s in them.'],
-        body: 'Pets, flowers, the sea and sunsets, each in a category of its own, one tap away. Recognition runs on your iPhone.',
-        states: ['Pet friends', 'Flowers', 'Sunset moments', 'Mountains'],
+        id: 'memories', label: 'Memories', icon: 'sparkle',
+        title: ['The dog turns up in a hundred different weeks.', 'Memories gather them by theme.'],
+        body: 'Pick a theme like pets, sunsets or the sea. Recap gathers new matches and turns past weeks into memory cards too. Recognition runs on your device.',
+        note: 'Part of Absolute',
+        states: ['Pet friends · This week · 9 photos', 'Sunset moments · Week 32, 2024 · 7 photos', 'Flowers · Week 15, 2023 · 9 photos', 'Mountains · This week · 11 photos'],
       },
       {
         id: 'cleanup', label: 'Clean up', icon: 'layers',
@@ -122,7 +123,7 @@ export const copy = {
       {
         id: 'assistant', label: 'Recap Assistant', icon: 'sparkle',
         title: ['Can’t remember which week it was?', 'Just ask Recap Assistant.'],
-        body: 'Describe it in a few words, like “the beach last autumn” or “my favorite flowers”, and the assistant finds them in your photos. You can ask Siri too. It all runs on your iPhone.',
+        body: 'Describe it in a few words, like “the beach last autumn” or “my favorite flowers”, and the assistant finds them in your photos. You can ask Siri too. It all runs on your device.',
         note: 'Needs an iPhone or iPad that supports Apple Intelligence, on iOS 26 or later, with Apple Intelligence turned on. Not available yet on devices sold in mainland China.',
         states: [],
         chat: {
@@ -137,30 +138,40 @@ export const copy = {
     ],
     browse: {
       title: ['Looking back should be fun.', 'Three new ways to explore.'],
-      body: 'Explore your photo memories: photo shuffle across the whole library, instant prints in a photo frame of your own, and the same week years ago.',
+      body: 'Explore your photo memories: Drift through your library, turn photos into instant prints, and replay every week with Rewind.',
       absolute: 'Part of Absolute',
-      shuffleBar: { label: 'On the road', change: 'Show Another Set' },
+      driftBar: { title: 'Drift', range: 'This Week · 128 photos' },
       items: [
-        { id: 'random', label: 'Shuffle Mode', title: 'Turn your iPhone into a photo frame.', body: 'Tap Shuffle Mode and turn your iPhone sideways. A photo shuffle of your whole library lays itself out and keeps turning up moments you’d almost forgotten.', absolute: true },
-        { id: 'print', label: 'Instant prints', title: 'Turn photos into instant prints.', body: 'Pick a photo frame color, write a line, then flip it over for the time and place. Try it right here.', absolute: false },
-        { id: 'past', label: 'This week in past years', title: 'Back to this week, last year.', body: 'Turn the year wheel back to the same week one, two or three years ago, and the photo memories from that week come back.', absolute: true },
+        { id: 'random', label: 'Drift', title: 'Turn your iPhone into a photo frame.', body: 'Open Drift and turn your iPhone sideways. Floating depth, falling prints, or flipping tiles—moments you’d almost forgotten keep turning up.', absolute: true },
+        { id: 'print', label: 'Instant prints', title: 'Turn photos into instant prints.', body: 'Four paper styles, any paper tint, a line of text, and the time and place on the back. Try it right here.', absolute: false },
+        { id: 'rewind', label: 'Rewind', title: 'Your week, as a flash video.', body: 'Turn a week of photos into a fast-cut video, ending in an archive grid—ready to save or share.', absolute: false },
       ],
       print: {
-        colors: 'Paper color', flip: 'Flip',
+        colors: 'Paper color', variantsLabel: 'Paper style', flip: 'Flip',
+        variants: [
+          { id: 'even', label: 'Even Border' },
+          { id: 'mini', label: 'instax Mini' },
+          { id: 'square', label: 'instax Square' },
+          { id: 'wide', label: 'instax Wide' },
+        ],
         colorNames: ['White', 'Cream', 'Sage', 'Sky', 'Blush', 'Ink'],
         text: 'The sea at Kouri Island', captions: ['The sea at Kouri Island', 'The last of summer', 'Watching the sea with you'], time: '4:20 PM', place: 'Kouri Island, Okinawa', signature: 'Recap',
         alt: 'An instant print of a beach and the Kouri Bridge in Okinawa',
       },
+      rewind: {
+        tag: 'REWIND', week: 'Week 48',
+        moments: ['Mon · 07:07', 'Mon · 18:40', 'Tue · 09:15', 'Wed · 13:02', 'Thu · 16:48', 'Fri · 08:30', 'Sat · 11:26', 'Sat · 21:21'],
+      },
     },
     share: {
       title: ['Moments worth keeping', 'are worth sharing.'],
-      body: 'Straight to Instagram, Threads and X, as a Live Photo or a template.',
+      body: 'Straight to Instagram, Threads and X, as a Live Photo or an instant print.',
       apps: { title: ['Share straight to', 'Instagram, Threads and X.'], note: 'Direct' },
       live: { title: ['Share a Live Photo', 'that’s yours alone.'], caption: 'Kamo River, Kyoto', stories: 'Stories', story: 'Your story', now: 'now', message: 'Send message' },
       templates: {
-        title: ['Stamped with the time and place.', ''], body: 'The default card, a Polaroid or an instax Mini. More templates are on the way.',
+        title: ['Four papers, watermarks your way.', ''], body: 'The default card plus four instant print styles, with toggleable watermarks.',
         cover: { week: 'Week 45', place: 'Kamakura', time: 'Sat · 5:20 PM' },
-        items: [{ kind: 'Polaroid', place: 'Kyoto', date: 'Sun · 5:20 PM' }, { kind: 'instax mini', place: 'Nagoya', date: 'Sat · 4:05 PM' }],
+        items: [{ kind: 'Even Border', place: 'Kyoto', date: 'Sun · 5:20 PM' }, { kind: 'instax Mini', place: 'Nagoya', date: 'Sat · 4:05 PM' }],
       },
     },
     heatmap: {
@@ -182,7 +193,7 @@ export const copy = {
       title: ['Your photos stay on your phone.', 'No account. No cloud album.'],
       lead: 'Recap works with the library you already have, and nothing leaves your device to do it.',
       items: [
-        { title: 'Organized on device', body: 'Categories, search and the assistant run on your iPhone. Your photos are never uploaded.' },
+        { title: 'Organized on device', body: 'Organizing, search and the assistant run on your device. Your photos are never uploaded.' },
         { title: 'Nothing to sign up for', body: 'Open the app and start with the photos you already have.' },
         { title: 'Only what you allow', body: 'Share your whole library or just a few photos. Recap sees nothing else.' },
         { title: 'Apple’s services, nothing more', body: 'iCloud photo downloads, maps and place names come from Apple and may use the network.' },
@@ -191,21 +202,21 @@ export const copy = {
     },
     pricingCopy: {
       title: ['Free to look back.', 'Absolute, yearly or for good.'],
-      lead: 'Weekly recaps, Place Memories, Smart Categories and share cards are free. Absolute adds more categories, Shuffle Mode, Live Photo sharing, this week two or more years back and more share templates: subscribe yearly, or buy once and keep it for life.',
+      lead: 'Weekly recaps, this week in past years, Place Memories, Rewind and share cards are free. Absolute adds Memories, Drift, Live Photo sharing and more share templates—yearly or lifetime.',
       recommended: 'Recommended',
       free: {
         name: 'Free', description: 'Everything you need to look back.', price: '$0', priceNote: 'No account, no payment details',
-        features: ['Weekly recaps', 'Place Memories', 'Smart Categories', 'Share cards'],
+        features: ['Weekly recaps', 'This week in past years', 'Place Memories', 'Rewind', 'Share cards'],
         cta: 'Download Recap',
       },
       yearly: {
-        name: 'Yearly', description: 'More Smart Categories, Shuffle Mode, Live Photo sharing and this week in years past.', priceNote: 'Billed yearly, cancel anytime',
-        features: ['Everything in Free', 'More Smart Categories', 'Shuffle Mode', 'Live Photo sharing', 'This week, two or more years back', 'More share templates'],
+        name: 'Yearly', description: 'Memories, Drift, Live Photo sharing and more share templates.', priceNote: 'Billed yearly, cancel anytime',
+        features: ['Everything in Free', 'Memories', 'Drift', 'Live Photo sharing', 'More share templates'],
         cta: 'Get Absolute yearly',
       },
       lifetime: {
-        name: 'Lifetime', description: 'More Smart Categories, Shuffle Mode, Live Photo sharing and this week in years past.', priceNote: 'One-time purchase, kept for life',
-        features: ['Everything in Free', 'More Smart Categories', 'Shuffle Mode', 'Live Photo sharing', 'This week, two or more years back', 'More share templates'],
+        name: 'Lifetime', description: 'Memories, Drift, Live Photo sharing and more share templates.', priceNote: 'One-time purchase, kept for life',
+        features: ['Everything in Free', 'Memories', 'Drift', 'Live Photo sharing', 'More share templates'],
         cta: 'Get Absolute for life',
       },
       footnote: 'US App Store prices. Other regions follow local App Store pricing.',
@@ -222,9 +233,9 @@ export const copy = {
       { question: 'How can I try Recap?', answer: 'Tap any TestFlight button on this page to open the TestFlight invitation, accept it, then install Recap.', id: 'installation' },
       { question: 'Which devices are supported?', answer: 'iPhone and iPad on iOS 18.6 or later. The assistant needs a newer device that supports Apple Intelligence; see “What can the assistant find?”.', id: 'devices' },
       { question: 'Does Recap need my whole library?', answer: 'No. Share your whole library or just a few photos. Place Memories needs photos with location.', id: 'permissions' },
-      { question: 'Are my photos processed locally?', answer: 'Yes. Categories, search and the assistant run on your device. iCloud downloads, maps and place names use Apple’s services.', id: 'local-processing' },
-      { question: 'What can the assistant find?', answer: 'Describe what you’re after, by time, Smart Category, what’s in the photo, favorites or photo type, and it finds matching photos. It understands you with the AI Apple builds into your device, so it needs an iPhone or iPad that supports Apple Intelligence (such as iPhone 15 Pro or later, or an iPad with M1 or later), iOS 26 or later, and Apple Intelligence turned on and finished downloading in Settings. On devices sold in mainland China, Apple Intelligence isn’t open to other apps yet, so the assistant won’t appear there for now. You can still search photos with Siri.', id: 'assistant' },
-      { question: 'Does everything come with the free version?', answer: 'Everyday recaps are free. More Smart Categories, Shuffle Mode, Live Photo sharing, this week two or more years back and more share templates need Absolute.', id: 'membership' },
+      { question: 'Are my photos processed locally?', answer: 'Yes. Organizing, search and the assistant run on your device. iCloud downloads, maps and place names use Apple’s services.', id: 'local-processing' },
+      { question: 'What can the assistant find?', answer: 'Describe what you’re after, by time, theme, what’s in the photo, favorites or photo type, and it finds matching photos. It understands you with the AI Apple builds into your device, so it needs an iPhone or iPad that supports Apple Intelligence (such as iPhone 15 Pro or later, or an iPad with M1 or later), iOS 26 or later, and Apple Intelligence turned on and finished downloading in Settings. On devices sold in mainland China, Apple Intelligence isn’t open to other apps yet, so the assistant won’t appear there for now. You can still search photos with Siri.', id: 'assistant' },
+      { question: 'Does everything come with the free version?', answer: 'Everyday recaps, this week in past years and Rewind are free. Memories, Drift, Live Photo sharing, and more paper templates and Rewind options need Absolute.', id: 'membership' },
       { question: 'How can I send feedback?', answer: 'In TestFlight, open Recap and choose Send Beta Feedback. A screenshot helps.', id: 'contact' },
     ],
     updates: {
@@ -255,7 +266,7 @@ export const copy = {
     description: aso.appName.zh,
     ogImageAlt: 'Recap - 相册整理与回顾：整理，发现，美化，配 Recap 应用图标',
     installFaqAnswer: '点击页面上的 TestFlight 按钮，打开公开邀请。安装 Apple TestFlight、接受邀请后，即可安装 Recap。名额和可用性由 Apple 与开发者管理。',
-    creditsDescription: '除首屏、iPhone Duo 屏幕和随机模式里的海岛照片外，本站旅行、主题和演示照片均来自 Unsplash。',
+    creditsDescription: '除首屏、iPhone Duo 屏幕和漂流模式里的海岛照片外，本站旅行、主题和演示照片均来自 Unsplash。',
     skip: '跳到正文',
     nav: { features: '功能', pricing: '定价', faq: '常见问题', updates: '更新', menu: '主导航' },
     join: '在 TestFlight 体验', pending: 'TestFlight 邀请准备中',
@@ -266,7 +277,7 @@ export const copy = {
     chapters: { sort: '整理', browse: '发现', share: '分享', stats: '统计' },
     featuresIntro: {
       title: ['几万张照片，找不到想要的那张。', 'Recap 自动帮你整理好。'],
-      body: '相册整理交给 Recap：按周、按地点、按内容自动整理，清掉重复的照片，想找哪张直接问助手，不用自己建相册。',
+      body: '按周、按地点、按主题自动整理，清掉重复照片，想找哪张直接问助手，不用自己建相册。',
       label: 'Recap 如何整理照片',
       choose: '选择一种整理方式',
     },
@@ -274,7 +285,7 @@ export const copy = {
       {
         id: 'week', label: '每周回顾', icon: 'calendar',
         title: ['照片越拍越多，越翻越乱。', 'Recap 按周帮你收好。'],
-        body: '每一周一张卡片，最新的在最上面。往下翻，每一周都还在。',
+        body: '每一周一张卡片，最新的在最上面。点按标题就能翻看任意往年同周。',
         states: ['本周 · 18 张', '第 44 周 · 12 张', '第 43 周 · 12 张'],
       },
       {
@@ -284,10 +295,11 @@ export const copy = {
         states: ['京都 · 42 张', '冲绳 · 36 张', '东京 · 28 张', '名古屋 · 19 张'],
       },
       {
-        id: 'categories', label: '智能分类', icon: 'sparkle',
-        title: ['想找小狗的照片，要翻很久。', 'Recap 按内容自动分类。'],
-        body: '宠物、花卉、海边、日落各归各位，点一下就到。识别全程在 iPhone 上完成。',
-        states: ['宠物时光', '花卉', '日落时刻', '山野'],
+        id: 'memories', label: '回忆', icon: 'sparkle',
+        title: ['小狗出现在一百个不同的周里。', '回忆按主题帮你收在一起。'],
+        body: '选一个主题，比如宠物、日落或海边。Recap 自动收集新照片，也会把往年的同主题整理成回忆卡片。识别全程在设备上完成。',
+        note: 'Absolute 功能',
+        states: ['宠物好友 · 本周 · 9 张', '日落时分 · 2024 · 第 32 周 · 7 张', '花草植物 · 2023 · 第 15 周 · 9 张', '山野远方 · 本周 · 11 张'],
       },
       {
         id: 'cleanup', label: '清理', icon: 'layers',
@@ -298,7 +310,7 @@ export const copy = {
       {
         id: 'assistant', label: 'Recap 助手', icon: 'sparkle',
         title: ['记不清是哪一周拍的？', '问问 Recap 助手。'],
-        body: '用一句话描述，比如「去年秋天的海边」「收藏的花」，助手就在你的照片里找出来；也可以直接问 Siri。理解和搜索都在 iPhone 上完成。',
+        body: '用一句话描述，比如「去年秋天的海边」「收藏的花」，助手就在你的照片里找出来；也可以直接问 Siri。理解和搜索都在设备上完成。',
         note: '需要支持 Apple 智能的 iPhone 或 iPad，系统为 iOS 26 或更新版本，并已打开 Apple 智能。国行设备暂不支持。',
         states: [],
         chat: {
@@ -313,30 +325,40 @@ export const copy = {
     ],
     browse: {
       title: ['回看照片，也可以很好玩。', '三种新的翻相册方式。'],
-      body: '整个相册随机看照片，把喜欢的做成拍立得相框，再回到往年的同一周，翻开回忆相册。',
+      body: '用漂流模式让相册动起来，把照片做成拍立得，把每一周剪成快闪视频。',
       absolute: 'Absolute 功能',
-      shuffleBar: { label: '旅途风景', change: '换一组' },
+      driftBar: { title: '漂流模式', range: '本周 · 128 张' },
       items: [
-        { id: 'random', label: '随机模式', title: '把手机变成相框。', body: '点一下随机模式，把手机横过来随机看照片：整个相册自己铺开、自己翻页，翻出那些差点忘记的瞬间。', absolute: true },
-        { id: 'print', label: '拍立得', title: '把照片变成拍立得。', body: '换一种拍立得相框颜色，写一句话，再翻到背面看时间和地点。就在这里试试。', absolute: false },
-        { id: 'past', label: '往年同周', title: '回到去年的这一周。', body: '拨动年份，回到一年前、两年前、三年前的同一周。', absolute: true },
+        { id: 'random', label: '漂流模式', title: '把手机变成相框。', body: '打开漂流模式，把手机横过来。景深漂浮、相纸落桌、方块轮换，不断翻出差点忘记的瞬间。', absolute: true },
+        { id: 'print', label: '拍立得', title: '把照片变成拍立得。', body: '四种相纸随心切换，换种颜色、写句话，再翻到背面看时间和地点。就在这里试试。', absolute: false },
+        { id: 'rewind', label: '快闪视频', title: '把一周剪成快闪视频。', body: '挑出这一周的照片，全屏快闪回放并汇成档案宫格，随时保存或分享。', absolute: false },
       ],
       print: {
-        colors: '相纸颜色', flip: '翻转',
+        colors: '相纸颜色', variantsLabel: '相纸规格', flip: '翻转',
+        variants: [
+          { id: 'even', label: '四周等宽' },
+          { id: 'mini', label: 'instax Mini' },
+          { id: 'square', label: 'instax Square' },
+          { id: 'wide', label: 'instax Wide' },
+        ],
         colorNames: ['白', '米', '鼠尾草绿', '天蓝', '浅粉', '墨黑'],
         text: '古宇利岛的海', captions: ['古宇利岛的海', '夏天的尾巴', '和你一起看海'], time: '下午4:20', place: '冲绳 · 古宇利岛', signature: 'Recap',
         alt: '一张拍立得：冲绳古宇利大桥旁的海滩',
       },
+      rewind: {
+        tag: '快闪视频', week: '第 48 周',
+        moments: ['周一 · 07:07', '周一 · 18:40', '周二 · 09:15', '周三 · 13:02', '周四 · 16:48', '周五 · 08:30', '周六 · 11:26', '周六 · 21:21'],
+      },
     },
     share: {
       title: ['喜欢的瞬间，', '分享出去。'],
-      body: '直连 Instagram、Threads 和 X，分享 Live Photo，或套用模板。',
+      body: '直连 Instagram、Threads 和 X，分享 Live Photo，或套用相纸模板。',
       apps: { title: ['一键直连', 'Instagram、Threads 和 X。'], note: '直连' },
       live: { title: ['把专属于你的 Live Photo', '分享出去。'], caption: '京都 · 鸭川', stories: '快拍', story: '你的快拍', now: '刚刚', message: '发送消息' },
       templates: {
-        title: ['记录时间和地点。', ''], body: '默认卡片、宝丽来、富士 instax，更多模板即将推出。',
+        title: ['四种相纸，自由定制水印。', ''], body: '默认卡片和四种相纸自由切换，水印信息按需显示。',
         cover: { week: '第 45 周', place: '镰仓', time: '周六 · 17:20' },
-        items: [{ kind: 'Polaroid', place: '京都', date: '周日 · 17:20' }, { kind: 'instax mini', place: '名古屋', date: '周六 · 16:05' }],
+        items: [{ kind: '四周等宽', place: '京都', date: '周日 · 17:20' }, { kind: 'instax Mini', place: '名古屋', date: '周六 · 16:05' }],
       },
     },
     heatmap: {
@@ -358,7 +380,7 @@ export const copy = {
       title: ['你的照片，只在你的手机上。', '没有账号，也没有云端相册。'],
       lead: 'Recap 用你已有的相册工作，整理照片不需要把任何东西传出去。',
       items: [
-        { title: '在设备上整理', body: '分类、检索和助手都在 iPhone 上运行，照片不会上传。' },
+        { title: '在设备上整理', body: '整理、检索和助手都在设备上运行，照片不会上传。' },
         { title: '不用注册', body: '打开就能用，从你已有的照片开始。' },
         { title: '只看你允许的', body: '可以授权整个相册，也可以只选几张。其余的 Recap 看不到。' },
         { title: '联网的只有系统服务', body: 'iCloud 照片下载、地图和地名由 Apple 提供，可能会联网。' },
@@ -367,21 +389,21 @@ export const copy = {
     },
     pricingCopy: {
       title: ['免费回看。', 'Absolute，按年或终身。'],
-      lead: '每周回顾、地点回顾、智能分类和分享卡片都免费。Absolute 加上更多智能分类、随机模式、Live Photo 分享、两年前及更早的往年同周和更多分享模板，可以按年订阅，也可以一次买断、终身使用。',
+      lead: '每周回顾、往年同周、地点回顾、快闪视频和分享卡片都免费。Absolute 解锁回忆、漂流模式、Live Photo 分享和更多分享模板，可按年订阅，也可一次买断。',
       recommended: '推荐',
       free: {
         name: '免费', description: '回看需要的，都在这里。', price: '¥0', priceNote: '无需账号，无需支付信息',
-        features: ['每周回顾', '地点回顾', '智能分类', '分享卡片'],
+        features: ['每周回顾', '往年同周', '地点回顾', '快闪视频', '分享卡片'],
         cta: '下载 Recap',
       },
       yearly: {
-        name: '年付', description: '更多智能分类、随机模式、Live Photo 分享和往年同周。', priceNote: '按年订阅，随时取消',
-        features: ['免费版全部内容', '更多智能分类', '随机模式', 'Live Photo 分享', '两年前及更早的往年同周', '更多分享模板'],
+        name: '年付', description: '回忆、漂流模式、Live Photo 分享和更多分享模板。', priceNote: '按年订阅，随时取消',
+        features: ['免费版全部内容', '回忆', '漂流模式', 'Live Photo 分享', '更多分享模板'],
         cta: '按年获取 Absolute',
       },
       lifetime: {
-        name: '终身', description: '更多智能分类、随机模式、Live Photo 分享和往年同周。', priceNote: '一次购买，终身使用',
-        features: ['免费版全部内容', '更多智能分类', '随机模式', 'Live Photo 分享', '两年前及更早的往年同周', '更多分享模板'],
+        name: '终身', description: '回忆、漂流模式、Live Photo 分享和更多分享模板。', priceNote: '一次购买，终身使用',
+        features: ['免费版全部内容', '回忆', '漂流模式', 'Live Photo 分享', '更多分享模板'],
         cta: '终身获取 Absolute',
       },
       footnote: '以上为中国大陆 App Store 价格，其他地区以当地 App Store 为准。',
@@ -398,9 +420,9 @@ export const copy = {
       { question: '如何体验 Recap？', answer: '点页面上任意一个 TestFlight 按钮，打开 TestFlight 邀请并接受，然后安装 Recap。', id: 'installation' },
       { question: '支持哪些设备？', answer: 'iOS 18.6 及以上的 iPhone 和 iPad。助手需要支持 Apple 智能的较新机型，详见“助手可以找到什么？”。', id: 'devices' },
       { question: '必须授权整个相册吗？', answer: '不用。可以授权整个相册，也可以只选几张。地点回顾需要照片带有位置信息。', id: 'permissions' },
-      { question: '照片会在本地处理吗？', answer: '是。分类、检索和助手都在设备上运行。iCloud 下载、地图和地名使用 Apple 的服务。', id: 'local-processing' },
-      { question: '助手可以找到什么？', answer: '按时间、智能分类、画面内容、收藏和照片类型描述，它就能找出对应的照片。助手靠苹果装在设备里的 AI 听懂你的话，所以需要支持 Apple 智能的 iPhone 或 iPad（如 iPhone 15 Pro 及之后的机型、搭载 M1 及更新芯片的 iPad），系统为 iOS 26 或更新版本，并在设置里打开 Apple 智能、等它下载完成。国行设备上的 Apple 智能暂未开放给其他 App，所以暂时看不到助手，但仍可以用 Siri 搜照片。', id: 'assistant' },
-      { question: '所有功能都免费吗？', answer: '日常回顾免费。更多智能分类、随机模式、Live Photo 分享、两年前及更早的往年同周和更多分享模板需要 Absolute。', id: 'membership' },
+      { question: '照片会在本地处理吗？', answer: '是。整理、检索和助手都在设备上运行。iCloud 下载、地图和地名使用 Apple 的服务。', id: 'local-processing' },
+      { question: '助手可以找到什么？', answer: '按时间、主题、画面内容、收藏和照片类型描述，它就能找出对应的照片。助手靠苹果装在设备里的 AI 听懂你的话，所以需要支持 Apple 智能的 iPhone 或 iPad（如 iPhone 15 Pro 及之后的机型、搭载 M1 及更新芯片的 iPad），系统为 iOS 26 或更新版本，并在设置里打开 Apple 智能、等它下载完成。国行设备上的 Apple 智能暂未开放给其他 App，所以暂时看不到助手，但仍可以用 Siri 搜照片。', id: 'assistant' },
+      { question: '所有功能都免费吗？', answer: '日常回顾、往年同周和快闪视频都免费。回忆、漂流模式、Live Photo 分享，以及更多相纸模板与快闪视频选项需要 Absolute。', id: 'membership' },
       { question: '如何反馈问题？', answer: '在 TestFlight 里打开 Recap，选择“发送 Beta 反馈”，附上截图会更好。', id: 'contact' },
     ],
     updates: {
