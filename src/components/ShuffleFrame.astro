@@ -1,5 +1,5 @@
 ---
-// Drift, built in CSS on a real iPhone Air bezel: the phone shows Recap's Home (a simulator capture of the latest build, iPhone 18 Pro Max scaled to the Air screen), the
+// Drift, built in CSS on a real iPhone Air bezel: the phone shows Recap's Home from an iPhone simulator capture, the
 // Drift button is tapped, the phone turns sideways and photos float up in the default depth style: far photos small, soft
 // and slow, near ones large and quick, on a dark field. The info bar shows, then tucks away while photos move, and the phone
 // turns back. One 24-second loop, played only while on screen (interactive.ts adds .is-playing). Without JavaScript, or under
@@ -35,7 +35,7 @@ const floaters = [
   { layer: 'near', x: 84, ratio: 1, phase: .15 },
 ] as const;
 // The Drift button on each capture, as a share of the screen.
-const tap = locale === 'zh' ? { x: 83.3, y: 8.7 } : { x: 79.5, y: 8.7 };
+const tap = locale === 'zh' ? { x: 83.1, y: 8.8 } : { x: 86.3, y: 8.8 };
 ---
 <div class="shuffle-demo" data-shuffle aria-hidden="true">
   <div class="shuffle-device">

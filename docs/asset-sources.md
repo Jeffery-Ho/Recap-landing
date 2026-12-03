@@ -9,9 +9,10 @@
 | `public/app-icon.png` | `Recap/Assets.xcassets/AppIconFish.appiconset/AppIconFishDefault.png` | 当前项目配置使用的主图标 |
 | `src/assets/mockups/duo-open-{zh,en}.png` | iPhone Duo 模拟器展开内屏（2853×2007）截图，合成进官方外框 `iPhone Duo - Star White - Inner Open Landscape.png` | Recap `mock` 分支 Debug 构建，2026-11-07 采集，状态栏 9:41；中文以已付费身份重拍，英文仅将随机模式按钮的锁替换为星形图标 |
 | `src/assets/mockups/hero-duo-gallery-v3-{zh,en}[-dark].png` | 首屏双手横握图：App 随机模式引导页素材 `OnboardingRandomHandTrailing`（右手，镜像后兼作左手）与 `OnboardingRandomBezelLeading/Trailing`（两半展开机身），按 `RecapOnboardingRandomPage.swift` 的坐标 4 倍合成；屏幕为 iPhone Duo 模拟器展开横屏内屏（2853×2007）的图库第 42 周截图（顶部封面取老街一帧，头像为空头像占位）（`-recap-testing-pro-entitlement`，已付费、未充电，深色版用 `simctl ui appearance dark`） | Recap `mock` 分支 Debug 构建，2026-11-08 采集 |
-| `src/assets/mockups/air-home-v2-{zh,en}.png` | 漂流模式 / Drift 演示里的主页：iPhone Air 模拟器（iOS 27.0，1260×2736）新版主页截图（地点回顾双列卡片），`-recap-photo-library-provider unsplash-lite -recap-website-photos -recap-testing-pro-entitlement`，先用 `scripts/photos/load-simulator.mjs` 装入官网照片集；状态栏 9:41 满电未充电。App 当前 fixture 不带人像头像，头像圆形区域从上一版截图原位贴回 | Recap `hos-mbp14`（9ce1ec6b）Debug 构建，2026-11-15 在临时 Air 模拟器采集，采集后模拟器已删除；中英文各一张 |
+| `src/assets/mockups/air-home-v2-{zh,en}.png` | 首屏后的「iPhone 主页」区块和漂流模式演示共用的主页截图。画面显示本周相纸、去年本周入口与回忆，原始截图 1320×2868，缩放至 Air 机身屏幕区 1260×2736 | 2026-12-03，Recap 1.0.2 (267) 本地模拟器构建，本地演示图库，中英文各一张 |
+| `src/assets/mockups/duo-{closed-home,tent-rewind,open-detail,open-drift}-{zh,en}.webp` | 「为 iPhone Duo 打造」区块的四种姿态：合上（外屏主页，Outer Closed Portrait）、帐篷模式（外屏横放、摄像头朝下，播放第 48 周快闪视频的日落一帧；官方素材没有帐篷姿态，用旋转 180° 的 Outer Closed Landscape 外框合成外屏、Inner Open Landscape 左半作另一半的内侧，按约 56° 开合角做透视投影并叠加分层机身厚度与地面阴影，视角参考模拟器 Tent 姿态）、竖向展开（照片详情，Inner Open Portrait）、横向展开（漂流模式，Inner Open Landscape）。iPhone Duo 模拟器截图（`simctl io screenshot --mask=ignored`，外屏用 `--display` 指定），合成进官方 Star White 外框后统一缩放到 0.4 倍、WebP 质量 86。照片详情用 `-recap-screenshot-photos` 日本照片集（地点由 `ScreenshotMockLocations` 模拟，英文版地图标注随模拟器系统语言显示中文），其余三张用 `-recap-website-photos` 并先用 `scripts/photos/load-simulator.mjs` 装入官网照片集（头像为通用占位）；状态栏 9:41 | 2026-12-03，Recap 1.0.2 (267) 本地模拟器构建（`ScreenshotMockLocations` 等改动未提交），中英文各一套 |
 | `src/assets/mockups/air-frame.png` | Apple Design Resources 的 iPhone Air Cloud White 竖屏外框（屏幕区 60,72 起 1260×2736） | 用于“本周”录屏，CSS 叠加 |
-| `public/onboarding/week-{zh,en}.{mp4,jpg}` | iPhone 模拟器从图库打开第 48 周再返回的录屏及首帧封面，630×1368、25 fps、H.264 | 2026-12-03，Recap 1.0.2 (267)，本地演示图库，中英文各一版 |
+| `public/onboarding/week-{zh,en}.{mp4,jpg}` | iPhone 模拟器在图库内上下滚动的录屏及首帧封面，630×1368、25 fps、H.264 | 2026-12-03，Recap 1.0.2 (267) 含年月胶囊宽度修复的本地构建，本地演示图库，中英文各一版 |
 
 首屏两台设备的演示数据（2026-11-07 采集）：用 Recap 仓库 `mock` 分支的官网截图模式 `-recap-website-photos`（`WebsiteScreenshotFixture`）启动，本周为 18 张 Retro 风格、不露人脸的无分类生活照，42 张分类照片整体前移一周（均为内置 onboarding 照片），城市归入京都、镰仓、河口湖并指定封面，智能分类解锁，跳过引导页；步骤见 Recap 仓库 `Recap/Doc/App Store Screenshot Capture.md`。Duo 用本机已展开的模拟器采集，采集前备份 App 与数据、采集后装回原构建并恢复；Air 使用临时模拟器，采集后已删除。
 | `src/assets/library/strip/remote-*.jpg` | App 演示图库（`UnsplashMockPhotoLibraryProvider.swift` 中的 Unsplash 链接），长边缩至 900px | 功能区照片条：本周区块的第 44、43 周，地点区块的雷克雅未克，以及部分智能分类 |
@@ -23,7 +24,7 @@
 
 ## 设备外框
 
-所有设备外框来自 Apple Design Resources 的官方 Product Bezels（`Bezel-iPhone-Duo.dmg` 的 Star White 展开横屏，以及 iPhone Air 竖屏），只用于首屏，按《Apple Design Resources 许可协议》用于展示 iOS App 界面的样机。截图通过 `composite.swift`（CoreGraphics）合成：以外框中心做泛洪找到透明屏幕区域，把截图画进去，再叠上外框。网页上不再用 CSS 绘制机身。
+所有设备外框来自 Apple Design Resources 的官方 Product Bezels（`Bezel-iPhone-Duo.dmg` 的 Star White 展开横屏，以及 iPhone Air 竖屏），用于首屏；「为 iPhone Duo 打造」区块另用同一套 Star White 的合上竖屏、合上横屏、展开竖屏与展开横屏外框（以 Node `sharp` 合成，同样以外框中心泛洪得到屏幕区域作截图遮罩），按《Apple Design Resources 许可协议》用于展示 iOS App 界面的样机。截图通过 `composite.swift`（CoreGraphics）合成：以外框中心做泛洪找到透明屏幕区域，把截图画进去，再叠上外框。网页上不再用 CSS 绘制机身。
 
 ## 摄影
 

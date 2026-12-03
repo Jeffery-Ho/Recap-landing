@@ -117,6 +117,64 @@ html:not(.js) .theme-toggle { display: none; }
 .week-phone { position: relative; width: min(300px, 64vw); aspect-ratio: 1380 / 2880; margin: 48px auto 0; filter: drop-shadow(0 2px 4px rgb(28 27 26 / .12)) drop-shadow(0 18px 32px rgb(28 27 26 / .18)); }
 .week-phone-screen { position: absolute; left: 4.348%; top: 2.5%; width: 91.304%; height: 95%; border-radius: 14.7% / 6.8%; overflow: hidden; background: var(--paper-deep); }
 .week-phone-bezel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Devices, right after the hero: iPhone Duo and iPhone panels behind a segmented tab bar. With JavaScript both panels share one
+   grid cell (the taller sets the height) and only the active one shows; without it they follow each other, each with its kicker. */
+.device-tabs { display: none; gap: 4px; width: fit-content; margin: 0 auto 48px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--paper-deep); }
+.js .device-tabs { display: flex; }
+.device-tab { min-height: 40px; padding: 8px 20px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--muted); font-family: var(--font-sans); font-size: 15px; font-weight: 600; line-height: 1.3; cursor: pointer; transition: background-color var(--dur-fast), color var(--dur-fast), box-shadow var(--dur-fast); }
+.device-tab:hover { color: var(--ink); }
+.device-tab[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgb(28 27 26 / .14); }
+.device-tab:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.device-panel + .device-panel { margin-top: 120px; }
+.js .device-panels { display: grid; grid-template-columns: minmax(0, 1fr); }
+.js .device-panel { grid-area: 1 / 1; min-width: 0; margin: 0; transition: opacity .3s ease, visibility .3s; }
+.js .device-panel:not(.is-active) { opacity: 0; visibility: hidden; }
+.js .device-panel .section-kicker { display: none; }
+.iphone-home { align-self: center; }
+@media (prefers-reduced-motion: reduce) { .js .device-panel { transition: none; } }
+
+/* iPhone Duo: four postures at true relative size (flex-grow = bezel width), bottom-aligned; scrolls sideways when narrow. */
+.duo-postures-head { max-width: 720px; text-align: center; }
+.duo-postures-title { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; text-wrap: balance; }
+.duo-postures-title > span { display: block; }
+.duo-postures-title .muted { color: var(--subtle); }
+.duo-postures-body { max-width: 520px; margin: 20px auto 0; color: var(--muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+.duo-postures-scroll { margin-top: 56px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.duo-postures-scroll::-webkit-scrollbar { display: none; }
+.duo-postures-row { display: flex; align-items: flex-end; gap: clamp(20px, 3vw, 44px); width: min(1280px, calc(100% - 48px)); margin: 0 auto; padding: 0; list-style: none; }
+.duo-posture { min-width: 0; margin: 0; scroll-snap-align: center; }
+.duo-posture-closed { flex: 630 1 0; }
+.duo-posture-tent { flex: 1005 1 0; }
+.duo-posture-tent img { filter: none; }
+.duo-posture-portrait { flex: 899 1 0; }
+.duo-posture-landscape { flex: 1237 1 0; }
+.duo-posture img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 30px rgb(28 27 26 / .16)); }
+.duo-posture-caption { display: flex; flex-direction: column; gap: 2px; margin-top: 20px; text-align: center; font-size: 15px; line-height: 1.4; }
+.duo-posture-caption span { color: var(--muted); }
+@media (max-width: 760px) {
+  .duo-postures-body { font-size: 16px; }
+  .duo-postures-scroll { margin-top: 40px; }
+  .duo-postures-row { width: max-content; padding-inline: 24px; gap: 24px; }
+  .duo-posture-closed { flex: none; width: 210px; }
+  .duo-posture-tent { flex: none; width: 335px; }
+  .duo-posture-portrait { flex: none; width: 300px; }
+  .duo-posture-landscape { flex: none; width: 412px; }
+}
+.iphone-home-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 72px; max-width: 880px; }
+.iphone-home-copy .section-kicker { margin-inline: 0; }
+.iphone-home-title { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; text-wrap: balance; }
+.iphone-home-title > span { display: block; }
+.iphone-home-title .muted { color: var(--subtle); }
+.iphone-home-body { max-width: 420px; margin-top: 20px; color: var(--muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
+.iphone-home-phone { width: 280px; margin: 0; }
+.week-phone-screen > img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) {
+  .iphone-home-grid { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .iphone-home-copy .section-kicker { margin-inline: auto; }
+  .iphone-home-body { margin-inline: auto; font-size: 16px; }
+  .iphone-home-phone { width: min(260px, 64vw); margin-inline: auto; }
+}
 .strip-pill { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: calc(100% - 32px); min-height: 52px; margin: 0 auto; padding: 0 24px 0 18px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-pill); box-shadow: 0 14px 34px -18px rgb(28 27 26 / .35); font-size: 16px; font-weight: 600; }
 .strip-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: var(--accent-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .strip-text { min-width: 1ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

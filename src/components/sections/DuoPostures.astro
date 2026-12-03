@@ -1,0 +1,43 @@
+---
+// The iPhone Duo tab of Devices.astro: Recap on iPhone Duo in four postures, in Apple's bezels at their true relative size and bottom-aligned —
+// closed (Home on the outer screen), tent (Rewind on the outer screen, camera at the bottom; a perspective render built from the flat bezels), open upright (photo detail with place and map) and open sideways (Drift). The captures
+// sit inside the official Star White bezels (see docs/asset-sources.md); as app screens, not photos, they are data-frame.
+// On narrow screens the row keeps its proportions and scrolls sideways.
+import { Image } from 'astro:assets';
+import closedEn from '../../assets/mockups/duo-closed-home-en.webp';
+import closedZh from '../../assets/mockups/duo-closed-home-zh.webp';
+import detailEn from '../../assets/mockups/duo-open-detail-en.webp';
+import detailZh from '../../assets/mockups/duo-open-detail-zh.webp';
+import driftEn from '../../assets/mockups/duo-open-drift-en.webp';
+import driftZh from '../../assets/mockups/duo-open-drift-zh.webp';
+import tentEn from '../../assets/mockups/duo-tent-rewind-en.webp';
+import tentZh from '../../assets/mockups/duo-tent-rewind-zh.webp';
+import { copy, type Locale } from '../../data/site';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = copy[locale].duoPostures;
+const zh = locale === 'zh';
+const shots = [
+  { src: zh ? closedZh : closedEn, kind: 'closed', widths: [320, 630], sizes: '(max-width: 760px) 210px, 13vw' },
+  { src: zh ? tentZh : tentEn, kind: 'tent', widths: [503, 1005], sizes: '(max-width: 760px) 335px, 21vw' },
+  { src: zh ? detailZh : detailEn, kind: 'portrait', widths: [450, 899], sizes: '(max-width: 760px) 300px, 19vw' },
+  { src: zh ? driftZh : driftEn, kind: 'landscape', widths: [620, 1237], sizes: '(max-width: 760px) 412px, 26vw' },
+];
+---
+<div class="device-panel duo-postures is-active" id="device-panel-duo" data-device-panel>
+  <div class="container duo-postures-head" data-enter>
+    <p class="section-kicker">{t.kicker}</p>
+    <h2 id="duo-postures-title" class="duo-postures-title"><span>{t.title[0]}</span> <span class="muted">{t.title[1]}</span></h2>
+    <p class="duo-postures-body">{t.body}</p>
+  </div>
+  <div class="duo-postures-scroll">
+    <ul class="duo-postures-row" role="list">
+      {shots.map((shot, i) => (
+        <li class={`duo-posture duo-posture-${shot.kind}`} data-enter>
+          <Image src={shot.src} alt={t.postures[i].alt} widths={shot.widths} sizes={shot.sizes} format="webp" loading="lazy" data-frame />
+          <p class="duo-posture-caption"><strong>{t.postures[i].label}</strong><span>{t.postures[i].text}</span></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>

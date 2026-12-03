@@ -188,6 +188,24 @@ export const copy = {
       hand: 'Recap’s Gallery on an unfolded iPhone Duo held in both hands: weeks in the sidebar, the week’s photos beside them.',
       also: 'Also available on iPhone and iPad',
     },
+    devices: { label: 'Recap on iPhone Duo and iPhone' },
+    duoPostures: {
+      kicker: 'For iPhone Duo',
+      title: ['Folded or open,', 'it fits how you hold it.'],
+      body: 'Glance at this week on the outer screen, or prop it up for Rewind. Unfold for full details and maps, or turn it sideways to fill the screen with Drift.',
+      postures: [
+        { label: 'Closed', text: 'Home on the outer screen', alt: 'iPhone Duo closed, showing Recap’s Home with this week’s stack of prints on the outer screen.' },
+        { label: 'Tent', text: 'Rewind on the outer screen', alt: 'iPhone Duo standing like a tent, playing this week’s Rewind on the outer screen: a sunset over the sea, Monday 6:47 PM.' },
+        { label: 'Open', text: 'Photo details and map', alt: 'iPhone Duo open upright, showing a photo of Tokyo Tower with its place, a map and photo info.' },
+        { label: 'Landscape', text: 'Full-screen Drift', alt: 'iPhone Duo open sideways, with Drift floating photos of the sea and clouds across the inner screen.' },
+      ],
+    },
+    iphoneHome: {
+      kicker: 'For iPhone',
+      title: ['In your pocket,', 'every week at a glance.'],
+      body: 'Home stacks this week’s photos like prints, with past years and your memories right below. Open with one hand and start flipping.',
+      alt: 'Recap’s Home on iPhone with this week’s stack of photo prints, a shortcut to the same week last year, and Memories below.',
+    },
     badge: { join: 'Join on', joinMain: 'TestFlight', soon: 'Coming soon to the', soonMain: 'App Store' },
     privacySection: {
       title: ['Your photos stay on your phone.', 'No account. No cloud album.'],
@@ -374,6 +392,24 @@ export const copy = {
       label: '围绕 Recap 的近几周照片',
       hand: '双手横握展开的 iPhone Duo，Recap 图库左侧按周列出，右侧是这一周的照片。',
       also: '同样支持 iPhone 与 iPad',
+    },
+    devices: { label: 'iPhone Duo 与 iPhone 上的 Recap' },
+    duoPostures: {
+      kicker: '为 iPhone Duo 打造',
+      title: ['合上或展开，', '怎么拿都顺手。'],
+      body: '合上外屏随手看本周，立起来放一段快闪视频；展开看详情与地图，横过来让漂流模式铺满整块大屏。',
+      postures: [
+        { label: '合上', text: '外屏看本周', alt: '合上的 iPhone Duo，外屏显示 Recap 主页和本周相纸。' },
+        { label: '帐篷模式', text: '外屏播快闪视频', alt: '像帐篷一样立起的 iPhone Duo，外屏正在播放本周快闪视频：周一 18:47 海上的日落。' },
+        { label: '展开', text: '查看详情与地图', alt: '竖向展开的 iPhone Duo，显示一张东京塔照片及其地点、地图和照片信息。' },
+        { label: '展开横放', text: '全屏漂流模式', alt: '横向展开的 iPhone Duo，漂流模式让海与云的照片在内屏上漂浮。' },
+      ],
+    },
+    iphoneHome: {
+      kicker: '为 iPhone 打造',
+      title: ['装进口袋，', '随时翻看每一周。'],
+      body: '这一周的照片叠成一摞相纸，往年同周与回忆就在下面。随时打开，单手就能翻看。',
+      alt: 'iPhone 上的 Recap 主页，显示本周照片相纸、去年本周入口和下方的回忆。',
     },
     badge: { join: '加入', joinMain: 'TestFlight', soon: '即将上架', soonMain: 'App Store' },
     privacySection: {

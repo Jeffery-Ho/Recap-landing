@@ -2,7 +2,15 @@
 
 ## 2026-12-03
 
-- 「每周回顾」卡片的中英文录屏与封面使用本地演示图库重新采集，展示从图库打开第 48 周再返回。通过 `npm run build` 与 `npm run verify`。
+- 首屏之后的设备章节改为 tab 切换（`sections/Devices.astro`，中英文）：「为 iPhone Duo 打造」与「为 iPhone 打造」合为一个章节，顶部分段 tab 切换，两个面板叠在同一网格格子里、切换时简单淡入淡出且不改变页面高度，支持方向键/Home/End，未启用 JavaScript 时两个面板依次展示。验证：`npx astro check`、`npm run build`、`npm run verify` 通过；在内置浏览器检查了中文 1440px 下点击与方向键切换（`aria-selected`、`inert` 正确）及英文 375px（修复了窄屏下横向滚动行撑宽网格、标题被挤出屏幕的问题）。
+
+- 新增「为 iPhone Duo 打造」面板（`sections/DuoPostures.astro`，中英文）：用官方 Star White 外框按真实相对尺寸、底部对齐展示四种姿态——合上（外屏主页）、帐篷模式（约 56° 开合、摄像头朝下，外屏播放快闪视频；由官方平面外框透视渲染）、竖向展开（照片详情、地点与地图）、横向展开（漂流模式铺满全屏）；窄屏保持比例横向滑动。截图均为 iPhone Duo 模拟器实拍并合成为 WebP（`data-frame`）。验证：`npx astro check`（0 错误、0 警告）、`npm run build` 与 `npm run verify` 通过；在内置浏览器检查了英文 1440px 宽度和中文 375px 宽度（横向滑动、页面无溢出，浅色/深色主题）。
+
+- 用本地演示图库的新版 App 主页截图替换「iPhone 主页」和「漂流模式」共用的中英文素材，更新漂流按钮的点按位置。通过官网构建与站点检查，并在浏览器检查中英文截图和漂流演示起始画面。
+
+- 首屏之后新增「iPhone 主页」区块（`sections/IphoneHome.astro`，中英文）：首屏保留手持 Duo 作为滚动放大的唯一主体，紧接一屏左文右机展示 iPhone Air 上的 Recap 主页（复用 `air-home-v2` 截图与 `air-frame` 机框），窄屏改为上下堆叠。主页截图与 Drift 演示共用，标记为 `data-frame`，`verify-build.mjs` 注释同步说明 App 截图可重复。验证：`npx astro check`（0 错误）、`npm run build` 与 `npm run verify` 通过；在内置浏览器中检查了中文页桌面（1024px，深色/浅色）与手机宽度（375px，无横向溢出）。
+
+- 「每周回顾」卡片的中英文录屏与封面使用修正年月胶囊宽度的 App 构建重新采集，展示在本地演示图库内上下滚动浏览周卡片。通过 `npm run build` 与 `npm run verify`。
 
 - 配合 App 最新功能更新，全面对齐 Rewind、Drift、Share、相纸与往年同周免费（中英文同步）：
   - **Rewind / 快闪视频**：中文统一本地化为「快闪视频」（英文保留 `Rewind`）；`scenes/RewindScene.astro` 对齐 App 的 `RecapOnboardingRewindPage`（满幅封面「快闪视频 · 第 48 周」→ 满幅快闪照片与底部「星期 · 时刻」→ 3×3 圆角拼图逐格淡入 → 末尾黑场过渡，去掉旧的上下黑边、文件夹图标、分享按钮与底部比例胶囊）。

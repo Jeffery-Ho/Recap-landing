@@ -364,3 +364,38 @@ for (const heatmap of document.querySelectorAll<HTMLElement>('[data-heatmap]')) 
     if (!entry.isIntersecting) running = false;
   }, { threshold: 0.3 }).observe(heatmap);
 }
+
+// Devices tabs: iPhone Duo and iPhone panels share one grid cell; the selected tab's panel shows, the other is inert.
+// Arrow keys, Home and End move between tabs, as in a WAI-ARIA tablist.
+for (const root of document.querySelectorAll<HTMLElement>('[data-devices]')) {
+  const list = root.querySelector<HTMLElement>('[data-device-tabs]');
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-device-tab]')];
+  const panels = [...root.querySelectorAll<HTMLElement>('[data-device-panel]')];
+  if (!list || tabs.length !== panels.length) continue;
+  list.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('role', 'tab');
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', tab.id);
+  });
+  const select = (index: number, focus = false) => {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      panels[i].classList.toggle('is-active', on);
+      panels[i].inert = !on;
+    });
+    if (focus) tabs[index].focus();
+  };
+  tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+  list.addEventListener('keydown', (event) => {
+    const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (current < 0) return;
+    const next = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    select((next + tabs.length) % tabs.length, true);
+  });
+  select(0);
+}

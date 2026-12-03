@@ -1,0 +1,28 @@
+---
+// The iPhone tab of Devices.astro: Recap's Home on a single iPhone Air, so the hero keeps one subject for its scroll zoom while
+// iPhone still gets its own moment. The Home capture is the same one Drift opens on; as an app screen (not a photo) it is
+// marked data-frame, like the bezel, so the one-photo-per-page check lets it repeat. Copy on one side, the phone on the other; stacked on narrow screens.
+import { Image } from 'astro:assets';
+import bezel from '../../assets/mockups/air-frame.png';
+import homeZh from '../../assets/mockups/air-home-v2-zh.png';
+import homeEn from '../../assets/mockups/air-home-v2-en.png';
+import { copy, type Locale } from '../../data/site';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = copy[locale].iphoneHome;
+---
+<div class="device-panel iphone-home" id="device-panel-iphone" data-device-panel>
+  <div class="container iphone-home-grid">
+    <div class="iphone-home-copy" data-enter>
+      <p class="section-kicker">{t.kicker}</p>
+      <h2 id="iphone-home-title" class="iphone-home-title"><span>{t.title[0]}</span> <span class="muted">{t.title[1]}</span></h2>
+      <p class="iphone-home-body">{t.body}</p>
+    </div>
+    <div class="week-phone iphone-home-phone" data-enter>
+      <div class="week-phone-screen">
+        <Image src={locale === 'zh' ? homeZh : homeEn} alt={t.alt} widths={[320, 640, 960]} sizes="(max-width: 640px) 64vw, 300px" format="webp" loading="lazy" data-frame />
+      </div>
+      <Image class="week-phone-bezel" src={bezel} alt="" widths={[320, 640, 960]} sizes="(max-width: 640px) 64vw, 300px" format="webp" loading="lazy" data-frame />
+    </div>
+  </div>
+</div>

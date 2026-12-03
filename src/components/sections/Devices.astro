@@ -1,0 +1,24 @@
+---
+// Right after the hero: one chapter for the two devices, switched by tabs — iPhone Duo first (its four postures), then
+// iPhone (Home on a single iPhone Air). The tab labels are the panels' kickers. interactive.ts turns the buttons into a
+// tablist and stacks both panels in one grid cell, so switching never moves the page below; without JavaScript the tabs
+// stay hidden and both panels follow each other, each with its own kicker.
+import DuoPostures from './DuoPostures.astro';
+import IphoneHome from './IphoneHome.astro';
+import { copy, type Locale } from '../../data/site';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const c = copy[locale];
+const tabs = [{ id: 'duo', label: c.duoPostures.kicker }, { id: 'iphone', label: c.iphoneHome.kicker }];
+---
+<section class="section devices" aria-label={c.devices.label} data-devices>
+  <div class="device-tabs" data-device-tabs>
+    {tabs.map((tab, i) => (
+      <button class="device-tab" type="button" id={`device-tab-${tab.id}`} aria-controls={`device-panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-device-tab>{tab.label}</button>
+    ))}
+  </div>
+  <div class="device-panels">
+    <DuoPostures locale={locale} />
+    <IphoneHome locale={locale} />
+  </div>
+</section>
