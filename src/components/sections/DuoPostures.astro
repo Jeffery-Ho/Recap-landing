@@ -2,7 +2,10 @@
 // The iPhone Duo tab of Devices.astro: Recap on iPhone Duo in four postures, in Apple's bezels at their true relative size and bottom-aligned —
 // closed (Home on the outer screen), tent (Rewind on the outer screen, camera at the bottom; a perspective render built from the flat bezels), open upright (photo detail with place and map) and open sideways (Drift). The captures
 // sit inside the official Star White bezels (see docs/asset-sources.md); as app screens, not photos, they are data-frame.
-// On narrow screens the row keeps its proportions and scrolls sideways.
+// The row is a gesture carousel at every width, with no arrows or indicators: the posture in the middle is centered at full
+// size and its neighbours peek in at the sides, smaller and faded. interactive.ts moves the row with a drag (touch or mouse),
+// a sideways trackpad swipe, a click on a neighbour or the arrow keys, and eases it onto the nearest posture on release.
+// Without JavaScript the row simply scrolls sideways.
 import { Image } from 'astro:assets';
 import closedEn from '../../assets/mockups/duo-closed-home-en.webp';
 import closedZh from '../../assets/mockups/duo-closed-home-zh.webp';
@@ -18,10 +21,10 @@ const { locale } = Astro.props;
 const t = copy[locale].duoPostures;
 const zh = locale === 'zh';
 const shots = [
-  { src: zh ? closedZh : closedEn, kind: 'closed', widths: [320, 630], sizes: '(max-width: 760px) 210px, 13vw' },
-  { src: zh ? tentZh : tentEn, kind: 'tent', widths: [503, 1005], sizes: '(max-width: 760px) 335px, 21vw' },
-  { src: zh ? detailZh : detailEn, kind: 'portrait', widths: [450, 899], sizes: '(max-width: 760px) 300px, 19vw' },
-  { src: zh ? driftZh : driftEn, kind: 'landscape', widths: [620, 1237], sizes: '(max-width: 760px) 412px, 26vw' },
+  { src: zh ? closedZh : closedEn, kind: 'closed', widths: [320, 630], sizes: 'min(265px, max(210px, 26.5vw))' },
+  { src: zh ? tentZh : tentEn, kind: 'tent', widths: [503, 1005], sizes: 'min(422px, max(335px, 42.2vw))' },
+  { src: zh ? detailZh : detailEn, kind: 'portrait', widths: [450, 899], sizes: 'min(378px, max(300px, 37.8vw))' },
+  { src: zh ? driftZh : driftEn, kind: 'landscape', widths: [620, 1237], sizes: 'min(520px, max(412px, 52vw))' },
 ];
 ---
 <div class="device-panel duo-postures is-active" id="device-panel-duo" data-device-panel>
@@ -30,14 +33,16 @@ const shots = [
     <h2 id="duo-postures-title" class="duo-postures-title"><span>{t.title[0]}</span> <span class="muted">{t.title[1]}</span></h2>
     <p class="duo-postures-body">{t.body}</p>
   </div>
-  <div class="duo-postures-scroll">
+  <div class="duo-carousel" role="region" aria-roledescription="carousel" aria-labelledby="duo-postures-title" data-duo-carousel>
+    <div class="duo-postures-scroll" data-duo-scroll>
     <ul class="duo-postures-row" role="list">
       {shots.map((shot, i) => (
         <li class={`duo-posture duo-posture-${shot.kind}`} data-enter>
-          <Image src={shot.src} alt={t.postures[i].alt} widths={shot.widths} sizes={shot.sizes} format="webp" loading="lazy" data-frame />
+          <Image src={shot.src} alt={t.postures[i].alt} widths={shot.widths} sizes={shot.sizes} format="webp" loading="lazy" draggable="false" data-frame />
           <p class="duo-posture-caption"><strong>{t.postures[i].label}</strong><span>{t.postures[i].text}</span></p>
         </li>
       ))}
     </ul>
+    </div>
   </div>
 </div>

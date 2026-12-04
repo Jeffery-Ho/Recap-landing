@@ -399,3 +399,117 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-devices]')) {
   });
   select(0);
 }
+
+// iPhone Duo postures carousel, moved by gesture only: the row is a track translated by --x. A drag (touch or mouse) moves it
+// with the pointer, rubber-banding past the ends, and on release it eases onto the nearest posture (a quick flick moves one); a sideways
+// trackpad swipe, a click on a neighbour and the arrow keys step one posture. --focus scales and fades each posture with its
+// distance from the middle: live while dragging, eased by CSS otherwise.
+for (const scroll of document.querySelectorAll<HTMLElement>('[data-duo-scroll]')) {
+  const row = scroll.querySelector<HTMLElement>('.duo-postures-row');
+  if (!row) continue;
+  const items = [...row.querySelectorAll<HTMLElement>('.duo-posture')];
+  scroll.tabIndex = 0;
+  let centers: number[] = [];
+  let current = 0;
+  let x = 0;
+  const xFor = (index: number) => scroll.clientWidth / 2 - centers[index];
+  const measure = () => { centers = items.map((item) => item.offsetLeft + item.offsetWidth / 2); };
+  const paint = () => {
+    row.style.setProperty('--x', `${x.toFixed(1)}px`);
+    const middle = scroll.clientWidth / 2 - x;
+    const step = (centers[centers.length - 1] - centers[0]) / Math.max(items.length - 1, 1);
+    items.forEach((item, i) => item.style.setProperty('--focus', Math.max(0, 1 - Math.abs(centers[i] - middle) / step).toFixed(3)));
+  };
+  const go = (index: number) => {
+    current = Math.max(0, Math.min(items.length - 1, index));
+    items.forEach((item, i) => item.classList.toggle('is-current', i === current));
+    x = xFor(current);
+    paint();
+  };
+  const still = (fn: () => void) => {
+    scroll.classList.add('is-still');
+    fn();
+    void row.offsetWidth;
+    scroll.classList.remove('is-still');
+  };
+  still(() => { measure(); go(0); });
+  window.addEventListener('resize', () => still(() => { measure(); go(current); }));
+
+  // Drag: horizontal movement past a few pixels takes the pointer; vertical movement is left to the page (touch-action: pan-y).
+  let start: { id: number; x: number; y: number; base: number } | null = null;
+  let dragging = false;
+  let moved = false;
+  let samples: { x: number; t: number }[] = [];
+  scroll.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY, base: x };
+    moved = false;
+    samples = [{ x: event.clientX, t: event.timeStamp }];
+  });
+  scroll.addEventListener('pointermove', (event) => {
+    if (!start || event.pointerId !== start.id) return;
+    const dx = event.clientX - start.x;
+    if (!dragging) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(event.clientY - start.y) > Math.abs(dx)) { start = null; return; }
+      dragging = moved = true;
+      scroll.setPointerCapture(event.pointerId);
+      scroll.classList.add('is-dragging');
+    }
+    const min = xFor(items.length - 1);
+    const max = xFor(0);
+    const raw = start.base + dx;
+    x = raw > max ? max + (raw - max) * .35 : raw < min ? min + (raw - min) * .35 : raw;
+    samples.push({ x: event.clientX, t: event.timeStamp });
+    if (samples.length > 5) samples.shift();
+    paint();
+  });
+  const release = (event: PointerEvent) => {
+    if (!start || event.pointerId !== start.id) return;
+    start = null;
+    if (!dragging) return;
+    dragging = false;
+    scroll.classList.remove('is-dragging');
+    // Speed over the last 100 ms, so a drag that pauses before release is not a flick.
+    const last = samples[samples.length - 1];
+    const first = samples.find((sample) => sample.t >= event.timeStamp - 100) ?? last;
+    const velocity = event.type === 'pointercancel' ? 0 : (last.x - first.x) / Math.max(last.t - first.t, 1);
+    // Settle on the posture nearest the middle; a quick flick that has not passed halfway still moves one posture its way.
+    const middle = scroll.clientWidth / 2 - x;
+    let nearest = 0;
+    centers.forEach((center, i) => { if (Math.abs(center - middle) < Math.abs(centers[nearest] - middle)) nearest = i; });
+    if (nearest === current && Math.abs(velocity) > .3) nearest -= Math.sign(velocity);
+    go(nearest);
+  };
+  scroll.addEventListener('pointerup', release);
+  scroll.addEventListener('pointercancel', release);
+  // A click that ends a drag does nothing; otherwise a click on a neighbour brings it to the middle.
+  scroll.addEventListener('click', (event) => {
+    if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; return; }
+    const item = (event.target as HTMLElement).closest<HTMLElement>('.duo-posture');
+    if (item) go(items.indexOf(item));
+  }, true);
+
+  // Sideways trackpad swipe: one posture per swipe; the swipe's trailing momentum events are ignored until they stop.
+  let wheelSum = 0;
+  let wheelLock = false;
+  let wheelIdle = 0;
+  scroll.addEventListener('wheel', (event) => {
+    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;
+    event.preventDefault();
+    window.clearTimeout(wheelIdle);
+    wheelIdle = window.setTimeout(() => { wheelLock = false; wheelSum = 0; }, 180);
+    if (wheelLock) return;
+    wheelSum += event.deltaX;
+    if (Math.abs(wheelSum) < 30) return;
+    go(current + Math.sign(wheelSum));
+    wheelLock = true;
+  }, { passive: false });
+
+  scroll.addEventListener('keydown', (event) => {
+    const next = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: items.length - 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    go(next);
+  });
+}

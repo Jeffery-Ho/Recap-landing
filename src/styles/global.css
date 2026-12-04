@@ -134,32 +134,41 @@ html:not(.js) .theme-toggle { display: none; }
 .iphone-home { align-self: center; }
 @media (prefers-reduced-motion: reduce) { .js .device-panel { transition: none; } }
 
-/* iPhone Duo: four postures at true relative size (flex-grow = bezel width), bottom-aligned; scrolls sideways when narrow. */
+/* iPhone Duo: four postures at true relative size (width = bezel width), bottom-aligned, in a centered carousel. */
 .duo-postures-head { max-width: 720px; text-align: center; }
 .duo-postures-title { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; text-wrap: balance; }
 .duo-postures-title > span { display: block; }
 .duo-postures-title .muted { color: var(--subtle); }
 .duo-postures-body { max-width: 520px; margin: 20px auto 0; color: var(--muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
-.duo-postures-scroll { margin-top: 56px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.duo-carousel { position: relative; margin-top: 56px; }
+.duo-postures-scroll { position: relative; --duo-u: clamp(.3334px, .042vw, .42px); overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
 .duo-postures-scroll::-webkit-scrollbar { display: none; }
-.duo-postures-row { display: flex; align-items: flex-end; gap: clamp(20px, 3vw, 44px); width: min(1280px, calc(100% - 48px)); margin: 0 auto; padding: 0; list-style: none; }
-.duo-posture { min-width: 0; margin: 0; scroll-snap-align: center; }
-.duo-posture-closed { flex: 630 1 0; }
-.duo-posture-tent { flex: 1005 1 0; }
+/* Each posture is its bezel width x --duo-u; the end paddings let the first and last postures reach the middle. */
+.duo-postures-row { display: flex; align-items: flex-end; gap: clamp(24px, 3vw, 44px); width: max-content; margin: 0; padding: 0 calc(50% - 618.5 * var(--duo-u)) 0 calc(50% - 315 * var(--duo-u)); list-style: none; }
+.duo-posture { flex: none; margin: 0; scroll-snap-align: center; }
+.duo-posture-closed { width: calc(630 * var(--duo-u)); }
+.duo-posture-tent { width: calc(1005 * var(--duo-u)); }
 .duo-posture-tent img { filter: none; }
-.duo-posture-portrait { flex: 899 1 0; }
-.duo-posture-landscape { flex: 1237 1 0; }
-.duo-posture img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 30px rgb(28 27 26 / .16)); }
+.duo-posture-portrait { width: calc(899 * var(--duo-u)); }
+.duo-posture-landscape { width: calc(1237 * var(--duo-u)); }
+.duo-posture img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 30px rgb(28 27 26 / .16)); -webkit-user-drag: none; }
 .duo-posture-caption { display: flex; flex-direction: column; gap: 2px; margin-top: 20px; text-align: center; font-size: 15px; line-height: 1.4; }
 .duo-posture-caption span { color: var(--muted); }
+/* With JavaScript the row is a track moved by transform (--x); --focus (1 in the middle, 0 a posture away) shrinks the
+   neighbours' bezels from their bottom edge and fades them with their captions — on the children, as the li runs data-enter.
+   Between gestures both ease; while a finger or the mouse holds the row they follow it directly (.is-dragging). */
+.js .duo-postures-scroll { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.js .duo-postures-scroll:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; border-radius: 12px; }
+.js .duo-postures-row { transform: translate3d(var(--x, 0px), 0, 0); transition: transform .7s var(--ease-out); will-change: transform; }
+.js .duo-posture > * { opacity: calc(.4 + .6 * var(--focus, 1)); transition: opacity .7s var(--ease-out); }
+.js .duo-posture img { transform: scale(calc(.8 + .2 * var(--focus, 1))); transform-origin: 50% 100%; transition: transform .7s var(--ease-out), opacity .7s var(--ease-out); will-change: transform; }
+.js .duo-posture:not(.is-current) { cursor: pointer; }
+.js .duo-postures-scroll.is-dragging { cursor: grabbing; }
+.js .duo-postures-scroll.is-dragging .duo-postures-row, .js .duo-postures-scroll.is-dragging .duo-posture > *, .js .duo-postures-scroll.is-still .duo-postures-row, .js .duo-postures-scroll.is-still .duo-posture > * { transition: none; }
+@media (prefers-reduced-motion: reduce) { .js .duo-postures-row, .js .duo-posture > * { transition-duration: .01ms; } }
 @media (max-width: 760px) {
   .duo-postures-body { font-size: 16px; }
-  .duo-postures-scroll { margin-top: 40px; }
-  .duo-postures-row { width: max-content; padding-inline: 24px; gap: 24px; }
-  .duo-posture-closed { flex: none; width: 210px; }
-  .duo-posture-tent { flex: none; width: 335px; }
-  .duo-posture-portrait { flex: none; width: 300px; }
-  .duo-posture-landscape { flex: none; width: 412px; }
+  .duo-carousel { margin-top: 40px; }
 }
 .iphone-home-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 72px; max-width: 880px; }
 .iphone-home-copy .section-kicker { margin-inline: 0; }
