@@ -69,8 +69,8 @@ for (const strip of document.querySelectorAll<HTMLElement>('[data-strip]')) {
 
 // Feature gallery, after Polaris v2: the current slide's dot fills over 8 s, then the next slide scrolls in. Clicking a
 // dot or a faded slide, swiping, or the arrow keys pick a slide and restart the bar. The bar pauses while the gallery
-// is off screen, hovered or focused, or the tab is hidden; under reduced motion nothing advances on its own. A reload
-// always starts from the first slide.
+// is hovered or focused, partially off screen, or the tab is hidden; under reduced motion nothing advances on its own.
+// A load/reload or scrolling completely off screen resets to the first slide so playback starts from the beginning.
 for (const gallery of document.querySelectorAll<HTMLElement>('[data-feature-gallery]')) {
   const track = gallery.querySelector<HTMLElement>('[data-feature-track]');
   const slides = [...gallery.querySelectorAll<HTMLElement>('[data-feature-slide]')];
@@ -80,9 +80,15 @@ for (const gallery of document.querySelectorAll<HTMLElement>('[data-feature-gall
   let onScreen = false;
   let held = false;
   let settle = 0;
+  let freshStart = true;
 
   const updatePlaying = () => {
-    gallery.dataset.playing = String(onScreen && !held && !document.hidden && !reduceMotion.matches);
+    const playing = onScreen && !held && !document.hidden && !reduceMotion.matches;
+    gallery.dataset.playing = String(playing);
+    if (playing && freshStart) {
+      freshStart = false;
+      restartBar();
+    }
   };
   const restartBar = () => {
     dots.forEach((dot) => dot.classList.remove('is-running'));
@@ -93,6 +99,7 @@ for (const gallery of document.querySelectorAll<HTMLElement>('[data-feature-gall
   };
   const mark = (index: number) => {
     current = index;
+    freshStart = false;
     slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
     dots.forEach((dot, i) => {
       dot.classList.toggle('is-current', i === index);
@@ -128,23 +135,37 @@ for (const gallery of document.querySelectorAll<HTMLElement>('[data-feature-gall
     }, 120);
   }, { passive: true });
 
+  // Reset to the first slide (and restart any looping slide video): used on load/reload, bfcache restore, and after
+  // scrolling completely off screen so playback always starts cleanly from slide 0.
+  const toFirst = () => {
+    window.clearTimeout(settle);
+    track.scrollTo({ left: slides[0].offsetLeft - (track.clientWidth - slides[0].offsetWidth) / 2, behavior: 'instant' });
+    for (const video of gallery.querySelectorAll<HTMLVideoElement>('[data-loop-video]')) {
+      if (video.currentTime > 0) video.currentTime = 0;
+    }
+    mark(0);
+    freshStart = !onScreen || held || document.hidden;
+  };
+
   const hold = (value: boolean) => { held = value; updatePlaying(); };
   gallery.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hold(true); });
   gallery.addEventListener('pointerleave', () => hold(false));
   gallery.addEventListener('focusin', (event) => { if ((event.target as HTMLElement).matches(':focus-visible')) hold(true); });
   gallery.addEventListener('focusout', (event) => { if (!gallery.contains(event.relatedTarget as Node)) hold(false); });
   document.addEventListener('visibilitychange', updatePlaying);
-  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; updatePlaying(); }, { threshold: 0.4 }).observe(gallery);
-  // Always start from the first slide: browsers restore the track's sideways scroll on reload (and from the back-forward
-  // cache), which would otherwise land on whichever slide was showing before.
-  const toFirst = () => {
-    window.clearTimeout(settle);
-    track.scrollTo({ left: slides[0].offsetLeft - (track.clientWidth - slides[0].offsetWidth) / 2, behavior: 'instant' });
-    mark(0);
-  };
+  new IntersectionObserver(([entry]) => {
+    const visible = entry.isIntersecting && entry.intersectionRatio >= 0.4;
+    onScreen = visible;
+    if (!entry.isIntersecting) toFirst();
+    updatePlaying();
+  }, { threshold: [0, 0.4] }).observe(gallery);
+
   toFirst();
   window.addEventListener('load', toFirst);
-  window.addEventListener('pageshow', (event) => { if (event.persisted) toFirst(); });
+  window.addEventListener('pageshow', () => {
+    toFirst();
+    requestAnimationFrame(toFirst);
+  });
   updatePlaying();
 }
 
