@@ -1,6 +1,24 @@
 # Changelog
 
+## 2026-12-05
+
+- 客厅图改用 iPhone 17 模拟器上 Recap 的原生「宠物好友」详情页截图，保留全宽封面、日期、张数和瀑布流，使用六张已署名的 Unsplash 演示照片。复盘图移除笔记本和笔，热茶改为冰咖啡。卧室图移除水杯和叶子。同步更新中英文替代文字。通过 `npm run check`、`npm run build` 和 `npm run verify`，并目视核对三张成图。
+
+- 更新客厅图的「宠物好友」照片墙，用六张不同的 Unsplash 照片作合成参考，加入新生儿和幼童与猫狗相处的画面。同步更新中英文替代文字，并在照片来源页注明摄影师。通过 `npm run check`、`npm run build` 与 `npm run verify`，逐格目视检查手机画面。
+
+- 更新首页四张生活场景图的 Recap 屏幕。客厅显示「宠物好友」照片墙，机舱显示展开的 iPhone Duo 上的京都照片详情与地图，窗边显示 iPhone 主页，夜间书桌显示合上后的 iPhone Duo 外屏主页。同步更新中英文图片替代文字。通过 `npm run check`、`npm run build` 和 `npm run verify`，并在本地浏览器核对英文页面的四张图与中文页面的加载状态。
+
+## 2026-12-05
+
+- 参考 `readmate.app/zh-hans` 升级中文标题字体与字重层级（`src/styles/zh-title-font.css`、`src/styles/global.css`）：重新生成覆盖当前中文页全部 204 个标题汉字的 `Noto Serif SC` `500` 子集（`noto-serif-sc-500.woff2`，38.1 KB），并新增 Hero 主标题专用 `700`（Bold）子集（`noto-serif-sc-700.woff2`，2.4 KB）；将 `.bento-title`、`.duo-postures-title`、`.iphone-home-title` 纳入 `Noto Serif SC` 范围，Hero 主标题设为 `700` 字重、区块标题保持 `500` 字重并采用 `-0.02em` 微收紧字距。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页构建完成）与 `npm run verify`（含中文标题字体大小与预加载校验）全部通过。
+
+- 将中文「整理方案」眉标简化为「整理」（`sections/How.astro`、`scripts/verify-build.mjs`），并将「Recap 助手」从整理 carousel 移至年度统计章节（`sections/Heatmap.astro`，`#stats`）下方以双卡成组呈现，统一中英文标题为「这一年，看得见，也找得到。」/ “A year of your days, seen and searchable.”，同步更新 `site.ts` 与 `llms.ts`；同时修正 `Rewind / 快闪视频` 文案为针对过往某一周。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页构建完成）与 `npm run verify`（12 路由、362 链接校验）全部通过。
+
+- 移除功能展示区中的专属付费标注（`How` 的「回忆」与 `Browse` 的「漂流模式」移除 `Absolute 功能` / `Part of Absolute` 提示，同步清理 `src/data/site.ts`、`src/components/sections/Browse.astro` 与 `src/data/llms.ts`），付费权益说明统一保留在定价区与常见问题中。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页构建完成）与 `npm run verify`（12 路由、362 链接校验）全部通过。
+
 ## 2026-12-04
+
+- 首屏之后新增「四大生活场景」2×2 全实拍画报区块（`sections/Scenarios.astro`，中英文，主标题「珍藏每一个瞬间」/ “Cherish every moment.”），覆盖飞行回顾、家庭相册（家人、孩子与宠物随时翻看）、每周复盘与隐私记录四张场景图（`scene-flight-v3.jpg`、`scene-family-v3.jpg`、`scene-weekly-v3.jpg`、`scene-privacy-v3.jpg`），照片保持无角标纯净画面；同步将「桌面/床头相框」与「旅途/纪念日留念」融入下方 `Browse`（发现）与 `Share`（分享）章节文案，并将 `Devices` 下移至年度热力图之后。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页构建完成）与 `npm run verify`（12 路由、362 链接、响应式图片与唯一性校验）全部通过；已在内置浏览器刷新预览 `http://127.0.0.1:4321/zh/`（1440×900），确认四张 `-v3.jpg` 新图无 badge 正常加载且文案同步显示。
 
 - 功能 carousel（`[data-feature-gallery]`，覆盖整理方案与发现两节）改为加载/刷新及完全离屏后都重置到第一张并从头开始播放（`src/scripts/motion.ts`）：在 `load` 与 `pageshow`（含下一帧）重置横向滚动位置与当前项，防止浏览器恢复滚动位置停在旧卡片；`IntersectionObserver` 监听 `[0, 0.4]` 阈值，部分离屏时暂停、完全离屏时静默复位到第 0 张（并重置内嵌循环视频进度），再次进入视口达到 40% 时从头重新开始 8 秒进度条播放。验证：`npx astro check`（0 错误、0 警告）、`npm run build`、`npm run verify` 通过；在内置浏览器 1440×900 中文页对两节功能 carousel 实测初始进入视口、切换卡片后离屏再滚回、以及切换后直接刷新页面，确认均回到第 0 张并从头开始填充进度条。
 

@@ -9,7 +9,6 @@ import WeekPhone from '../WeekPhone.astro';
 import ChapterHeader from '../ChapterHeader.astro';
 import CleanupScene from '../scenes/CleanupScene.astro';
 import PlacesMapScene from '../scenes/PlacesMapScene.astro';
-import AssistantScene from '../scenes/AssistantScene.astro';
 import { copy, type Locale } from '../../data/site';
 import { slot } from '../../data/photos';
 interface Props { locale: Locale; }
@@ -25,7 +24,7 @@ const photos: Record<string, ImageMetadata[][]> = {
 ---
 <section id="features" class="section features-section" aria-labelledby="features-title">
   <div class="container">
-    {locale === 'zh' && <p class="section-kicker">整理方案</p>}
+    {locale === 'zh' && <p class="section-kicker">整理</p>}
     <ChapterHeader id="features-title" number={1} label={t.chapters.sort} title={intro.title} body={intro.body} />
   </div>
   <div class="feature-gallery" data-feature-gallery data-enter aria-roledescription="carousel" aria-label={intro.label} data-nosnippet>
@@ -43,7 +42,6 @@ const photos: Record<string, ImageMetadata[][]> = {
             {feature.id === 'week' && <WeekPhone locale={locale} />}
             {feature.id === 'places' && <PlacesMapScene locale={locale} />}
             {feature.id === 'cleanup' && <CleanupScene states={feature.states} />}
-            {feature.id === 'assistant' && 'chat' in feature && <AssistantScene chat={feature.chat} />}
             {photos[feature.id] && <PhotoStrip states={feature.states} photos={photos[feature.id]} icon={feature.icon} layout="grid" />}
           </div>
         </article>

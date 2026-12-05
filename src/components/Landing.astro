@@ -1,5 +1,6 @@
 ---
 import Hero from './sections/Hero.astro';
+import Scenarios from './sections/Scenarios.astro';
 import Devices from './sections/Devices.astro';
 import How from './sections/How.astro';
 import Browse from './sections/Browse.astro';
@@ -15,11 +16,12 @@ interface Props { locale: Locale; }
 const { locale } = Astro.props;
 ---
 <Hero locale={locale} />
-<Devices locale={locale} />
+<Scenarios locale={locale} />
 <How locale={locale} />
 <Browse locale={locale} />
 <Share locale={locale} />
 <Heatmap locale={locale} />
+<Devices locale={locale} />
 <Privacy locale={locale} />
 <Pricing locale={locale} />
 <Install locale={locale} />

@@ -25,7 +25,6 @@ const b = t.browse;
             <p class="feature-label">{item.label}</p>
             <h3 id={`browse-${item.id}-title`} class="feature-slide-title">{item.title}</h3>
             <p class="feature-slide-text">{item.body}</p>
-            {item.absolute && <p class="browse-note">{b.absolute}</p>}
           </div>
           <div class={`feature-slide-visual browse-visual--${item.id}`}>
             {item.id === 'random' && <ShuffleFrame locale={locale} title={b.driftBar.title} range={b.driftBar.range} />}

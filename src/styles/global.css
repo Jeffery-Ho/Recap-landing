@@ -458,14 +458,14 @@ a.release-row:hover { background: var(--surface); }
 .release-group li::marker { color: var(--border-strong, var(--muted)); }
 
 /* Chinese */
-.locale-zh :is(#hero-title, .section-title, .feature-slide-title, #closing-title) {
+.locale-zh :is(#hero-title, .section-title, .feature-slide-title, .bento-title, .duo-postures-title, .iphone-home-title, #closing-title) {
   font-family: "Noto Serif SC", var(--font-serif);
   font-weight: 500;
 }
-.locale-zh h1 { letter-spacing: 0; line-height: 1.22; word-break: keep-all; }
-.locale-zh h2, .locale-zh h3 { letter-spacing: 0; }
-.locale-zh .section-title { line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
-.locale-zh .feature-slide-title { font-size: clamp(26px, 2.6vw, 34px); letter-spacing: 0; line-height: 1.32; }
+.locale-zh #hero-title { font-weight: 700; letter-spacing: 0; line-height: 1.2; word-break: keep-all; }
+.locale-zh h2, .locale-zh h3 { letter-spacing: -0.015em; }
+.locale-zh .section-title, .locale-zh #closing-title { letter-spacing: -0.02em; line-height: 1.24; word-break: keep-all; overflow-wrap: anywhere; }
+.locale-zh .feature-slide-title { font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.015em; line-height: 1.3; }
 .locale-zh .feature-label { letter-spacing: .02em; }
 .locale-zh .note-label, .locale-zh .slide-label, .locale-zh .eyebrow { letter-spacing: .04em; }
 

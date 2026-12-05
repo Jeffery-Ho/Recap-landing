@@ -1,9 +1,8 @@
 /*
- * Noto Serif SC Medium (weight 500) for v2 Simplified Chinese display titles.
+ * Noto Serif SC Medium (weight 500) & Bold (weight 700, hero h1) for Simplified Chinese display titles.
  * SIL Open Font License 1.1 — see src/assets/fonts/OFL.txt.
- * Source: Google Noto Serif SC variable font, instanced at wght 500 and subset to the
- * Simplified Chinese characters those titles use (about 47KB). Latin in the same
- * heading stays on --font-serif because it is outside this unicode-range.
+ * Source: Google Noto Serif SC, subset to the Simplified Chinese characters used by headings.
+ * Latin in the same heading stays on --font-serif because it is outside this unicode-range.
  */
 @font-face {
   font-family: "Noto Serif SC";
@@ -11,5 +10,13 @@
   font-weight: 500;
   font-display: swap;
   src: url("../assets/fonts/noto-serif-sc-500.woff2") format("woff2");
-  unicode-range: U+3001-3002, U+4E00, U+4E07, U+4E0A, U+4E0D, U+4E2A, U+4E3A, U+4E48, U+4E5F, U+4E70, U+4E86, U+4E91, U+4EAB, U+4EC0, U+4ECA, U+4ECE, U+4F1A, U+4F4D, U+4F60, U+514D, U+5168, U+518C-518D, U+51E0, U+51FA, U+5206, U+522B, U+5230, U+52A8, U+5349, U+5361, U+5373, U+53BB, U+53C8, U+53D8, U+53EA, U+53F7, U+5404, U+5468, U+548C, U+56DE, U+5728, U+5730, U+5904, U+5907, U+5927, U+5929, U+597D, U+59CB, U+5B50, U+5B8C, U+5BA0, U+5C06, U+5C0F, U+5C31, U+5C4F, U+5E2E, U+5E74, U+5F00, U+5F0F, U+5F20, U+5F52, U+5F80, U+5F97, U+5FC6, U+60F3, U+6210, U+624B, U+6253, U+627E, U+628A, U+6309, U+64AD, U+653E, U+6563, U+6574, U+65AD, U+65B0, U+65B9, U+65E5, U+66F4, U+6700, U+6709, U+673A, U+67B6, U+6846, U+6B21, U+6B62-6B63, U+6BCF, U+6CA1, U+6D77, U+70B9, U+7167, U+7247-7248, U+7269, U+73A9, U+73B0, U+7406, U+7591, U+7684, U+76F8, U+770B, U+773C, U+7A0B, U+7AEF, U+7C7B, U+7F6E, U+80FD, U+81EA, U+82B1, U+843D, U+8981, U+8BBE, U+8BC6, U+8BD5, U+8C01, U+8D26, U+8D39, U+8FB9, U+8FC7, U+8FD1, U+8FD8-8FD9, U+90FD, U+91CC, U+95EE, U+968F, U+FF0C, U+FF1F;
+  unicode-range: U+3001-3002, U+4e00, U+4e07, U+4e09-4e0b, U+4e0d-4e0e, U+4e13, U+4e24, U+4e2a, U+4e3b, U+4e48, U+4e5f, U+4e71, U+4e86, U+4e8e, U+4e91, U+4ea7, U+4eab, U+4eba, U+4ec0, U+4ed8, U+4ee5, U+4eea, U+4f34, U+4f3c, U+4f60, U+503c, U+5141, U+514d, U+518c, U+51e0, U+51fa, U+5206, U+522b, U+5230, U+5236, U+526a, U+52a1, U+52a8-52a9, U+5360, U+5370, U+53bb, U+53c8, U+53cb, U+53d1, U+53e3, U+53ea, U+53ef, U+53f7, U+5404, U+5408, U+540c, U+5468, U+548c, U+54c1, U+54ea, U+56db, U+56de, U+5708, U+5728, U+57ce, U+5904, U+5907, U+591a, U+5929, U+597d, U+5b50, U+5b69, U+5b89, U+5b8c, U+5b9a, U+5ba0, U+5bb6, U+5c0f, U+5c55, U+5c5e, U+5df1, U+5e02, U+5e2e, U+5e38, U+5e74, U+5f00, U+5f0f, U+5f20, U+5f80, U+5f88, U+5f8b, U+5f97, U+5fc6, U+5feb, U+600e, U+60f3, U+611f, U+6210, U+6216, U+624b, U+627e, U+628a, U+62cd, U+62ff, U+6309, U+63a8, U+6536, U+6563, U+6574, U+65b0, U+65b9, U+65c5, U+65e5, U+65f6, U+662f, U+665a, U+66f4, U+6700, U+6709, U+670b, U+670d, U+673a, U+6bcf, U+6c34, U+6ca1, U+6cd5, U+6ce8, U+6d17, U+6d6e, U+6e05, U+6ee1, U+7167, U+7247, U+7269, U+7279, U+72d7, U+73a9, U+73b0, U+73cd, U+7406, U+7528, U+7531, U+7559, U+7591, U+767e, U+7684, U+76f4, U+76f8, U+770b, U+7740, U+77ac, U+79cd, U+7a0b, U+7acb, U+7aef, U+7cfb, U+7eb8, U+7ec4, U+7ec8, U+7ed9, U+7edf, U+7f51, U+7ffb, U+8054, U+81ea, U+8350, U+843d, U+85cf, U+884c, U+888b, U+88c5, U+8981, U+89c1, U+89c6, U+8ba9, U+8bb0, U+8bb8, U+8bbe, U+8d26, U+8d39, U+8d77, U+8d8a, U+8d9f, U+8eab, U+8fc7, U+8fd1, U+8fd8-8fd9, U+8fdb, U+8fde, U+90a3, U+90fd, U+91cc, U+949f, U+952e, U+95ea, U+95ee, U+95f4, U+968f, U+987a, U+9891, U+9898, U+ff0c, U+ff1f;
+}
+@font-face {
+  font-family: "Noto Serif SC";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/noto-serif-sc-700.woff2") format("woff2");
+  unicode-range: U+3002, U+4e00, U+4f60, U+53c8, U+5468, U+56de, U+5fc6, U+7684, U+ff0c;
 }

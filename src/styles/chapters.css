@@ -441,3 +441,23 @@
 .rewind-seg i { display: block; height: 100%; background: #fff; transform-origin: left; }
 .rewind-fade { position: absolute; inset: 0; z-index: 3; background: #000; opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .rewind-demo * { animation: none !important; } }
+
+/* Everyday scenarios 2×2 editorial photo grid, right after Hero. */
+.scenario-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+.scenario-card { display: flex; flex-direction: column; justify-content: flex-start; min-height: 0; gap: 0; padding: 0; }
+.scenario-media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface); }
+.scenario-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.scenario-copy { display: flex; flex-direction: column; flex: 1; padding: clamp(22px, 2.8vw, 32px); }
+.scenario-tag { margin: 0 0 10px; color: var(--accent-text); font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+@media (max-width: 760px) {
+  .scenario-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 36px; }
+}
+
+/* Recap Assistant card paired below the annual heatmap. */
+.assistant-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; gap: clamp(28px, 4vw, 56px); margin-top: 20px; padding: clamp(28px, 4vw, 48px); }
+.assistant-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.assistant-stage { display: flex; align-items: center; justify-content: center; width: 100%; height: 440px; }
+@media (max-width: 900px) {
+  .assistant-card { grid-template-columns: 1fr; margin-top: 16px; }
+  .assistant-stage { height: 420px; }
+}

@@ -46,5 +46,53 @@
     "source": "https://images.unsplash.com/photo-1765614244270-d41e89392b22",
     "asset": "weekly-lanterns.jpg",
     "usedIn": "App screenshots"
+  },
+  {
+    "name": "Toddler and dog on a dock",
+    "nameZh": "幼童和狗在码头上",
+    "photographer": "Stephen Andrews",
+    "source": "https://unsplash.com/photos/GAkUXHGEc0o",
+    "asset": "scene-family-v2.jpg",
+    "usedIn": "Family album scene demo library"
+  },
+  {
+    "name": "Grandmother and child with a kitten",
+    "nameZh": "祖孙一起逗小猫",
+    "photographer": "Nguyen Mazic",
+    "source": "https://unsplash.com/photos/95SObW7do9s",
+    "asset": "scene-family-v2.jpg",
+    "usedIn": "Family album scene demo library"
+  },
+  {
+    "name": "Parents holding their newborn",
+    "nameZh": "父母抱着新生儿",
+    "photographer": "Ana Curcan",
+    "source": "https://unsplash.com/photos/sFelXPS09eY",
+    "asset": "scene-family-v2.jpg",
+    "usedIn": "Family album scene demo library"
+  },
+  {
+    "name": "Child playing with a toy truck and dog",
+    "nameZh": "孩子在狗狗身边玩玩具车",
+    "photographer": "Oskar Kadaksoo",
+    "source": "https://unsplash.com/photos/u6oUJALetzA",
+    "asset": "scene-family-v2.jpg",
+    "usedIn": "Family album scene demo library"
+  },
+  {
+    "name": "Child and dog outdoors",
+    "nameZh": "孩子和狗在草地上玩",
+    "photographer": "Jonathan Borba",
+    "source": "https://unsplash.com/photos/5N1g5qwVAXw",
+    "asset": "scene-family-v2.jpg",
+    "usedIn": "Family album scene demo library"
+  },
+  {
+    "name": "Child petting an orange tabby",
+    "nameZh": "孩子抚摸橘猫",
+    "photographer": "Hooman Being",
+    "source": "https://unsplash.com/photos/YJYiPLdG0SA",
+    "asset": "scene-family-v2.jpg",
+    "usedIn": "Family album scene demo library"
   }
 ]

@@ -6,12 +6,14 @@
 // middle (interactive.ts). The year is drawn twice so the drift can loop.
 import { Image } from 'astro:assets';
 import ChapterHeader from '../ChapterHeader.astro';
+import AssistantScene from '../scenes/AssistantScene.astro';
 import { slot } from '../../data/photos';
 import { copy, type Locale } from '../../data/site';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = copy[locale];
 const h = t.heatmap;
+const a = t.assistant;
 const photos = slot('stats');
 
 // A seeded generator, so every build draws the same year.
@@ -79,6 +81,19 @@ const caption = (count: number, date: Date) => (count ? h.tip : h.tipNone).repla
           <figcaption class="heatmap-tip" data-heatmap-tip>{caption(days[shown].count, days[shown].date)}</figcaption>
         </figure>
         <p class="heatmap-legend" aria-hidden="true">{h.less}{[0, 1, 2, 3, 4].map((l) => <span class="heat-cell" data-level={l}></span>)}{h.more}</p>
+      </div>
+    </div>
+    <div id="recap-assistant" class="bento-card assistant-card" data-enter>
+      <div class="assistant-copy">
+        <p class="feature-label">{a.label}</p>
+        <h3 class="feature-slide-title">
+          <span>{a.title[0]}</span> <span class="muted">{a.title[1]}</span>
+        </h3>
+        <p class="feature-slide-text">{a.body}</p>
+        {a.note && <p class="browse-note">{a.note}</p>}
+      </div>
+      <div class="assistant-stage">
+        <AssistantScene chat={a.chat} />
       </div>
     </div>
   </div>

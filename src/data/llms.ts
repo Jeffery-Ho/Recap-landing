@@ -23,7 +23,8 @@ function features(locale: Locale) {
   const t = copy[locale];
   return [
     ...t.features.map((f) => `- ${f.label}: ${join(f.title)} ${f.body}${'note' in f && f.note ? ` ${f.note}` : ''}`),
-    ...t.browse.items.map((b) => `- ${b.label}: ${b.title} ${offPage(b.body)}${b.absolute ? ` (${t.browse.absolute})` : ''}`),
+    `- ${t.assistant.label}: ${join(t.assistant.title)} ${t.assistant.body}${t.assistant.note ? ` ${t.assistant.note}` : ''}`,
+    ...t.browse.items.map((b) => `- ${b.label}: ${b.title} ${offPage(b.body)}`),
     `- ${t.chapters.share}: ${t.share.body} ${t.share.templates.body}`,
     `- ${t.chapters.stats}: ${t.heatmap.body}`,
   ];

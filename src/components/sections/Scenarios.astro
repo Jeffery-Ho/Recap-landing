@@ -1,0 +1,52 @@
+---
+// Four everyday moments right below the hero in a 2×2 editorial photo grid:
+// flight recap, family album, weekly review, and private journal.
+import { Image } from 'astro:assets';
+import flightScene from '../../assets/mockups/scene-flight-v3.jpg';
+import familyScene from '../../assets/mockups/scene-family-v3.jpg';
+import weeklyScene from '../../assets/mockups/scene-weekly-v3.jpg';
+import privacyScene from '../../assets/mockups/scene-privacy-v3.jpg';
+import { copy, type Locale } from '../../data/site';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const s = copy[locale].scenarios;
+
+const mediaMap = {
+  flight: flightScene,
+  family: familyScene,
+  weekly: weeklyScene,
+  privacy: privacyScene,
+} as const;
+---
+<section id="moments" class="section container scenarios" aria-labelledby="scenarios-title">
+  <h2 id="scenarios-title" class="section-title" data-enter>
+    <span>{s.title[0]}</span>{s.title[1] && <> <span class="muted">{s.title[1]}</span></>}
+  </h2>
+  <p class="feature-body" data-enter>{s.lead}</p>
+
+  <div class="scenario-grid" data-enter>
+    {s.items.map((item) => (
+      <article class="bento-card scenario-card">
+        <div class="scenario-media">
+          <Image
+            src={mediaMap[item.id]}
+            alt={item.alt}
+            widths={[480, 760, 1080]}
+            sizes="(max-width: 760px) 100vw, 510px"
+            format="webp"
+            loading="lazy"
+          />
+        </div>
+        <div class="scenario-copy">
+          <p class="scenario-tag">{item.tag}</p>
+          <h3 class="bento-title">
+            <span>{item.title[0]}</span>
+            <span class="muted">{item.title[1]}</span>
+          </h3>
+          <p class="bento-text">{item.body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

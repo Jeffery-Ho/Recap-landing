@@ -146,8 +146,8 @@ assert(css.includes('Noto Serif SC'), 'stylesheet declares Noto Serif SC');
 assert(css.includes(fontHref), 'stylesheet and preload use the same font file');
 assert(/font-weight:500/.test(css), 'zh titles request weight 500');
 const zhHomeHtml = readFileSync(pathFor('/zh/'), 'utf8');
-assert(zhHomeHtml.includes('整理方案'), 'zh features intro has the 整理方案 badge');
-assert(!readFileSync(pathFor('/'), 'utf8').includes('整理方案'), 'english home does not show the zh badge');
+assert(zhHomeHtml.includes('<p class="section-kicker">整理</p>'), 'zh features intro has the 整理 badge');
+assert(!readFileSync(pathFor('/'), 'utf8').includes('<p class="section-kicker">整理</p>'), 'english home does not show the zh badge');
 
 const robots = readFileSync(distFile('robots.txt'), 'utf8');
 assert.match(robots, /Disallow: \/v2\//);
