@@ -15,15 +15,24 @@ const plans = [
 ---
 <section id="pricing" class="section container" aria-labelledby="pricing-title">
   <h2 id="pricing-title" class="section-title" data-enter><span>{p.title[0]}</span> <span class="muted">{p.title[1]}</span></h2>
-  <p class="feature-body" data-enter>{p.lead}</p>
   <div class="pricing-grid pricing-grid--three">
     {plans.map((plan) => (
       <article class:list={['price-card', { 'price-card-absolute': plan.recommended }]} data-enter>
         <h3>{plan.name}{plan.recommended && <span class="price-tag">{p.recommended}</span>}</h3>
-        <p class="price-description">{plan.description}</p>
         <p class="price-amount">{plan.price}{plan.period && <span class="price-period">{plan.period}</span>}</p>
         <p class="price-note">{plan.priceNote}</p>
-        <ul class="price-features">{plan.features.map((feature) => <li><Check size={16} stroke-width={2.2} aria-hidden="true" />{feature}</li>)}</ul>
+        <ul class="price-features">
+          {plan.features.map((feature) => {
+            const label = typeof feature === 'string' ? feature : feature.label;
+            const pro = typeof feature !== 'string' && feature.pro;
+            return (
+              <li class:list={[{ 'price-feature--pro': pro }]}>
+                <Check size={16} stroke-width={2.2} aria-hidden="true" />
+                <span>{label}{pro && <span class="price-pro-badge">Pro</span>}</span>
+              </li>
+            );
+          })}
+        </ul>
         <a class:list={['button', plan.button]} href="#install">{plan.cta}</a>
       </article>
     ))}

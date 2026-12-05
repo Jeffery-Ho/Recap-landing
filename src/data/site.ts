@@ -174,7 +174,7 @@ export const copy = {
       driftBar: { title: 'Drift', range: 'This Week · 128 photos' },
       items: [
         { id: 'random', label: 'Drift', title: 'Let memories resurface on their own.', body: 'No scrolling required—open Drift and turn your iPhone sideways. A distinctive floating style brings forgotten moments back into view.' },
-        { id: 'print', label: 'Instant prints', title: 'Keep a favourite day like a real print.', body: 'For an anniversary, a coastal trip, or an ordinary sunset: four paper styles, any tint, a line of text, and the time and place on the back.' },
+        { id: 'print', label: 'Instant prints', title: 'Keep a favourite day like a real print.', body: 'For an anniversary, a coastal trip, or an ordinary sunset: multiple paper styles, any tint, a line of text, and the time and place on the back.' },
         { id: 'rewind', label: 'Rewind', title: 'Replay a past week as a flash video.', body: 'Turn any past week of photos into a fast-cut video, ending in an archive grid—ready to save or share with someone who was there.' },
       ],
       print: {
@@ -200,7 +200,7 @@ export const copy = {
       apps: { title: ['Share straight to Instagram, Threads and X.', ''], note: 'Direct' },
       live: { title: ['Share a Live Photo that’s yours alone.', ''], caption: 'Kamo River, Kyoto', stories: 'Stories', story: 'Your story', now: 'now', message: 'Send message' },
       templates: {
-        title: ['Four papers, watermarks your way.', ''], body: 'The default card plus four instant print styles, with toggleable watermarks.',
+        title: ['Multiple papers, watermarks your way.', ''],
         cover: { week: 'Week 45', place: 'Kamakura', time: 'Sat · 5:20 PM' },
         items: [{ kind: 'Even Border', place: 'Kyoto', date: 'Sun · 5:20 PM' }, { kind: 'instax Mini', place: 'Nagoya', date: 'Sat · 4:05 PM' }],
       },
@@ -251,7 +251,6 @@ export const copy = {
     },
     pricingCopy: {
       title: ['Free to look back.', 'Absolute, yearly or for good.'],
-      lead: 'Weekly recaps, this week in past years, Place Memories, Rewind and share cards are free. Absolute adds Memories, Drift, Live Photo sharing and more share templates—yearly or lifetime.',
       recommended: 'Recommended',
       free: {
         name: 'Free', description: 'Everything you need to look back.', price: '$0', priceNote: 'No account, no payment details',
@@ -259,13 +258,31 @@ export const copy = {
         cta: 'Download Recap',
       },
       yearly: {
-        name: 'Yearly', description: 'Memories, Drift, Live Photo sharing and more share templates.', priceNote: 'Billed yearly, cancel anytime',
-        features: ['Everything in Free', 'Memories', 'Drift', 'Live Photo sharing', 'More share templates'],
+        name: 'Yearly', description: 'Memories, Drift, Live Photo sharing, more share templates and multi-format Rewind export.', priceNote: 'Billed yearly, cancel anytime',
+        features: [
+          'Weekly recaps',
+          'This week in past years',
+          'Place Memories',
+          { label: 'Rewind (export in multiple formats)', pro: true },
+          { label: 'Share cards & more templates', pro: true },
+          { label: 'Memories', pro: true },
+          { label: 'Drift', pro: true },
+          { label: 'Live Photo sharing', pro: true },
+        ],
         cta: 'Get Absolute yearly',
       },
       lifetime: {
-        name: 'Lifetime', description: 'Memories, Drift, Live Photo sharing and more share templates.', priceNote: 'One-time purchase, kept for life',
-        features: ['Everything in Free', 'Memories', 'Drift', 'Live Photo sharing', 'More share templates'],
+        name: 'Lifetime', description: 'Memories, Drift, Live Photo sharing, more share templates and multi-format Rewind export.', priceNote: 'One-time purchase, kept for life',
+        features: [
+          'Weekly recaps',
+          'This week in past years',
+          'Place Memories',
+          { label: 'Rewind (export in multiple formats)', pro: true },
+          { label: 'Share cards & more templates', pro: true },
+          { label: 'Memories', pro: true },
+          { label: 'Drift', pro: true },
+          { label: 'Live Photo sharing', pro: true },
+        ],
         cta: 'Get Absolute for life',
       },
       footnote: 'US App Store prices. Other regions follow local App Store pricing.',
@@ -284,7 +301,7 @@ export const copy = {
       { question: 'Does Recap need my whole library?', answer: 'No. Share your whole library or just a few photos. Place Memories needs photos with location.', id: 'permissions' },
       { question: 'Are my photos processed locally?', answer: 'Yes. Organizing, search and the assistant run on your device. iCloud downloads, maps and place names use Apple’s services.', id: 'local-processing' },
       { question: 'What can the assistant find?', answer: 'Describe what you’re after, by time, theme, what’s in the photo, favorites or photo type, and it finds matching photos. It understands you with the AI Apple builds into your device, so it needs an iPhone or iPad that supports Apple Intelligence (such as iPhone 15 Pro or later, or an iPad with M1 or later), iOS 26 or later, and Apple Intelligence turned on and finished downloading in Settings. On devices sold in mainland China, Apple Intelligence isn’t open to other apps yet, so the assistant won’t appear there for now. You can still search photos with Siri.', id: 'assistant' },
-      { question: 'Does everything come with the free version?', answer: 'Everyday recaps, this week in past years and Rewind are free. Memories, Drift, Live Photo sharing, and more paper templates and Rewind options need Absolute.', id: 'membership' },
+      { question: 'Does everything come with the free version?', answer: 'Everyday recaps, this week in past years and Rewind are free. Memories, Drift, Live Photo sharing, more paper templates, and multi-format Rewind export need Absolute.', id: 'membership' },
       { question: 'How can I send feedback?', answer: 'In TestFlight, open Recap and choose Send Beta Feedback. A screenshot helps.', id: 'contact' },
     ],
     updates: {
@@ -410,7 +427,7 @@ export const copy = {
       driftBar: { title: '漂流模式', range: '本周 · 128 张' },
       items: [
         { id: 'random', label: '漂流模式', title: '让回忆自己浮现。', body: '不用刻意翻找，打开漂流模式，横过来就能沉浸浏览。独特的飘浮风格，把差点忘记的瞬间重新带回眼前。' },
-        { id: 'print', label: '拍立得', title: '把特别的一天洗成拍立得。', body: '纪念日、看海或好天气的傍晚：四种相纸随心切换，写上一句话，翻到背面留住时间和地点。就在这里试试。' },
+        { id: 'print', label: '拍立得', title: '把特别的一天洗成拍立得。', body: '纪念日、看海或好天气的傍晚：多种相纸随心切换，写上一句话，翻到背面留住时间和地点。就在这里试试。' },
         { id: 'rewind', label: '快闪视频', title: '把过往的一周，剪成快闪视频。', body: '挑出过去某一周的照片，全屏快闪回放并汇成档案宫格，随时保存或分享给同行的朋友。' },
       ],
       print: {
@@ -436,7 +453,7 @@ export const copy = {
       apps: { title: ['一键直连 Instagram、Threads 和 X。', ''], note: '直连' },
       live: { title: ['分享专属于你的 Live Photo。', ''], caption: '京都 · 鸭川', stories: '快拍', story: '你的快拍', now: '刚刚', message: '发送消息' },
       templates: {
-        title: ['四种相纸，自由定制水印。', ''], body: '默认卡片和四种相纸自由切换，水印信息按需显示。',
+        title: ['多种相纸，自由定制水印。', ''],
         cover: { week: '第 45 周', place: '镰仓', time: '周六 · 17:20' },
         items: [{ kind: '四周等宽', place: '京都', date: '周日 · 17:20' }, { kind: 'instax Mini', place: '名古屋', date: '周六 · 16:05' }],
       },
@@ -487,7 +504,6 @@ export const copy = {
     },
     pricingCopy: {
       title: ['免费回看。', 'Absolute，按年或终身。'],
-      lead: '每周回顾、往年同周、地点回顾、快闪视频和分享卡片都免费。Absolute 解锁回忆、漂流模式、Live Photo 分享和更多分享模板，可按年订阅，也可一次买断。',
       recommended: '推荐',
       free: {
         name: '免费', description: '回看需要的，都在这里。', price: '¥0', priceNote: '无需账号，无需支付信息',
@@ -495,13 +511,31 @@ export const copy = {
         cta: '下载 Recap',
       },
       yearly: {
-        name: '年付', description: '回忆、漂流模式、Live Photo 分享和更多分享模板。', priceNote: '按年订阅，随时取消',
-        features: ['免费版全部内容', '回忆', '漂流模式', 'Live Photo 分享', '更多分享模板'],
+        name: '年付', description: '回忆、漂流模式、Live Photo 分享、更多分享模板与快闪视频多格式导出。', priceNote: '按年订阅，随时取消',
+        features: [
+          '每周回顾',
+          '往年同周',
+          '地点回顾',
+          { label: '快闪视频（支持导出多种格式）', pro: true },
+          { label: '分享卡片与更多模板', pro: true },
+          { label: '回忆', pro: true },
+          { label: '漂流模式', pro: true },
+          { label: 'Live Photo 分享', pro: true },
+        ],
         cta: '按年获取 Absolute',
       },
       lifetime: {
-        name: '终身', description: '回忆、漂流模式、Live Photo 分享和更多分享模板。', priceNote: '一次购买，终身使用',
-        features: ['免费版全部内容', '回忆', '漂流模式', 'Live Photo 分享', '更多分享模板'],
+        name: '终身', description: '回忆、漂流模式、Live Photo 分享、更多分享模板与快闪视频多格式导出。', priceNote: '一次购买，终身使用',
+        features: [
+          '每周回顾',
+          '往年同周',
+          '地点回顾',
+          { label: '快闪视频（支持导出多种格式）', pro: true },
+          { label: '分享卡片与更多模板', pro: true },
+          { label: '回忆', pro: true },
+          { label: '漂流模式', pro: true },
+          { label: 'Live Photo 分享', pro: true },
+        ],
         cta: '终身获取 Absolute',
       },
       footnote: '以上为中国大陆 App Store 价格，其他地区以当地 App Store 为准。',
@@ -520,7 +554,7 @@ export const copy = {
       { question: '必须授权整个相册吗？', answer: '不用。可以授权整个相册，也可以只选几张。地点回顾需要照片带有位置信息。', id: 'permissions' },
       { question: '照片会在本地处理吗？', answer: '是。整理、检索和助手都在设备上运行。iCloud 下载、地图和地名使用 Apple 的服务。', id: 'local-processing' },
       { question: '助手可以找到什么？', answer: '按时间、主题、画面内容、收藏和照片类型描述，它就能找出对应的照片。助手靠苹果装在设备里的 AI 听懂你的话，所以需要支持 Apple 智能的 iPhone 或 iPad（如 iPhone 15 Pro 及之后的机型、搭载 M1 及更新芯片的 iPad），系统为 iOS 26 或更新版本，并在设置里打开 Apple 智能、等它下载完成。国行设备上的 Apple 智能暂未开放给其他 App，所以暂时看不到助手，但仍可以用 Siri 搜照片。', id: 'assistant' },
-      { question: '所有功能都免费吗？', answer: '日常回顾、往年同周和快闪视频都免费。回忆、漂流模式、Live Photo 分享，以及更多相纸模板与快闪视频选项需要 Absolute。', id: 'membership' },
+      { question: '所有功能都免费吗？', answer: '日常回顾、往年同周和快闪视频都免费。回忆、漂流模式、Live Photo 分享、更多相纸模板，以及快闪视频多格式导出需要 Absolute。', id: 'membership' },
       { question: '如何反馈问题？', answer: '在 TestFlight 里打开 Recap，选择“发送 Beta 反馈”，附上截图会更好。', id: 'contact' },
     ],
     updates: {

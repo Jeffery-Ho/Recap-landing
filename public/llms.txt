@@ -12,10 +12,10 @@ The website is published at https://www.recapmoments.app/ (English) and https://
 - Place Memories: photos with location are gathered by city.
 - Memories: pick a theme such as pets, sunsets or the sea; Recap gathers new matches and turns past weeks into memory cards. Recognition runs on the device.
 - Rewind (Chinese: 快闪视频): turn a week of photos into a fast-cut video ending in an archive grid, ready to save or share.
-- Instant prints & sharing: four paper styles (Even Border, instax Mini, instax Square, instax Wide), custom paper tint, toggleable watermarks, and direct sharing to Instagram Stories, Threads and X.
+- Instant prints & sharing: multiple paper styles (such as Even Border, instax Mini, instax Square, and instax Wide), custom paper tint, toggleable watermarks, and direct sharing to Instagram Stories, Threads and X.
 - Clean up: similar shots are grouped so you can keep the best of each set.
 - Recap Assistant: describe what you are looking for in a few words. It needs an Apple Intelligence device on iOS 26 or later, with Apple Intelligence turned on; it is not available yet on devices sold in mainland China. You can still search photos with Siri.
-- Memories, Drift (Chinese: 漂流模式 — floating depth, falling prints and flipping tiles), Live Photo sharing and more share templates are part of Absolute.
+- Memories, Drift (Chinese: 漂流模式 — floating depth, falling prints and flipping tiles), Live Photo sharing, more share templates and multi-format Rewind export are part of Absolute.
 
 ## Scope
 
@@ -32,7 +32,7 @@ The website is published at https://www.recapmoments.app/ (English) and https://
 ## Pricing
 
 - Free: weekly recaps, this week in past years, Place Memories, Rewind and share cards. No payment details needed.
-- Absolute yearly or lifetime: Memories, Drift, Live Photo sharing and more share templates.
+- Absolute yearly or lifetime: Memories, Drift, Live Photo sharing, more share templates and multi-format Rewind export.
 - Current prices are listed on the [homepage](https://www.recapmoments.app/#pricing): US App Store $0 / $9.99 per year / $19.99 lifetime; Chinese App Store ¥0 / ¥68 per year / ¥128 lifetime. Other regions follow local App Store pricing. Monthly is not offered on this site.
 
 ## Docs

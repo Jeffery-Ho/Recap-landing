@@ -11,10 +11,12 @@ const offPage = (text: string) => text.replace(/\s*(Try it right here\.|就在�
 function plans(locale: Locale) {
   const p = copy[locale].pricingCopy;
   const [, yearly, lifetime] = pricing[locale];
+  const labels = (items: readonly (string | { readonly label: string })[]) =>
+    items.map((item) => (typeof item === 'string' ? item : item.label)).join(', ');
   return [
-    `- ${p.free.name} (${p.free.price}): ${p.free.features.join(', ')}.`,
-    `- Absolute ${p.yearly.name} (${yearly.price} ${yearly.period}): ${p.yearly.features.join(', ')}.`,
-    `- Absolute ${p.lifetime.name} (${lifetime.price}, ${lifetime.period}): ${p.lifetime.features.join(', ')}.`,
+    `- ${p.free.name} (${p.free.price}): ${labels(p.free.features)}.`,
+    `- Absolute ${p.yearly.name} (${yearly.price} ${yearly.period}): ${labels(p.yearly.features)}.`,
+    `- Absolute ${p.lifetime.name} (${lifetime.price}, ${lifetime.period}): ${labels(p.lifetime.features)}.`,
     `- ${p.footnote}`,
   ];
 }
@@ -25,7 +27,7 @@ function features(locale: Locale) {
     ...t.features.map((f) => `- ${f.label}: ${join(f.title)} ${f.body}${'note' in f && f.note ? ` ${f.note}` : ''}`),
     `- ${t.assistant.label}: ${join(t.assistant.title)} ${t.assistant.body}${t.assistant.note ? ` ${t.assistant.note}` : ''}`,
     ...t.browse.items.map((b) => `- ${b.label}: ${b.title} ${offPage(b.body)}`),
-    `- ${t.chapters.share}: ${t.share.body} ${t.share.templates.body}`,
+    `- ${t.chapters.share}: ${t.share.body} ${join(t.share.templates.title)}`,
     `- ${t.chapters.stats}: ${t.heatmap.body}`,
   ];
 }
@@ -54,8 +56,6 @@ function section(locale: Locale) {
     ...t.privacySection.items.map((item) => `- ${item.title}: ${item.body}`),
     '',
     `### ${zh ? '定价' : 'Pricing'}`,
-    '',
-    t.pricingCopy.lead,
     '',
     ...plans(locale),
     '',

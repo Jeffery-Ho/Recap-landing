@@ -2,6 +2,12 @@
 
 ## 2026-12-05
 
+- 调整中英文定价卡片权益列表结构（`src/data/site.ts`、`src/components/sections/Pricing.astro`、`src/data/llms.ts`、`src/styles/global.css`）：移除定价区标题下方导语与卡片 plan 名称下方的描述小字，并同步调整 `subgrid` 行轨道为 5 行；年付与终身卡片改为完整列出全部基础功能，并对付费专属及升级项（快闪视频支持导出多种格式、分享卡片与更多模板、回忆、漂流模式、Live Photo 分享）做文字与图标高亮并附加 `Pro` 标识；同步更新 FAQ 会员说明与 `public/llms.txt`。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页）与 `npm run verify` 全部通过。
+
+- 价格卡片（`src/styles/global.css` 的 `.pricing-grid` / `.price-card`）改用 CSS `subgrid`（`grid-template-rows: subgrid`），让桌面端三列价格卡片的标题、描述、价格数字、说明、分割线与功能列表以及底部按钮逐行水平对齐；窄屏（`<= 860px`）回退为纵向 flex 卡片并保留 `20px` 间距。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页）与 `npm run verify` 全部通过。
+
+- 将官网中英文相纸描述及 `public/llms.txt` 中的「四种相纸 / four paper styles / Four papers」统一调整为不限定数量的「多种相纸 / multiple paper styles / Multiple papers」，并移除分享区相纸模板卡片标题下方的小字说明（`src/components/sections/Share.astro`、`src/data/site.ts`、`src/data/llms.ts`、`public/llms.txt`）。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页）与 `npm run verify` 全部通过。
+
 - 客厅图改用 iPhone 17 模拟器上 Recap 的原生「宠物好友」详情页截图，保留全宽封面、日期、张数和瀑布流，使用六张已署名的 Unsplash 演示照片。复盘图移除笔记本和笔，热茶改为冰咖啡。卧室图移除水杯和叶子。同步更新中英文替代文字。通过 `npm run check`、`npm run build` 和 `npm run verify`，并目视核对三张成图。
 
 - 更新客厅图的「宠物好友」照片墙，用六张不同的 Unsplash 照片作合成参考，加入新生儿和幼童与猫狗相处的画面。同步更新中英文替代文字，并在照片来源页注明摄影师。通过 `npm run check`、`npm run build` 与 `npm run verify`，逐格目视检查手机画面。
