@@ -146,8 +146,14 @@ assert(css.includes('Noto Serif SC'), 'stylesheet declares Noto Serif SC');
 assert(css.includes(fontHref), 'stylesheet and preload use the same font file');
 assert(/font-weight:500/.test(css), 'zh titles request weight 500');
 const zhHomeHtml = readFileSync(pathFor('/zh/'), 'utf8');
-assert(zhHomeHtml.includes('<p class="section-kicker">整理</p>'), 'zh features intro has the 整理 badge');
-assert(!readFileSync(pathFor('/'), 'utf8').includes('<p class="section-kicker">整理</p>'), 'english home does not show the zh badge');
+const enHomeHtml = readFileSync(pathFor('/'), 'utf8');
+for (const badge of ['整理', '发现', '分享']) {
+  assert(zhHomeHtml.includes(`<p class="section-kicker">${badge}</p>`), `zh home has the ${badge} badge`);
+  assert(!enHomeHtml.includes(`<p class="section-kicker">${badge}</p>`), `english home does not show the zh ${badge} badge`);
+}
+for (const badge of ['Organize', 'Explore', 'Share']) {
+  assert(enHomeHtml.includes(`<p class="section-kicker">${badge}</p>`), `english home has the ${badge} badge`);
+}
 
 const robots = readFileSync(distFile('robots.txt'), 'utf8');
 assert.match(robots, /Disallow: \/v2\//);

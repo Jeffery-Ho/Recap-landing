@@ -9,12 +9,13 @@ const { locale } = Astro.props;
 const t = copy[locale];
 const c = t.contactPage;
 const home = localPath(locale);
-type Row = { title: string; body: string; href: string; icon: 'faq' | 'mail' | 'feedback' | 'x' | 'updates'; value?: string; external?: boolean };
+type Row = { title: string; body: string; href: string; icon: 'faq' | 'mail' | 'feedback' | 'discord' | 'x' | 'updates'; value?: string; external?: boolean };
 const groups: { title: string; rows: Row[] }[] = [
   { title: c.groups.help, rows: [
     { ...c.faq, href: `${home}#faq`, icon: 'faq' },
     ...(site.contactEmail ? [{ ...c.email, href: `mailto:${site.contactEmail}`, icon: 'mail' as const }] : []),
     { ...c.feedback, href: site.testflightUrl, icon: 'feedback', external: true },
+    { ...c.discord, href: site.discordUrl, icon: 'discord', external: true },
   ] },
   { title: c.groups.follow, rows: [
     { ...c.x, href: site.developer.url, icon: 'x', value: `@${site.developer.url.split('/').pop()}`, external: true },
@@ -37,6 +38,7 @@ const groups: { title: string; rows: Row[] }[] = [
                     {row.icon === 'faq' && <CircleHelp size={20} stroke-width={1.8} />}
                     {row.icon === 'mail' && <Mail size={20} stroke-width={1.8} />}
                     {row.icon === 'feedback' && <MessageSquareText size={20} stroke-width={1.8} />}
+                    {row.icon === 'discord' && <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M19.6 5.6A16.4 16.4 0 0 0 15.5 4.3l-.5 1a15.2 15.2 0 0 0-6 0l-.5-1a16.4 16.4 0 0 0-4.1 1.3C1.8 9.5 1.1 13.3 1.5 17a16.6 16.6 0 0 0 5 2.5l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.5 16.5 0 0 0 5-2.5c.5-4.3-.7-8-3.3-11.4ZM8.6 14.8c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z" /></svg>}
                     {row.icon === 'updates' && <ScrollText size={20} stroke-width={1.8} />}
                     {row.icon === 'x' && <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.75 3h3.07l-6.71 7.67L22 21h-6.18l-4.84-6.33L5.44 21H2.37l7.18-8.2L2 3h6.33l4.38 5.79L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.09 14.45Z" /></svg>}
                   </span>

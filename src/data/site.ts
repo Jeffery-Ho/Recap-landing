@@ -6,6 +6,7 @@ export const site = {
   operator: 'Recap Team',
   // The developer credit in the footer, as on polaris-ai.work.
   developer: { name: 'Jeffery Ho', url: 'https://x.com/JefferyHo_' },
+  discordUrl: 'https://discord.gg/qfrsH3gjD6',
   contactEmail: (import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'support@recapmoments.app').trim(),
   legalApproved: (import.meta.env.LEGAL_CONTENT_APPROVED ?? 'true') === 'true',
 };
@@ -151,7 +152,7 @@ export const copy = {
         id: 'cleanup', label: 'Clean up', icon: 'layers',
         title: ['Bursts and near-duplicates fill the library.', 'Recap keeps the best of each set.'],
         body: 'Similar shots are grouped together with the best one picked out. Clear the rest in one go.',
-        states: ['Doorstep cats · 6 similar', 'Sabani sail · 4 similar'],
+        states: ['6 similar photos', '4 similar photos'],
       },
     ],
     assistant: {
@@ -315,11 +316,12 @@ export const copy = {
     },
     privacy: 'Privacy Policy', terms: 'Terms of Service', contact: 'Contact', credits: 'Photo credits',
     contactPage: {
-      title: 'How can we help?', description: 'Get help with Recap: common questions, email support, TestFlight feedback and release notes.',
+      title: 'How can we help?', description: 'Get help with Recap: common questions, email support, TestFlight feedback, Discord and release notes.',
       groups: { help: 'Get help', follow: 'Follow along' }, channels: 'Contact channels',
       faq: { title: 'Common questions', body: 'Weekly recaps, privacy, Absolute and installing.' },
       email: { title: 'Email support', body: 'For bugs, include your iPhone model, iOS version and Recap version.' },
       feedback: { title: 'TestFlight feedback', body: 'In TestFlight, open Recap and choose Send Beta Feedback. A screenshot helps.' },
+      discord: { title: 'Discord', body: 'Chat with other Recap users and see what’s coming next.' },
       x: { title: 'X', body: 'Product news and behind-the-scenes notes.' },
       updates: { title: 'Release notes', body: 'Every update to Recap.' },
     },
@@ -404,7 +406,7 @@ export const copy = {
         id: 'cleanup', label: '清理', icon: 'layers',
         title: ['连拍和相似照片，占满了相册。', 'Recap 每组帮你留下最好的一张。'],
         body: '相似的照片自动归成一组，挑出最好的一张，其余一次清掉。',
-        states: ['门口的猫 · 6 张相似', '冲绳帆船 · 4 张相似'],
+        states: ['6 张相似照片', '4 张相似照片'],
       },
     ],
     assistant: {
@@ -568,11 +570,12 @@ export const copy = {
     },
     privacy: '隐私政策', terms: '服务条款', contact: '联系', credits: '照片来源',
     contactPage: {
-      title: '需要什么帮助？', description: '获取 Recap 帮助：常见问题、邮件支持、TestFlight 反馈与更新日志。',
+      title: '需要什么帮助？', description: '获取 Recap 帮助：常见问题、邮件支持、TestFlight 反馈、Discord 社区与更新日志。',
       groups: { help: '获取帮助', follow: '关注动态' }, channels: '联系渠道',
       faq: { title: '常见问题', body: '每周回顾、隐私、Absolute 与安装。' },
       email: { title: '邮件支持', body: '反馈问题时，请附上 iPhone 型号、iOS 版本和 Recap 版本。' },
       feedback: { title: 'TestFlight 反馈', body: '在 TestFlight 里打开 Recap，选择“发送 Beta 反馈”，附上截图会更好。' },
+      discord: { title: 'Discord 社区', body: '和其他用户交流，抢先了解接下来的更新。' },
       x: { title: 'X', body: '产品动态与幕后记录。' },
       updates: { title: '更新日志', body: 'Recap 的每一次更新。' },
     },

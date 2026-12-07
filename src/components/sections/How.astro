@@ -24,7 +24,7 @@ const photos: Record<string, ImageMetadata[][]> = {
 ---
 <section id="features" class="section features-section" aria-labelledby="features-title">
   <div class="container">
-    {locale === 'zh' && <p class="section-kicker">整理</p>}
+    <p class="section-kicker">{t.chapters.sort}</p>
     <ChapterHeader id="features-title" number={1} label={t.chapters.sort} title={intro.title} body={intro.body} />
   </div>
   <div class="feature-gallery" data-feature-gallery data-enter aria-roledescription="carousel" aria-label={intro.label} data-nosnippet>

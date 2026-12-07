@@ -45,7 +45,7 @@ export function structuredData(locale: Locale, page: string, title: string, desc
         availableLanguage: ['English', 'Chinese'],
       },
     } : {}),
-    sameAs: ['https://github.com/Jeffery-Ho/Recap-landing', site.developer.url],
+    sameAs: ['https://github.com/Jeffery-Ho/Recap-landing', site.developer.url, site.discordUrl],
   };
   const website = {
     '@type': 'WebSite',

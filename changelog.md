@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07
+
+- 参照 Polaris 官网规范，在联系我们页面「获取帮助 / Get help」分组新增 Discord 社区入口（`https://discord.gg/qfrsH3gjD6`，中英文，外链不显示右侧地址，配品牌图标），同步写入联系页 meta description 与 `Organization` 结构化数据的 `sameAs`（`src/data/site.ts`、`src/components/ContactPage.astro`、`src/data/seo.ts`）。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页）与 `npm run verify` 全部通过。
+
+- 补齐三大功能章节的 `.section-kicker` 徽标展示（`src/components/sections/How.astro`、`Browse.astro`、`Share.astro`），对齐 SEO/ASO 关键词结构：中文依次显示「整理」「发现」「分享」，英文依次显示 `Organize`、`Explore`、`Share`，并同步更新 `scripts/verify-build.mjs` 校验。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页）与 `npm run verify` 全部通过。
+
+- 移除清理演示胶囊中的具体主题名称（`门口的猫`、`冲绳帆船` / `Doorstep cats`、`Sabani sail`），仅保留相似照片数量（`6 张相似照片`、`4 张相似照片` / `6 similar photos`、`4 similar photos`），避免误导用户以为清理功能支持细粒度主题识别（`src/data/site.ts`）。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页）与 `npm run verify` 全部通过。
+
 ## 2026-12-05
 
 - 调整中英文定价卡片权益列表结构（`src/data/site.ts`、`src/components/sections/Pricing.astro`、`src/data/llms.ts`、`src/styles/global.css`）：移除定价区标题下方导语与卡片 plan 名称下方的描述小字，并同步调整 `subgrid` 行轨道为 5 行；年付与终身卡片改为完整列出全部基础功能，并对付费专属及升级项（快闪视频支持导出多种格式、分享卡片与更多模板、回忆、漂流模式、Live Photo 分享）做文字与图标高亮并附加 `Pro` 标识；同步更新 FAQ 会员说明与 `public/llms.txt`。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页）与 `npm run verify` 全部通过。
