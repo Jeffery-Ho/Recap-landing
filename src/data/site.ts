@@ -79,7 +79,6 @@ export const copy = {
     // The site description is the App Store name, so search results read like the store listing (docs/aso.md).
     description: aso.appName.en,
     ogImageAlt: 'Recap – Your Weekly Photos: Organize, Explore, Share, beside the Recap app icon',
-    installFaqAnswer: 'Open the public invitation using a TestFlight button on this page. Install Apple’s TestFlight, accept the invitation, then install Recap. TestFlight availability is managed by Apple and the developer.',
     creditsDescription: 'Apart from the island photos at the top of the home page, in the iPhone Duo screen and in Drift, every travel, theme, and demo photograph on this site is sourced from Unsplash.',
     skip: 'Skip to content',
     nav: { features: 'Features', pricing: 'Pricing', faq: 'FAQ', updates: 'Updates', menu: 'Main navigation' },
@@ -296,15 +295,13 @@ export const copy = {
       note: 'Feedback sent from TestFlight goes straight to the developer.',
     },
     faq: 'Questions', faqTitle: 'Questions?',
-    questions: [
-      { question: 'How can I try Recap?', answer: 'Tap any TestFlight button on this page to open the TestFlight invitation, accept it, then install Recap.', id: 'installation' },
-      { question: 'Which devices are supported?', answer: 'iPhone and iPad on iOS 18.6 or later. The assistant needs a newer device that supports Apple Intelligence; see “What can the assistant find?”.', id: 'devices' },
-      { question: 'Does Recap need my whole library?', answer: 'No. Share your whole library or just a few photos. Place Memories needs photos with location.', id: 'permissions' },
-      { question: 'Are my photos processed locally?', answer: 'Yes. Organizing, search and the assistant run on your device. iCloud downloads, maps and place names use Apple’s services.', id: 'local-processing' },
-      { question: 'What can the assistant find?', answer: 'Describe what you’re after, by time, theme, what’s in the photo, favorites or photo type, and it finds matching photos. It understands you with the AI Apple builds into your device, so it needs an iPhone or iPad that supports Apple Intelligence (such as iPhone 15 Pro or later, or an iPad with M1 or later), iOS 26 or later, and Apple Intelligence turned on and finished downloading in Settings. On devices sold in mainland China, Apple Intelligence isn’t open to other apps yet, so the assistant won’t appear there for now. You can still search photos with Siri.', id: 'assistant' },
-      { question: 'Does everything come with the free version?', answer: 'Everyday recaps, this week in past years and Rewind are free. Memories, Drift, Live Photo sharing, more paper templates, and multi-format Rewind export need Absolute.', id: 'membership' },
-      { question: 'How can I send feedback?', answer: 'In TestFlight, open Recap and choose Send Beta Feedback. A screenshot helps.', id: 'contact' },
-    ],
+    faqSeeAll: 'See all FAQs',
+    faqPage: {
+      title: 'Frequently asked questions — Recap',
+      description: 'How to organize a large iPhone library, look back at old photos, and what stays on your device.',
+      heading: 'Frequently asked questions',
+      lead: 'How to organize a large iPhone library, look back at old photos, and what stays on your device.',
+    },
     updates: {
       title: 'Release notes', sectionTitle: 'What’s new.', seeAll: 'See all release notes',
       pageTitle: 'Release notes — Recap', pageDescription: 'What’s new in each Recap build.',
@@ -318,7 +315,7 @@ export const copy = {
     contactPage: {
       title: 'How can we help?', description: 'Get help with Recap: common questions, email support, TestFlight feedback, Discord and release notes.',
       groups: { help: 'Get help', follow: 'Follow along' }, channels: 'Contact channels',
-      faq: { title: 'Common questions', body: 'Weekly recaps, privacy, Absolute and installing.' },
+      faq: { title: 'Common questions', body: 'Organizing a large library, privacy, looking back, Polaroid frames and Drift.' },
       email: { title: 'Email support', body: 'For bugs, include your iPhone model, iOS version and Recap version.' },
       feedback: { title: 'TestFlight feedback', body: 'In TestFlight, open Recap and choose Send Beta Feedback. A screenshot helps.' },
       discord: { title: 'Discord', body: 'Chat with other Recap users and see what’s coming next.' },
@@ -333,7 +330,6 @@ export const copy = {
     title: 'Recap - 相册整理与回顾：整理，发现，美化',
     description: aso.appName.zh,
     ogImageAlt: 'Recap - 相册整理与回顾：整理，发现，美化，配 Recap 应用图标',
-    installFaqAnswer: '点击页面上的 TestFlight 按钮，打开公开邀请。安装 Apple TestFlight、接受邀请后，即可安装 Recap。名额和可用性由 Apple 与开发者管理。',
     creditsDescription: '除首屏、iPhone Duo 屏幕和漂流模式里的海岛照片外，本站旅行、主题和演示照片均来自 Unsplash。',
     skip: '跳到正文',
     nav: { features: '功能', pricing: '定价', faq: '常见问题', updates: '更新', menu: '主导航' },
@@ -550,15 +546,13 @@ export const copy = {
       note: '在 TestFlight 里发送的反馈，会直接到开发者手里。',
     },
     faq: '常见问题', faqTitle: '还有疑问？',
-    questions: [
-      { question: '如何体验 Recap？', answer: '点页面上任意一个 TestFlight 按钮，打开 TestFlight 邀请并接受，然后安装 Recap。', id: 'installation' },
-      { question: '支持哪些设备？', answer: 'iOS 18.6 及以上的 iPhone 和 iPad。助手需要支持 Apple 智能的较新机型，详见“助手可以找到什么？”。', id: 'devices' },
-      { question: '必须授权整个相册吗？', answer: '不用。可以授权整个相册，也可以只选几张。地点回顾需要照片带有位置信息。', id: 'permissions' },
-      { question: '照片会在本地处理吗？', answer: '是。整理、检索和助手都在设备上运行。iCloud 下载、地图和地名使用 Apple 的服务。', id: 'local-processing' },
-      { question: '助手可以找到什么？', answer: '按时间、主题、画面内容、收藏和照片类型描述，它就能找出对应的照片。助手靠苹果装在设备里的 AI 听懂你的话，所以需要支持 Apple 智能的 iPhone 或 iPad（如 iPhone 15 Pro 及之后的机型、搭载 M1 及更新芯片的 iPad），系统为 iOS 26 或更新版本，并在设置里打开 Apple 智能、等它下载完成。国行设备上的 Apple 智能暂未开放给其他 App，所以暂时看不到助手，但仍可以用 Siri 搜照片。', id: 'assistant' },
-      { question: '所有功能都免费吗？', answer: '日常回顾、往年同周和快闪视频都免费。回忆、漂流模式、Live Photo 分享、更多相纸模板，以及快闪视频多格式导出需要 Absolute。', id: 'membership' },
-      { question: '如何反馈问题？', answer: '在 TestFlight 里打开 Recap，选择“发送 Beta 反馈”，附上截图会更好。', id: 'contact' },
-    ],
+    faqSeeAll: '查看全部常见问题',
+    faqPage: {
+      title: '常见问题 — Recap',
+      description: '如何整理大量 iPhone 相册、回看旧照片，以及哪些事情只留在你的设备上。',
+      heading: '常见问题',
+      lead: '如何整理大量 iPhone 相册、回看旧照片，以及哪些事情只留在你的设备上。',
+    },
     updates: {
       title: '更新日志', sectionTitle: '最近更新了什么。', seeAll: '查看全部更新',
       pageTitle: '更新日志 — Recap', pageDescription: 'Recap 每个版本的新变化。',
@@ -572,7 +566,7 @@ export const copy = {
     contactPage: {
       title: '需要什么帮助？', description: '获取 Recap 帮助：常见问题、邮件支持、TestFlight 反馈、Discord 社区与更新日志。',
       groups: { help: '获取帮助', follow: '关注动态' }, channels: '联系渠道',
-      faq: { title: '常见问题', body: '每周回顾、隐私、Absolute 与安装。' },
+      faq: { title: '常见问题', body: '整理大量相册、隐私、回看旧照片、拍立得边框与漂流模式。' },
       email: { title: '邮件支持', body: '反馈问题时，请附上 iPhone 型号、iOS 版本和 Recap 版本。' },
       feedback: { title: 'TestFlight 反馈', body: '在 TestFlight 里打开 Recap，选择“发送 Beta 反馈”，附上截图会更好。' },
       discord: { title: 'Discord 社区', body: '和其他用户交流，抢先了解接下来的更新。' },
@@ -583,13 +577,3 @@ export const copy = {
     notFound: '这一页，好像走远了。', notFoundBody: '没有找到你要访问的页面，先回到首页吧。',
   },
 } as const;
-
-/** Visible FAQ answers, including the TestFlight install copy when an invitation is published. */
-export function faqItems(locale: Locale) {
-  const t = copy[locale];
-  return t.questions.map((item) => ({
-    id: item.id,
-    question: item.question,
-    answer: item.id === 'installation' && site.testflightUrl ? t.installFaqAnswer : item.answer,
-  }));
-}

@@ -1,10 +1,11 @@
-import { aso, copy, faqItems, pricing, site, sitePath, type Locale } from './site';
+import { faqItems, homeFaqItems, type FaqItem } from './faq';
+import { aso, copy, pricing, site, sitePath, type Locale } from './site';
 import { releases } from './releases';
 
 export const CANONICAL_ORIGIN = 'https://www.recapmoments.app';
 export const HREFLANG = { en: 'en', zh: 'zh-CN', xDefault: 'x-default' } as const;
-export const SITEMAP_LASTMOD = '2026-12-03';
-export const INDEXABLE_PAGES = ['', 'privacy', 'terms', 'credits', 'changelog', 'contact'] as const;
+export const SITEMAP_LASTMOD = '2026-12-08';
+export const INDEXABLE_PAGES = ['', 'privacy', 'terms', 'credits', 'changelog', 'contact', 'faq'] as const;
 
 export function absoluteUrl(locale: Locale, page = '') {
   return `${site.origin}${sitePath(locale, page)}`;
@@ -20,8 +21,20 @@ export function sitemapRoutes() {
 }
 
 function howToSteps(locale: Locale) {
-  const answer = faqItems(locale).find((item) => item.id === 'installation')?.answer ?? '';
-  return answer.split(/(?<=\.)\s+|(?<=。)/).map((text) => text.trim()).filter((text) => text.length > 12).slice(0, 2);
+  return [...copy[locale].install.steps];
+}
+
+function faqPageNode(locale: Locale, canonical: string, items: FaqItem[]) {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    inLanguage: locale === 'zh' ? HREFLANG.zh : HREFLANG.en,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
 }
 
 export function structuredData(locale: Locale, page: string, title: string, description: string, canonical: string) {
@@ -65,6 +78,10 @@ export function structuredData(locale: Locale, page: string, title: string, desc
     isPartOf: { '@id': websiteId },
   };
   const graph: Record<string, unknown>[] = [organization, website, webpage];
+  if (page === 'faq') {
+    graph.push(faqPageNode(locale, canonical, faqItems(locale)));
+    return { '@context': 'https://schema.org', '@graph': graph };
+  }
   if (page !== '') return { '@context': 'https://schema.org', '@graph': graph };
 
   const paid = pricing[locale];
@@ -94,18 +111,7 @@ export function structuredData(locale: Locale, page: string, title: string, desc
     ],
     publisher: { '@id': organizationId },
   };
-  const faqs = faqItems(locale);
-  const faqPage = {
-    '@type': 'FAQPage',
-    '@id': `${canonical}#faq`,
-    inLanguage,
-    mainEntity: faqs.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
-    })),
-  };
-  graph.push(app, faqPage);
+  graph.push(app, faqPageNode(locale, canonical, homeFaqItems(locale)));
   const steps = howToSteps(locale);
   if (steps.length >= 2) {
     graph.push({

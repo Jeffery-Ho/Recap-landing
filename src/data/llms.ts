@@ -1,6 +1,7 @@
 // /llms-full.txt for LLM crawlers (llmstxt.org): both languages in full, built from the same copy and release data as the
 // pages. The short /llms.txt is hand-written in public/.
 import { changeGroups, releases } from './releases';
+import { faqItems } from './faq';
 import { aso, copy, pricing, site, sitePath, type Locale } from './site';
 
 const url = (locale: Locale, page = '') => new URL(sitePath(locale, page), site.origin).href;
@@ -68,7 +69,9 @@ function section(locale: Locale) {
     '',
     `### ${t.faq}`,
     '',
-    ...t.questions.flatMap((q) => [`**${q.question}**`, q.answer, '']),
+    `${url(locale, 'faq')}`,
+    '',
+    ...faqItems(locale).flatMap((q) => [`**${q.question}**`, q.answer, '']),
     `### ${t.updates.title}`,
     '',
     ...releases.flatMap((r) => [

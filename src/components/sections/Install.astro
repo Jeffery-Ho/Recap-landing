@@ -1,6 +1,6 @@
 ---
 // Install, after the reference the owner shared: the app icon on a fading dot grid, a one-line two-part headline, one line,
-// a black TestFlight button and a quiet underlined link to the install steps in the FAQ.
+// a black TestFlight button, a quiet underlined link, and the three TestFlight install steps.
 import BetaButton from '../BetaButton.astro';
 import { copy, withBase, type Locale } from '../../data/site';
 interface Props { locale: Locale; }
@@ -15,4 +15,7 @@ const i = copy[locale].install;
     <BetaButton locale={locale} variant="dark" />
     <a class="install-help" href="#installation">{i.help}</a>
   </div>
+  <ol class="install-steps" id="installation" data-enter>
+    {i.steps.map((step) => <li>{step}</li>)}
+  </ol>
 </section>

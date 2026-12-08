@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqList from './FaqList.astro';
+import { faqItems } from '../data/faq';
+import { copy, localPath, type Locale } from '../data/site';
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = copy[locale];
+const page = t.faqPage;
+---
+<Base locale={locale} page="faq" title={page.title} description={page.description}>
+  <article class="container legal-page faq-page">
+    <p class="eyebrow">Recap / {t.nav.faq}</p>
+    <h1>{page.heading}</h1>
+    <p class="legal-intro">{page.lead}</p>
+    <FaqList items={faqItems(locale)} />
+    <a class="button button-secondary" href={localPath(locale)}>{t.back}<span aria-hidden="true">↗</span></a>
+  </article>
+</Base>

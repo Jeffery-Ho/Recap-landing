@@ -5,7 +5,7 @@ import { parse } from 'parse5';
 
 const root = 'dist';
 const origin = 'https://www.recapmoments.app';
-const routes = ['/', '/zh/', '/privacy/', '/zh/privacy/', '/terms/', '/zh/terms/', '/credits/', '/zh/credits/', '/changelog/', '/zh/changelog/', '/contact/', '/zh/contact/'];
+const routes = ['/', '/zh/', '/privacy/', '/zh/privacy/', '/terms/', '/zh/terms/', '/credits/', '/zh/credits/', '/changelog/', '/zh/changelog/', '/contact/', '/zh/contact/', '/faq/', '/zh/faq/'];
 const distFile = (urlPath) => join(root, String(urlPath).replace(/^\//, ''));
 const pathFor = (url) => distFile(`${url}index.html`);
 const documents = new Map();
@@ -14,6 +14,8 @@ const attr = (node, name) => node.attrs?.find((item) => item.name === name)?.val
 const mentionsRetiredV2 = (value) => /(?:^|\/\/|https?:\/\/[^/]+)?\/v2(?:\/|$|\?|#)/.test(value ?? '');
 const mentionsApexHost = (value) => /https:\/\/recapmoments\.app(?![\w.-])/.test(value ?? '');
 const jsonLd = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const htmlText = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const hasFaqAnswer = (html, text) => html.includes(`>${htmlText(text)}</p>`);
 
 for (const route of routes) {
   assert(existsSync(pathFor(route)), `Missing route: ${route}`);
@@ -88,7 +90,7 @@ for (const node of ctas) {
 for (const route of ['/', '/zh/']) {
   const nodes = documents.get(route);
   for (const id of ['features', 'pricing', 'install', 'faq', 'updates', 'privacy']) assert(nodes.some((node) => attr(node, 'id') === id), `${route}: #${id} section`);
-  assert.equal(nodes.filter((node) => node.tagName === 'details' && !['menu', 'language-control'].includes(attr(node, 'class'))).length, 7, `${route}: native, script-free FAQ`);
+  assert.equal(nodes.filter((node) => node.tagName === 'details' && !['menu', 'language-control'].includes(attr(node, 'class'))).length, 6, `${route}: native, script-free FAQ`);
   assert(nodes.some((node) => node.tagName === 'img' && attr(node, 'fetchpriority') === 'high'), `${route}: prioritized hero image`);
   assert(nodes.some((node) => node.tagName === 'img' && attr(node, 'loading') === 'lazy'), `${route}: lazy secondary images`);
   // Every photograph appears once per page (the brand icon is exempt), like hive.ink's one-image-per-slot rule.
@@ -167,6 +169,8 @@ assert(llmsFull.includes(`v${'0.1 (264)'}`) && llmsFull.includes('简体中文')
 const llms = readFileSync(distFile('llms.txt'), 'utf8');
 assert.match(llms, /^# Recap$/m);
 assert.match(llms, /https:\/\/www\.recapmoments\.app\//);
+assert.match(llms, /https:\/\/www\.recapmoments\.app\/faq\//);
+assert(llmsFull.includes('/faq/'), 'llms-full.txt links to the FAQ page');
 assert.doesNotMatch(llms, /polaris-ai\.work|Chrome Web Store|aggregateRating/i);
 
 const homeHtml = readFileSync(pathFor('/'), 'utf8');
@@ -174,11 +178,33 @@ const zhHome = readFileSync(pathFor('/zh/'), 'utf8');
 assert.match(homeHtml, /data-nosnippet/);
 const homeGraph = jsonLd(homeHtml)['@graph'];
 const faq = homeGraph.find((node) => node['@type'] === 'FAQPage');
-assert.ok(faq.mainEntity.length >= 6 && faq.mainEntity.length <= 10, 'FAQPage size');
+assert.equal(faq.mainEntity.length, 6, 'homepage FAQPage size');
 for (const question of faq.mainEntity) {
   assert.ok(homeHtml.includes(question.name), question.name);
-  assert.ok(homeHtml.includes(`>${question.acceptedAnswer.text}</p>`), `answer: ${question.name}`);
+  assert.ok(hasFaqAnswer(homeHtml, question.acceptedAnswer.text), `answer: ${question.name}`);
 }
+const faqHtml = readFileSync(pathFor('/faq/'), 'utf8');
+const zhFaqHtml = readFileSync(pathFor('/zh/faq/'), 'utf8');
+const faqPageGraph = jsonLd(faqHtml)['@graph'].find((node) => node['@type'] === 'FAQPage');
+assert.equal(faqPageGraph.mainEntity.length, 12, 'FAQ page FAQPage size');
+for (const question of faqPageGraph.mainEntity) {
+  assert.ok(faqHtml.includes(question.name), question.name);
+  assert.ok(hasFaqAnswer(faqHtml, question.acceptedAnswer.text), `answer: ${question.name}`);
+}
+const zhFaqPage = jsonLd(zhFaqHtml)['@graph'].find((node) => node['@type'] === 'FAQPage');
+assert.equal(zhFaqPage.inLanguage, 'zh-CN');
+assert.equal(zhFaqPage.mainEntity.length, 12, 'zh FAQ page FAQPage size');
+assert.equal(documents.get('/faq/').filter((node) => node.tagName === 'details' && !['menu', 'language-control'].includes(attr(node, 'class'))).length, 12, '/faq/: native, script-free FAQ');
+assert.equal(documents.get('/zh/faq/').filter((node) => node.tagName === 'details' && !['menu', 'language-control'].includes(attr(node, 'class'))).length, 12, '/zh/faq/: native, script-free FAQ');
+assert(homeHtml.includes('See all FAQs'), 'homepage FAQ see-all link');
+assert(zhHome.includes('查看全部常见问题'), 'zh homepage FAQ see-all link');
+assert.equal(faq.mainEntity[0].name, 'How do I organize tens of thousands of photos on my iPhone?');
+const homeFaqNames = faq.mainEntity.map((question) => question.name);
+const faqPageNames = faqPageGraph.mainEntity.map((question) => question.name);
+assert.equal(faqPageNames.length, 12);
+for (const name of homeFaqNames) assert.ok(faqPageNames.includes(name), `homepage FAQ also on /faq/: ${name}`);
+assert.ok(!homeHtml.includes('My iPhone or iCloud storage is still full after deleting photos'), 'homepage hides non-priority FAQs');
+assert.ok(faqHtml.includes('My iPhone or iCloud storage is still full after deleting photos'), 'FAQ page includes the full set');
 const app = homeGraph.find((node) => [].concat(node['@type']).includes('SoftwareApplication'));
 assert.equal(app.isAccessibleForFree, true);
 assert.ok(app.offers.some((offer) => offer.price === '0'));

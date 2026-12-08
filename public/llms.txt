@@ -37,6 +37,7 @@ The website is published at https://www.recapmoments.app/ (English) and https://
 
 ## Docs
 
+- [FAQ](https://www.recapmoments.app/faq/): Organizing a large iPhone library, privacy, looking back, Polaroid frames and Drift. Chinese: https://www.recapmoments.app/zh/faq/.
 - [Release notes](https://www.recapmoments.app/changelog/): Every Recap build.
 - [Privacy policy](https://www.recapmoments.app/privacy/): Photos, on-device processing, permissions and purchases.
 - [Terms of service](https://www.recapmoments.app/terms/): License, memberships and TestFlight testing.

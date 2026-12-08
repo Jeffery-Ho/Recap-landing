@@ -44,7 +44,7 @@ const updatedDate = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'zh-CN',
       <h2 id="contact-title">{content.sections.length + 1}. {contactTitle}</h2>
       <p>{locale === 'en' ? `Recap is provided by ${site.operator}.` : `Recap 由 ${site.operator} 提供。`}{kind === 'privacy' && (locale === 'en' ? ' We are responsible for the personal information we receive as described in this policy.' : '对于本政策所述由我们收到的个人信息，我们为处理负责人。')}</p>
       <p>{locale === 'en' ? 'For questions, support, or privacy requests, contact:' : '如有使用问题、支持需求或个人信息相关请求，请联系：'}</p>
-      {site.contactEmail ? <p><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p> : <p>{t.questions.find((item) => item.id === 'contact')?.answer}</p>}
+      {site.contactEmail ? <p><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></p> : <p>{t.contactPage.email.body}</p>}
       <p>{locale === 'en' ? 'Include enough detail to locate your request or prior message. Do not send private photos, passwords, or payment details unless strictly necessary; we will never ask for your Apple Account password.' : '请提供足以查找请求或原有邮件的信息。除确有必要外，不要发送私人照片、密码或支付资料；我们不会索取你的 Apple 账户密码。'}</p>
     </section>
     <nav class="legal-related" aria-label={locale === 'en' ? 'Related document' : '相关文件'}>
