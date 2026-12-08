@@ -16,11 +16,11 @@ export const faqCatalog = [
     id: 'screenshots-duplicates',
     en: {
       question: 'I have too many screenshots and duplicate photos. How do I clean them up in bulk?',
-      answer: 'In Photos, open Collections, scroll to Utilities and tap Duplicates, then Select All and Merge. Photos keeps the best-quality copy and moves the rest to Recently Deleted, where they stay for 30 days before the space is freed. It only catches exact copies, so handle screenshots and near-duplicates separately, for example by opening Media Types > Screenshots and selecting them in one go. Recap’s Clean up groups similar shots and picks out the best one, so you can clear the rest together.',
+      answer: 'In Photos, open Collections, scroll to Utilities and tap Duplicates, then Select All and Merge. Photos keeps the best-quality copy and moves the rest to Recently Deleted, where they stay for 30 days before the space is freed. It only catches exact copies, so handle screenshots and near-duplicates separately, for example by opening Media Types > Screenshots and selecting them in one go. Recap’s Cleanup Assistant groups similar shots and keeps the best shot, so you can clear the rest together.',
     },
     zh: {
       question: '相册里的截图和重复照片太多，怎么批量清理？',
-      answer: '在“照片”App 的精选集里往下找到“实用工具”（部分系统显示为“更多项目”），打开“重复项目”，全选后点“合并”：系统保留质量最好的一张，其余进入“最近删除”，30 天后才真正释放空间。它只认完全相同的副本，截图和相似照片要另外处理，比如在“媒体类型”里选“截屏”一次性勾选。Recap 的“清理”会把相似照片分组、挑出最好的一张，让你一次清掉其余的。',
+      answer: '在“照片”App 的精选集里往下找到“实用工具”（部分系统显示为“更多项目”），打开“重复项目”，全选后点“合并”：系统保留质量最好的一张，其余进入“最近删除”，30 天后才真正释放空间。它只认完全相同的副本，截图和相似照片要另外处理，比如在“媒体类型”里选“截屏”一次性勾选。Recap 的“清理助手”会把相似照片分组、帮你留下最好一张，让你一次清掉其余的。',
     },
   },
   {
@@ -38,11 +38,11 @@ export const faqCatalog = [
     id: 'memories-unwanted',
     en: {
       question: 'Apple Photos Memories keeps showing photos or people I don’t want to see. How do I stop it?',
-      answer: 'Open a photo of the person, tap the info button and choose Don’t Feature This Person (or Feature This Person Less). You can also touch and hold a memory and tap Feature Less, or turn off Show Featured Content in Settings > Photos. These only change what is shown and don’t delete anything; use Hide to move photos out of sight. In Recap you pick the themes for Memories (pets, sunsets, the sea), and it only sees the photos you allow, which can be just a few.',
+      answer: 'Open a photo of the person, tap the info button and choose Don’t Feature This Person (or Feature This Person Less). You can also touch and hold a memory and tap Feature Less, or turn off Show Featured Content in Settings > Photos. These only change what is shown and don’t delete anything; use Hide to move photos out of sight. In Recap you subscribe by theme for Personal Memories (pets, sunsets, the sea), and it only sees the photos you allow, which can be just a few.',
     },
     zh: {
       question: '系统“回忆”总是推送我不想看的照片或人，怎么关掉？',
-      answer: '打开有那个人的照片，点信息按钮，选“减少出现此人”或“不再出现此人”；也可以长按某条回忆选“减少出现”，或到“设置 > 照片”关闭“显示精选内容”。这些只改变显示，不会删除照片，想彻底移开要用“隐藏”。Recap 的“回忆”由你自己选主题（如宠物、日落、大海），而且只读取你授权的照片，你可以只授权几张。',
+      answer: '打开有那个人的照片，点信息按钮，选“减少出现此人”或“不再出现此人”；也可以长按某条回忆选“减少出现”，或到“设置 > 照片”关闭“显示精选内容”。这些只改变显示，不会删除照片，想彻底移开要用“隐藏”。Recap 的“专属回忆”由你按主题订阅（如宠物、日落、大海），而且只读取你授权的照片，你可以只授权几张。',
     },
   },
   {
@@ -104,11 +104,11 @@ export const faqCatalog = [
     id: 'polaroid-frame',
     en: {
       question: 'How do I add a Polaroid-style frame and a caption to my iPhone photos?',
-      answer: 'The built-in Photos editor has no dedicated Polaroid frame. People usually use a community “Polaroid frame” shortcut in the Shortcuts app or install a frame app, and add text with Markup in the Photos editor. Recap has instant prints built in: several paper styles and tints, a line of text, the time and place on the back, watermarks you can switch off, and direct sharing to Instagram Stories, Threads and X.',
+      answer: 'The built-in Photos editor has no dedicated Polaroid frame. People usually use a community “Polaroid frame” shortcut in the Shortcuts app or install a frame app, and add text with Markup in the Photos editor. Recap has Custom Prints built in to commemorate special events: several paper styles and tints, a line of text, the time and place on the back, watermarks you can switch off, and direct sharing to Instagram Stories, Threads and X.',
     },
     zh: {
       question: '怎么给照片加拍立得边框和一句话，发朋友圈或小红书？',
-      answer: '系统自带的编辑里没有专门的拍立得边框。常见做法是用“快捷指令”里社区分享的“加拍立得边框”捷径，或装一个边框 App；文字可以用“照片”编辑里的“标记”加。Recap 内置拍立得相纸：多种相纸样式和底色可选，写一句话，背面留下时间和地点，水印可开关，做好后可直接分享到 Instagram 快拍、Threads 和 X。',
+      answer: '系统自带的编辑里没有专门的拍立得边框。常见做法是用“快捷指令”里社区分享的“加拍立得边框”捷径，或装一个边框 App；文字可以用“照片”编辑里的“标记”加。Recap 内置定制相纸，方便纪念特别事件：多种相纸样式和底色可选，写一句话，背面留下时间和地点，水印可开关，做好后可直接分享到 Instagram 快拍、Threads 和 X。',
     },
   },
   {
@@ -126,11 +126,11 @@ export const faqCatalog = [
     id: 'random-old-photos',
     en: {
       question: 'Is there a way to see random old photos so memories just resurface on their own?',
-      answer: 'On iPhone you can use the Photos widget (Featured Photos or a chosen album) and Photo Shuffle for the Lock Screen, but the system decides what shows and when it refreshes, and many people want more control. Recap’s Drift is built for this: open it, turn your iPhone sideways, and forgotten moments float back into view without any scrolling.',
+      answer: 'On iPhone you can use the Photos widget (Featured Photos or a chosen album) and Photo Shuffle for the Lock Screen, but the system decides what shows and when it refreshes, and many people want more control. Recap’s Photo Drift is built for this: open it, turn your iPhone sideways, and past memories float back into view without any scrolling.',
     },
     zh: {
       question: '有没有办法随机看到旧照片，让回忆自己冒出来？',
-      answer: '系统里可以用主屏幕“照片”小组件（选精选照片或某个相簿）和锁屏壁纸的“照片随机”来轮流显示旧照片，不过轮播内容和刷新时机由系统决定，不少人想自己控制。Recap 的“漂流模式”是专门为此做的：打开后把手机横过来，让差点忘记的瞬间像漂浮一样重新出现在眼前，不用自己翻找。',
+      answer: '系统里可以用主屏幕“照片”小组件（选精选照片或某个相簿）和锁屏壁纸的“照片随机”来轮流显示旧照片，不过轮播内容和刷新时机由系统决定，不少人想自己控制。Recap 的“照片漂流”是专门为此做的：打开后把手机横过来，让往日回忆像漂浮一样重新浮现在眼前，不用自己翻找。',
     },
   },
 ] as const;

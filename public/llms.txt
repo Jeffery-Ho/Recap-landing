@@ -8,14 +8,14 @@ The website is published at https://www.recapmoments.app/ (English) and https://
 
 ## Features
 
-- Weekly recaps: every week gets a card of its own, newest first. Tap the title to revisit the same week in any past year, free.
+- Weekly recaps (Chinese: 每周回顾): your memories, week to week — every week gets a card of its own, newest first. Tap the title to revisit the same week in any past year, free.
 - Place Memories: photos with location are gathered by city.
-- Memories: pick a theme such as pets, sunsets or the sea; Recap gathers new matches and turns past weeks into memory cards. Recognition runs on the device.
+- Personal Memories (Chinese: 专属回忆): subscribe by theme such as pets, sunsets or the sea; Recap gathers new matches and turns past weeks into memory cards. Recognition runs on the device.
 - Rewind (Chinese: 快闪视频): turn a week of photos into a fast-cut video ending in an archive grid, ready to save or share.
-- Instant prints & sharing: multiple paper styles (such as Even Border, instax Mini, instax Square, and instax Wide), custom paper tint, toggleable watermarks, and direct sharing to Instagram Stories, Threads and X.
-- Clean up: similar shots are grouped so you can keep the best of each set.
+- Custom Prints & sharing (Chinese: 定制相纸): commemorate special events with multiple paper styles (such as Even Border, instax Mini, instax Square, and instax Wide), custom paper tint, toggleable watermarks, and direct sharing to Instagram Stories, Threads and X.
+- Cleanup Assistant (Chinese: 清理助手): similar shots are grouped so you can keep the best shot of each set.
 - Recap Assistant: describe what you are looking for in a few words. It needs an Apple Intelligence device on iOS 26 or later, with Apple Intelligence turned on; it is not available yet on devices sold in mainland China. You can still search photos with Siri.
-- Memories, Drift (Chinese: 漂流模式 — floating depth, falling prints and flipping tiles), Live Photo sharing, more share templates and multi-format Rewind export are part of Absolute.
+- Personal Memories, Photo Drift (Chinese: 照片漂流 — resurface past memories with floating depth, falling prints and flipping tiles), Live Photo sharing, more custom print templates and multi-format Rewind export are part of Absolute.
 
 ## Scope
 
@@ -32,7 +32,7 @@ The website is published at https://www.recapmoments.app/ (English) and https://
 ## Pricing
 
 - Free: weekly recaps, this week in past years, Place Memories, Rewind and share cards. No payment details needed.
-- Absolute yearly or lifetime: Memories, Drift, Live Photo sharing, more share templates and multi-format Rewind export.
+- Absolute yearly or lifetime: Personal Memories, Photo Drift, Live Photo sharing, custom prints and multi-format Rewind export.
 - Current prices are listed on the [homepage](https://www.recapmoments.app/#pricing): US App Store $0 / $9.99 per year / $19.99 lifetime; Chinese App Store ¥0 / ¥68 per year / ¥128 lifetime. Other regions follow local App Store pricing. Monthly is not offered on this site.
 
 ## Docs

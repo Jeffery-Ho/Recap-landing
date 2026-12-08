@@ -2,6 +2,8 @@
 
 ## 2026-12-08
 
+- 更新官网五大核心功能文案及 `public/llms.txt`（`src/data/site.ts`、`src/data/faq.ts`、`public/llms.txt`）：统一中文功能命名与副标题定位——每周回顾（你的回忆一周又一周）、专属回忆（按主题订阅）、清理助手（留下最好一张）、照片漂流（浮现往日回忆）、定制相纸（纪念特别事件），同步更新功能画廊、浏览方式、分享区、iPhone Duo 形态说明、定价权益列表、FAQ 与英文对应文案。验证：`npm run check`、`npm run build` 与 `npm run verify` 全部通过。
+
 - 参照 polaris-landing FAQ 信息架构，新增中英文独立 FAQ 页（`/faq/`、`/zh/faq/`），收录已定稿的 12 条用户问题；首页 `#faq` 只展示 6 条优先问题并加上「See all FAQs」/「查看全部常见问题」入口。FAQPage JSON-LD 首页只含这 6 条，FAQ 页含全部 12 条；页脚、导航、联系页、sitemap 与 `llms.txt` / `llms-full.txt` 同步指向 FAQ 页。验证：`npm run check`（0 错误）、`npm run build`（15 页）与 `npm run verify`（14 静态路由、410 内部链接）通过；浏览器核对英文首页 6 条 + See all FAQs 进入 `/faq/`（12 条）、中文 `/zh/faq/`、联系页 Common questions，以及 375px 下 accordion 与无横向溢出。
 
 ## 2026-12-07
