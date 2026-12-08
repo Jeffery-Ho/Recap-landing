@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08
+
+- 参照 polaris-landing FAQ 信息架构，新增中英文独立 FAQ 页（`/faq/`、`/zh/faq/`），收录已定稿的 12 条用户问题；首页 `#faq` 只展示 6 条优先问题并加上「See all FAQs」/「查看全部常见问题」入口。FAQPage JSON-LD 首页只含这 6 条，FAQ 页含全部 12 条；页脚、导航、联系页、sitemap 与 `llms.txt` / `llms-full.txt` 同步指向 FAQ 页。验证：`npm run check`（0 错误）、`npm run build`（15 页）与 `npm run verify`（14 静态路由、410 内部链接）通过；浏览器核对英文首页 6 条 + See all FAQs 进入 `/faq/`（12 条）、中文 `/zh/faq/`、联系页 Common questions，以及 375px 下 accordion 与无横向溢出。
+
 ## 2026-12-07
 
 - 参照 Polaris 官网规范，在联系我们页面「获取帮助 / Get help」分组新增 Discord 社区入口（`https://discord.gg/qfrsH3gjD6`，中英文，外链不显示右侧地址，配品牌图标），同步写入联系页 meta description 与 `Organization` 结构化数据的 `sameAs`（`src/data/site.ts`、`src/components/ContactPage.astro`、`src/data/seo.ts`）。验证：`npm run check`（0 错误、0 警告）、`npm run build`（13 页）与 `npm run verify` 全部通过。

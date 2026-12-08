@@ -18,7 +18,7 @@ const jsonLd = !(noindex || isPreviewBuild) ? structuredData(locale, page, pageT
 const navLinks = [
   { href: `${home}#features`, label: t.nav.features },
   { href: `${home}#pricing`, label: t.nav.pricing },
-  { href: `${home}#faq`, label: t.nav.faq },
+  { href: localPath(locale, 'faq'), label: t.nav.faq },
   { href: localPath(locale, 'contact'), label: t.contact },
 ];
 ---
@@ -125,7 +125,7 @@ const navLinks = [
           <h2 id="footer-support">{t.footer.support}</h2>
           <ul>
             <li><a href={`${home}#install`}>{t.footer.install}</a></li>
-            <li><a href={`${home}#faq`}>{t.nav.faq}</a></li>
+            <li><a href={localPath(locale, 'faq')}>{t.nav.faq}</a></li>
             <li><a href={contactHref}>{t.contact}</a></li>
           </ul>
         </nav>

@@ -8,11 +8,10 @@ interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = copy[locale];
 const c = t.contactPage;
-const home = localPath(locale);
 type Row = { title: string; body: string; href: string; icon: 'faq' | 'mail' | 'feedback' | 'discord' | 'x' | 'updates'; value?: string; external?: boolean };
 const groups: { title: string; rows: Row[] }[] = [
   { title: c.groups.help, rows: [
-    { ...c.faq, href: `${home}#faq`, icon: 'faq' },
+    { ...c.faq, href: localPath(locale, 'faq'), icon: 'faq' },
     ...(site.contactEmail ? [{ ...c.email, href: `mailto:${site.contactEmail}`, icon: 'mail' as const }] : []),
     { ...c.feedback, href: site.testflightUrl, icon: 'feedback', external: true },
     { ...c.discord, href: site.discordUrl, icon: 'discord', external: true },

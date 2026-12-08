@@ -1,0 +1,15 @@
+---
+import { Plus } from '@lucide/astro';
+import { site } from '../data/site';
+import type { FaqItem } from '../data/faq';
+interface Props { items: FaqItem[]; }
+const { items } = Astro.props;
+---
+<div class="faq-list">
+  {items.map((item) => (
+    <details id={item.id}>
+      <summary>{item.question}<span aria-hidden="true" class="faq-toggle"><Plus size={20} stroke-width={1.6} /></span></summary>
+      <div class="faq-answer"><p>{item.answer}</p>{item.id === 'contact' && site.contactEmail && <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>}</div>
+    </details>
+  ))}
+</div>

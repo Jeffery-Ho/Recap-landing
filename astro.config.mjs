@@ -8,7 +8,7 @@ import { releaseEnvironment } from './scripts/environment.mjs';
 const env = releaseEnvironment();
 const base = env.SITE_BASE || '/';
 const origin = 'https://www.recapmoments.app';
-const sitemapLastmod = '2026-12-03';
+const sitemapLastmod = '2026-12-08';
 
 function recapSitemapXml() {
   return {
@@ -16,7 +16,7 @@ function recapSitemapXml() {
     hooks: {
       'astro:build:done': ({ dir }) => {
         const legalOk = (releaseEnvironment().LEGAL_CONTENT_APPROVED ?? 'true') === 'true';
-        const pages = ['', 'privacy', 'terms', 'credits', 'changelog', 'contact']
+        const pages = ['', 'privacy', 'terms', 'credits', 'changelog', 'contact', 'faq']
           .filter((page) => legalOk || !['privacy', 'terms'].includes(page));
         const loc = (locale, page) => `${origin}${locale === 'zh' ? '/zh/' : '/'}${page ? `${page}/` : ''}`;
         const links = (page) => [

@@ -334,11 +334,14 @@ a.store-badge:hover { background: var(--badge-hover); transform: translateY(-1px
 a.button-dark:hover { background: var(--badge-hover); transform: translateY(-1px); }
 .install-help { color: var(--muted); font-size: 15px; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 5px; }
 .install-help:hover { color: var(--ink); }
+.install-steps { margin: 28px 0 0; padding: 0; max-width: 28rem; display: grid; gap: 10px; text-align: left; list-style: decimal; list-style-position: inside; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.install-steps li::marker { color: var(--subtle); }
 
 /* FAQ — divider list */
 .faq-inner { max-width: 760px; margin-inline: auto; }
 .faq-list { margin-top: 40px; border-top: 1px solid var(--border); }
-.faq-list details { border-bottom: 1px solid var(--border); }
+.faq-more { display: flex; justify-content: center; margin-top: 28px; }
+.faq-list details { border-bottom: 1px solid var(--border); scroll-margin-top: 96px; }
 .faq-list summary { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 18px 28px 18px 0; list-style: none; cursor: pointer; font-size: 16px; font-weight: 600; line-height: 1.45; }
 .faq-list summary::-webkit-details-marker { display: none; }
 .faq-toggle { position: absolute; right: 0; color: var(--muted); display: flex; transition: transform .3s var(--ease-out); }
@@ -446,6 +449,9 @@ a.release-row:hover { background: var(--surface); }
 .legal-document section li + li { margin-top: 8px; }
 .legal-document section a { overflow-wrap: anywhere; }
 .legal-related { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 24px; font-size: 15px; }
+.faq-page .faq-list { margin-top: 32px; }
+.faq-page .faq-list summary { color: var(--ink); }
+.faq-page .faq-answer p { font-size: 15px; line-height: 1.65; }
 .changelog-page .release-list { margin-top: 32px; }
 .changelog-page .release-row { scroll-margin-top: 110px; }
 .changelog-page .release-row:target { background: var(--accent-subtle); }
@@ -459,7 +465,7 @@ a.release-row:hover { background: var(--surface); }
 .release-group li::marker { color: var(--border-strong, var(--muted)); }
 
 /* Chinese */
-.locale-zh :is(#hero-title, .section-title, .feature-slide-title, .bento-title, .duo-postures-title, .iphone-home-title, #closing-title) {
+.locale-zh :is(#hero-title, .section-title, .feature-slide-title, .bento-title, .duo-postures-title, .iphone-home-title, #closing-title, .faq-page h1) {
   font-family: "Noto Serif SC", var(--font-serif);
   font-weight: 500;
 }
