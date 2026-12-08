@@ -2,6 +2,8 @@
   "redirects": [
     { "source": "/v2", "destination": "/", "permanent": true },
     { "source": "/v2/", "destination": "/", "permanent": true },
-    { "source": "/v2/:path(.*)", "destination": "/:path", "permanent": true }
+    { "source": "/v2/:path(.*)", "destination": "/:path", "permanent": true },
+    { "source": "/sitemap-index.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/sitemap-0.xml", "destination": "/sitemap.xml", "permanent": true }
   ]
 }

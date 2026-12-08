@@ -4,6 +4,10 @@
 /v2/ / 301
 /v2/* /:splat 301
 
+# Retired Astro sitemap-index / sitemap-0 pair. Canonical file is /sitemap.xml.
+/sitemap-index.xml /sitemap.xml 301
+/sitemap-0.xml /sitemap.xml 301
+
 # Match production: Vercel already 308s the apex host to www. Both hostnames must
 # first be attached in Cloudflare Pages if this file is used there.
 https://recapmoments.app/* https://www.recapmoments.app/:splat 301

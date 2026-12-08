@@ -13,7 +13,6 @@
     "release:check": "node scripts/check-release.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.0",
     "@lucide/astro": "^1.53.0",
     "astro": "^7.3.8"
   },
