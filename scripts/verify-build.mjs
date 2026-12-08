@@ -15,7 +15,14 @@ const mentionsRetiredV2 = (value) => /(?:^|\/\/|https?:\/\/[^/]+)?\/v2(?:\/|$|\?
 const mentionsApexHost = (value) => /https:\/\/recapmoments\.app(?![\w.-])/.test(value ?? '');
 const jsonLd = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const htmlText = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const hasFaqAnswer = (html, text) => html.includes(`>${htmlText(text)}</p>`);
+const stripFaqLinks = (html) => html.replace(/<a href="[^"]*">|<\/a>/g, '');
+const hasFaqAnswer = (html, text) => {
+  const escaped = htmlText(text);
+  if (html.includes(`>${escaped}</p>`)) return true;
+  return [...html.matchAll(/<div class="faq-answer"><p>([\s\S]*?)<\/p>/g)]
+    .some((match) => stripFaqLinks(match[1]) === escaped);
+};
+const faqHomeHashes = new Set(['features', 'feature-week', 'feature-places', 'feature-memories', 'feature-cleanup', 'browse', 'browse-random', 'browse-print', 'browse-rewind', 'share', 'privacy', 'install', 'installation', 'stats', 'recap-assistant', 'pricing']);
 
 for (const route of routes) {
   assert(existsSync(pathFor(route)), `Missing route: ${route}`);
@@ -83,9 +90,20 @@ assert.equal(englishCtas.length, 4);
 assert.equal(chineseCtas.length, 4);
 const ctas = [...englishCtas, ...chineseCtas];
 assert.equal(new Set(ctas.map((node) => node.tagName === 'a' ? attr(node, 'href') : 'pending')).size, 1, 'All beta CTAs must have the same destination/state');
+const testflightHref = ctas.find((node) => node.tagName === 'a') ? attr(ctas.find((node) => node.tagName === 'a'), 'href') : null;
 for (const node of ctas) {
   if (node.tagName === 'a') assert.match(attr(node, 'href'), /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$/);
   else assert.equal(attr(node, 'role'), 'status', 'Pending invitations must not be dead buttons');
+}
+assert(testflightHref, 'Primary Join TestFlight buttons must be live links');
+for (const route of ['/', '/zh/']) {
+  const pricing = documents.get(route).find((node) => node.tagName === 'section' && attr(node, 'id') === 'pricing');
+  const pricingLinks = all(pricing).filter((node) => node.tagName === 'a');
+  assert.equal(pricingLinks.length, 3, `${route}: three pricing CTAs`);
+  for (const link of pricingLinks) {
+    assert.equal(attr(link, 'href'), testflightHref, `${route}: pricing CTA must use the primary TestFlight URL, not #install`);
+    assert.equal(attr(link, 'data-beta-cta'), undefined, `${route}: pricing CTA keeps its own label and is not a header/hero beta button`);
+  }
 }
 for (const route of ['/', '/zh/']) {
   const nodes = documents.get(route);
@@ -106,6 +124,8 @@ for (const route of ['/', '/zh/']) {
   }
 }
 for (const file of ['404.html', '_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og-home.jpg', 'og-home-zh.jpg']) assert(existsSync(join(root, file)), `Missing ${file}`);
+assert(!existsSync(join(root, 'sitemap-index.xml')), 'must not emit sitemap-index.xml; canonical sitemap is sitemap.xml');
+assert(!existsSync(join(root, 'sitemap-0.xml')), 'must not emit sitemap-0.xml; canonical sitemap is sitemap.xml');
 for (const [route, nodes] of documents) {
   for (const node of nodes) {
     for (const name of ['href', 'src', 'srcset', 'content', 'action']) {
@@ -117,11 +137,15 @@ for (const [route, nodes] of documents) {
 const notFound = readFileSync(join(root, '404.html'), 'utf8');
 assert(!mentionsRetiredV2(notFound), '404 page must not use /v2/');
 const sitemapXml = readFileSync(distFile('sitemap.xml'), 'utf8');
+assert.match(sitemapXml, /<urlset /);
+assert.doesNotMatch(sitemapXml, /<sitemapindex/);
 assert.match(sitemapXml, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+assert.match(sitemapXml, /hreflang="en"/);
 assert.match(sitemapXml, /hreflang="zh-CN"/);
 assert.match(sitemapXml, /hreflang="x-default"/);
 assert(!mentionsRetiredV2(sitemapXml), 'sitemap must not list /v2/ URLs');
 assert(!mentionsApexHost(sitemapXml), 'sitemap must use www');
+assert.equal([...sitemapXml.matchAll(/<loc>/g)].length, routes.length, `sitemap.xml must list all ${routes.length} EN/ZH URLs once`);
 for (const route of routes) {
   assert(sitemapXml.includes(`${origin}${route}`), `sitemap missing ${route}`);
 }
@@ -181,6 +205,7 @@ const faq = homeGraph.find((node) => node['@type'] === 'FAQPage');
 assert.equal(faq.mainEntity.length, 6, 'homepage FAQPage size');
 for (const question of faq.mainEntity) {
   assert.ok(homeHtml.includes(question.name), question.name);
+  assert.doesNotMatch(question.acceptedAnswer.text, /<\/?[a-z]/i, 'FAQ JSON-LD answers stay plain text');
   assert.ok(hasFaqAnswer(homeHtml, question.acceptedAnswer.text), `answer: ${question.name}`);
 }
 const faqHtml = readFileSync(pathFor('/faq/'), 'utf8');
@@ -189,7 +214,23 @@ const faqPageGraph = jsonLd(faqHtml)['@graph'].find((node) => node['@type'] === 
 assert.equal(faqPageGraph.mainEntity.length, 12, 'FAQ page FAQPage size');
 for (const question of faqPageGraph.mainEntity) {
   assert.ok(faqHtml.includes(question.name), question.name);
+  assert.doesNotMatch(question.acceptedAnswer.text, /<\/?[a-z]/i, 'FAQ JSON-LD answers stay plain text');
   assert.ok(hasFaqAnswer(faqHtml, question.acceptedAnswer.text), `answer: ${question.name}`);
+}
+for (const [route, expected] of [['/', 6], ['/zh/', 6], ['/faq/', 12], ['/zh/faq/', 12]]) {
+  const homePath = route.includes('/zh') ? '/zh/' : '/';
+  const answers = documents.get(route).filter((node) => node.tagName === 'div' && attr(node, 'class') === 'faq-answer');
+  assert.equal(answers.length, expected, `${route}: FAQ answer count`);
+  answers.forEach((answer, index) => {
+    const links = all(answer).filter((node) => node.tagName === 'a');
+    assert.ok(links.length >= 1, `${route} FAQ ${index}: descriptive internal link`);
+    for (const link of links) {
+      const href = attr(link, 'href');
+      const url = new URL(href, `${origin}${route}`);
+      assert.equal(url.pathname, homePath, `${route} FAQ ${index}: link ${href} must point at the matching homepage`);
+      assert.ok(faqHomeHashes.has(decodeURIComponent(url.hash.slice(1))), `${route} FAQ ${index}: unexpected hash ${href}`);
+    }
+  });
 }
 const zhFaqPage = jsonLd(zhFaqHtml)['@graph'].find((node) => node['@type'] === 'FAQPage');
 assert.equal(zhFaqPage.inLanguage, 'zh-CN');
@@ -228,7 +269,11 @@ const hostedRedirects = readFileSync(distFile('_redirects'), 'utf8');
 assert.match(hostedRedirects, /^\/v2 \/ 301$/m);
 assert.match(hostedRedirects, /^\/v2\/ \/ 301$/m);
 assert.match(hostedRedirects, /^\/v2\/\* \/:splat 301$/m);
+assert.match(hostedRedirects, /^\/sitemap-index\.xml \/sitemap\.xml 301$/m);
+assert.match(hostedRedirects, /^\/sitemap-0\.xml \/sitemap\.xml 301$/m);
 assert.match(hostedRedirects, /^https:\/\/recapmoments\.app\/\* https:\/\/www\.recapmoments\.app\/:splat 301$/m);
 assert.doesNotMatch(hostedRedirects, /https:\/\/www\.recapmoments\.app\/\* https:\/\/recapmoments\.app/);
+assert(redirects.some((rule) => rule.source === '/sitemap-index.xml' && rule.destination === '/sitemap.xml' && rule.permanent === true), 'permanent /sitemap-index.xml -> /sitemap.xml');
+assert(redirects.some((rule) => rule.source === '/sitemap-0.xml' && rule.destination === '/sitemap.xml' && rule.permanent === true), 'permanent /sitemap-0.xml -> /sitemap.xml');
 
 console.log(`Verified ${routes.length} static routes, ${checkedLinks} local links, consistent beta CTAs, SEO, responsive assets, script-free FAQ markup, the zh title font, and retired /v2/ redirects.`);

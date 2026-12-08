@@ -1,7 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 import { releaseEnvironment } from './scripts/environment.mjs';
 
 // Production is always the site root. SITE_BASE remains only for local sub-path experiments.
@@ -9,6 +8,7 @@ const env = releaseEnvironment();
 const base = env.SITE_BASE || '/';
 const origin = 'https://www.recapmoments.app';
 const sitemapLastmod = '2026-12-08';
+// One canonical sitemap: /sitemap.xml (urlset + hreflang including x-default). Do not also emit sitemap-index.xml.
 
 function recapSitemapXml() {
   return {
@@ -38,23 +38,5 @@ export default defineConfig({
   base,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [
-    sitemap({
-      i18n: {
-        defaultLocale: 'en',
-        locales: {
-          en: 'en',
-          zh: 'zh-CN',
-        },
-      },
-      serialize(item) {
-        return { ...item, lastmod: sitemapLastmod };
-      },
-      filter: (url) => {
-        if (/\/v2(\/|$)/.test(url)) return false;
-        return (releaseEnvironment().LEGAL_CONTENT_APPROVED ?? 'true') === 'true' || !/\/(privacy|terms)\//.test(url);
-      },
-    }),
-    recapSitemapXml(),
-  ],
+  integrations: [recapSitemapXml()],
 });
