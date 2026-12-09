@@ -1,13 +1,13 @@
 # App Store 名称、副标题与关键词（ASO）
 
-2026-11-25 定稿。官网代码里的唯一来源是 `src/data/site.ts` 的 `aso`；改动时同步更新本文和 `scripts/og-images.mjs`，再重新生成分享图。
+2026-12-08 更新副标题。官网代码里的唯一来源是 `src/data/site.ts` 的 `aso`；改动时同步更新本文、`docs/store-listings.md` 和 `scripts/og-images.mjs`，再重新生成分享图。
 
 ## 名称与副标题
 
 | | 英文 | 中文 |
 | --- | --- | --- |
 | App 名称 | Recap – Your Weekly Photos | Recap - 相册整理与回顾 |
-| 副标题 | Organize, Explore, Share | 整理，发现，美化 |
+| 副标题 | Auto Photo Organizer & Frames | 每周照片、相似清理与拍立得相框 |
 
 ## 关键词
 

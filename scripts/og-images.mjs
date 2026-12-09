@@ -6,7 +6,7 @@ import sharp from 'sharp';
 
 // Keep in step with `aso` in src/data/site.ts.
 const name = { brand: 'Recap', product: { en: 'Your Weekly Photos', zh: '相册整理与回顾' } };
-const subtitle = { en: 'Organize, Explore, Share', zh: '整理，发现，美化' };
+const subtitle = { en: 'Auto Photo Organizer & Frames', zh: '每周照片、相似清理与拍立得相框' };
 
 const width = 1200;
 const height = 630;

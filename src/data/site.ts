@@ -43,7 +43,7 @@ export function localPath(locale: Locale, page = '') {
  * (scripts/og-images.mjs) follow this. Background and the keyword map: docs/aso.md. */
 export const aso = {
   appName: { en: 'Recap – Your Weekly Photos', zh: 'Recap - 相册整理与回顾' },
-  subtitle: { en: 'Organize, Explore, Share', zh: '整理，发现，美化' },
+  subtitle: { en: 'Auto Photo Organizer & Frames', zh: '每周照片、相似清理与拍立得相框' },
   keywords: {
     en: [
       // Organize
@@ -75,10 +75,10 @@ export const pricing = {
 export const copy = {
   en: {
     lang: 'en', otherLanguage: '简体中文', otherLanguageShort: '中', languageLabel: 'Switch to Simplified Chinese', languageMenuLabel: 'Language', themeLabel: 'Theme', themeDark: 'Dark theme', themeLight: 'Light theme',
-    title: 'Recap – Your Weekly Photos: Organize, Explore, Share',
+    title: 'Recap – Your Weekly Photos: Auto Photo Organizer & Frames',
     // The site description is the App Store name, so search results read like the store listing (docs/aso.md).
     description: aso.appName.en,
-    ogImageAlt: 'Recap – Your Weekly Photos: Organize, Explore, Share, beside the Recap app icon',
+    ogImageAlt: 'Recap – Your Weekly Photos: Auto Photo Organizer & Frames, beside the Recap app icon',
     creditsDescription: 'Apart from the island photos at the top of the home page, in the iPhone Duo screen and in Drift, every travel, theme, and demo photograph on this site is sourced from Unsplash.',
     skip: 'Skip to content',
     nav: { features: 'Features', pricing: 'Pricing', faq: 'FAQ', updates: 'Updates', menu: 'Main navigation' },
@@ -327,9 +327,9 @@ export const copy = {
   },
   zh: {
     lang: 'zh-CN', otherLanguage: 'English', otherLanguageShort: 'EN', languageLabel: '切换为英文', languageMenuLabel: '语言', themeLabel: '主题', themeDark: '深色', themeLight: '浅色',
-    title: 'Recap - 相册整理与回顾：整理，发现，美化',
+    title: 'Recap - 相册整理与回顾：每周照片、相似清理与拍立得相框',
     description: aso.appName.zh,
-    ogImageAlt: 'Recap - 相册整理与回顾：整理，发现，美化，配 Recap 应用图标',
+    ogImageAlt: 'Recap - 相册整理与回顾：每周照片、相似清理与拍立得相框，配 Recap 应用图标',
     creditsDescription: '除首屏、iPhone Duo 屏幕和照片漂流里的海岛照片外，本站旅行、主题和演示照片均来自 Unsplash。',
     skip: '跳到正文',
     nav: { features: '功能', pricing: '定价', faq: '常见问题', updates: '更新', menu: '主导航' },

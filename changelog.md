@@ -2,8 +2,9 @@
 
 ## 2026-12-08
 
-- 技术 SEO 可逆修复：定价卡片 CTA 改为直达与主导航相同的 TestFlight 邀请链接（按钮文案不变）；去掉 `@astrojs/sitemap` 生成的 `sitemap-index.xml` / `sitemap-0.xml`，只保留含 14 条中英文 URL 与 `hreflang`（含 `x-default`）的 `/sitemap.xml`，并为旧索引地址加 301；FAQ 答案在不改写正文的前提下为对应首页功能锚点加上描述性内链。验证：`npm run check`、`npm run build`、`npm run verify`。
+- ASO / SEO 副标题与商店文案：新增 `docs/store-listings.md`（参照哥飞 SEO 建议与 Polaris 商店实践整理中英文 App Store 宣传文本、长描述、Free/Absolute 区别与 FAQ）；更新中英文副标题为 `每周照片、相似清理与拍立得相框` / `Auto Photo Organizer & Frames`，同步更新 `docs/aso.md`、`src/data/site.ts`（`aso.subtitle`、首页 `<title>`、`ogImageAlt`）、`public/llms.txt`、`scripts/og-images.mjs` 并重新生成 `public/og-home.jpg` 与 `public/og-home-zh.jpg`。验证：`node scripts/og-images.mjs`、`npm run check`（0 错误、0 警告）、`npm run build`（15 页）与 `npm run verify`（14 静态路由、410 内部链接）全部通过，目视核对两张新分享图无溢出。
 
+- 技术 SEO 可逆修复：定价卡片 CTA 改为直达与主导航相同的 TestFlight 邀请链接（按钮文案不变）；去掉 `@astrojs/sitemap` 生成的 `sitemap-index.xml` / `sitemap-0.xml`，只保留含 14 条中英文 URL 与 `hreflang`（含 `x-default`）的 `/sitemap.xml`，并为旧索引地址加 301；FAQ 答案在不改写正文的前提下为对应首页功能锚点加上描述性内链。验证：`npm run check`、`npm run build`、`npm run verify`。
 
 - 更新官网五大核心功能文案及 `public/llms.txt`（`src/data/site.ts`、`src/data/faq.ts`、`public/llms.txt`）：统一中文功能命名与副标题定位——每周回顾（你的回忆一周又一周）、专属回忆（按主题订阅）、清理助手（留下最好一张）、照片漂流（浮现往日回忆）、定制相纸（纪念特别事件），同步更新功能画廊、浏览方式、分享区、iPhone Duo 形态说明、定价权益列表、FAQ 与英文对应文案。验证：`npm run check`、`npm run build` 与 `npm run verify` 全部通过。
 
