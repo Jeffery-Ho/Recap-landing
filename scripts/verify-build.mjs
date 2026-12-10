@@ -46,11 +46,12 @@ for (const route of routes) {
   assert.equal(attr(nodes.find((node) => attr(node, 'property') === 'og:image:width'), 'content'), '1200', `${route}: og:image:width`);
   assert.equal(attr(nodes.find((node) => attr(node, 'property') === 'og:image:height'), 'content'), route === '/' ? '1200' : '630', `${route}: og:image:height`);
   assert(attr(nodes.find((node) => attr(node, 'property') === 'og:image:alt'), 'content'), `${route}: og:image:alt`);
-  assert.equal(attr(nodes.find((node) => attr(node, 'name') === 'twitter:card'), 'content'), 'summary_large_image', `${route}: twitter:card`);
+  assert.equal(attr(nodes.find((node) => attr(node, 'name') === 'twitter:card'), 'content'), route === '/' ? 'summary' : 'summary_large_image', `${route}: twitter:card`);
   assert(attr(nodes.find((node) => attr(node, 'name') === 'twitter:image:alt'), 'content'), `${route}: twitter:image:alt`);
   const image = attr(nodes.find((node) => attr(node, 'property') === 'og:image'), 'content');
   const imageFile = route === '/' ? 'og-home-preview.jpg' : route.startsWith('/zh/') ? 'og-home-zh.jpg' : 'og-home.jpg';
   assert.equal(image, `${origin}/${imageFile}`, `${route}: locale share image`);
+  assert.equal(attr(nodes.find((node) => attr(node, 'name') === 'twitter:image'), 'content'), image, `${route}: sharing tags use the same image`);
   assert(!nodes.some((node) => attr(node, 'name') === 'robots' && /noindex/.test(attr(node, 'content') ?? '')), `${route}: root canonical pages must be indexable`);
   const graph = jsonLd(html)['@graph'];
   assert(graph.some((node) => [].concat(node['@type']).includes('Organization')), `${route}: Organization`);

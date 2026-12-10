@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- 统一英文首页的 Open Graph 与 Twitter 分享图为完整首屏，方形图片使用摘要卡片。验证：npm run check、npm run build、npm run verify。
+
 - 默认英文首页的 Open Graph 分享图改为完整首屏截图，为 Notion 等近方形卡片留出裁切余量。验证：`npm run check`、`npm run build`、`npm run verify`，并核对卡片尺寸下的画面。
 
 ## 2026-12-08
