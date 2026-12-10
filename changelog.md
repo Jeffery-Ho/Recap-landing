@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10
+
+- 默认英文首页的 Open Graph 分享图改为完整首屏截图，为 Notion 等近方形卡片留出裁切余量。验证：`npm run check`、`npm run build`、`npm run verify`，并核对卡片尺寸下的画面。
+
 ## 2026-12-08
 
 - ASO / SEO 副标题与商店文案：新增 `docs/store-listings.md`（参照哥飞 SEO 建议与 Polaris 商店实践整理中英文 App Store 宣传文本、长描述、Free/Absolute 区别与 FAQ）；更新中英文副标题为 `每周照片、相似清理与拍立得相框` / `Auto Photo Organizer & Frames`，同步更新 `docs/aso.md`、`src/data/site.ts`（`aso.subtitle`、首页 `<title>`、`ogImageAlt`）、`public/llms.txt`、`scripts/og-images.mjs` 并重新生成 `public/og-home.jpg` 与 `public/og-home-zh.jpg`。验证：`node scripts/og-images.mjs`、`npm run check`（0 错误、0 警告）、`npm run build`（15 页）与 `npm run verify`（14 静态路由、410 内部链接）全部通过，目视核对两张新分享图无溢出。

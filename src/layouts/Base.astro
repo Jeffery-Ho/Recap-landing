@@ -13,7 +13,12 @@ const contactHref = localPath(locale, 'contact');
 const pageTitle = title ?? t.title;
 const pageDescription = description ?? t.description;
 const isHome = page === '';
-const ogImage = shareImage(locale);
+const useHomepagePreview = isHome && locale === 'en';
+const socialImage = shareImage(locale);
+const ogImage = useHomepagePreview ? new URL('/og-home-preview.jpg', site.origin).href : socialImage;
+const ogImageAlt = useHomepagePreview
+  ? 'Recap homepage with the TestFlight button, floating photos, and the full iPhone Duo gallery preview'
+  : t.ogImageAlt;
 const jsonLd = !(noindex || isPreviewBuild) ? structuredData(locale, page, pageTitle, pageDescription, canonical) : null;
 const navLinks = [
   { href: `${home}#features`, label: t.nav.features },
@@ -67,12 +72,12 @@ const navLinks = [
     <meta property="og:locale:alternate" content={locale === 'en' ? 'zh_CN' : 'en_US'} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={t.ogImageAlt} />
+    <meta property="og:image:height" content={useHomepagePreview ? "1200" : "630"} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
-    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image" content={socialImage} />
     <meta name="twitter:image:alt" content={t.ogImageAlt} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>

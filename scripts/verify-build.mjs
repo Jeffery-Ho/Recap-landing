@@ -44,12 +44,13 @@ for (const route of routes) {
   const ogUrl = attr(nodes.find((node) => attr(node, 'property') === 'og:url'), 'href') ?? attr(nodes.find((node) => attr(node, 'property') === 'og:url'), 'content');
   assert.equal(ogUrl, canonical, `${route}: og:url`);
   assert.equal(attr(nodes.find((node) => attr(node, 'property') === 'og:image:width'), 'content'), '1200', `${route}: og:image:width`);
-  assert.equal(attr(nodes.find((node) => attr(node, 'property') === 'og:image:height'), 'content'), '630', `${route}: og:image:height`);
+  assert.equal(attr(nodes.find((node) => attr(node, 'property') === 'og:image:height'), 'content'), route === '/' ? '1200' : '630', `${route}: og:image:height`);
   assert(attr(nodes.find((node) => attr(node, 'property') === 'og:image:alt'), 'content'), `${route}: og:image:alt`);
   assert.equal(attr(nodes.find((node) => attr(node, 'name') === 'twitter:card'), 'content'), 'summary_large_image', `${route}: twitter:card`);
   assert(attr(nodes.find((node) => attr(node, 'name') === 'twitter:image:alt'), 'content'), `${route}: twitter:image:alt`);
   const image = attr(nodes.find((node) => attr(node, 'property') === 'og:image'), 'content');
-  assert(image?.startsWith(`${origin}/og-home`), `${route}: locale share image`);
+  const imageFile = route === '/' ? 'og-home-preview.jpg' : route.startsWith('/zh/') ? 'og-home-zh.jpg' : 'og-home.jpg';
+  assert.equal(image, `${origin}/${imageFile}`, `${route}: locale share image`);
   assert(!nodes.some((node) => attr(node, 'name') === 'robots' && /noindex/.test(attr(node, 'content') ?? '')), `${route}: root canonical pages must be indexable`);
   const graph = jsonLd(html)['@graph'];
   assert(graph.some((node) => [].concat(node['@type']).includes('Organization')), `${route}: Organization`);
@@ -149,6 +150,7 @@ assert.equal([...sitemapXml.matchAll(/<loc>/g)].length, routes.length, `sitemap.
 for (const route of routes) {
   assert(sitemapXml.includes(`${origin}${route}`), `sitemap missing ${route}`);
 }
+assert.equal(readFileSync(distFile('og-home-preview.jpg')).readUInt16BE(0), 0xffd8, 'og-home-preview.jpg is JPEG');
 assert.equal(readFileSync(distFile('og-home.jpg')).readUInt16BE(0), 0xffd8, 'og-home.jpg is JPEG');
 assert.equal(readFileSync(distFile('og-home-zh.jpg')).readUInt16BE(0), 0xffd8, 'og-home-zh.jpg is JPEG');
 
