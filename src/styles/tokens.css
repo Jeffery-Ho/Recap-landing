@@ -38,19 +38,21 @@
   --accent-hover: #274d3a;
   --shadow-color: 30 38 34;
   --shadow-print: 0 14px 28px -10px rgb(var(--shadow-color) / .2);
-  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / .04), 0 12px 32px -18px rgb(var(--shadow-color) / .18);
+  --shadow-card: 0 1px 2px rgb(var(--shadow-color) / .03), 0 8px 20px -12px rgb(var(--shadow-color) / .12);
   --shadow-window: 0 1px 2px rgb(0 0 0 / .04), 0 10px 24px -12px rgb(0 0 0 / .1), 0 24px 48px -24px rgb(0 0 0 / .12);
-  --shadow-cta: 0 12px 28px rgb(28 27 26 / .16);
+  --shadow-cta: 0 8px 20px rgb(28 27 26 / .12);
   --swatch-1: #ddd5c6; --swatch-2: #cbd0c4; --swatch-3: #e2d8c5; --swatch-4: #c3ccc6;
   --swatch-5: #d8cec2; --swatch-6: #cfc5b3; --swatch-7: #e6dfd1; --swatch-8: #bfc8c1;
   --swatch-9: #d4c8b4; --swatch-10: #dad2c4; --swatch-11: #b7c0b8; --swatch-12: #d9cdbb;
 
   /* Color — PaywallAbsoluteAppearance */
-  --absolute-bg: #050308;
-  --absolute-surface: #14111a;
-  --absolute-text: #f4f2f7;
-  --absolute-muted: #a7a2b0;
-  --absolute-accent: #ff4d8d;
+  --absolute-bg: #050806;
+  --absolute-surface: #161a18;
+  --absolute-text: #f4f1ea;
+  --absolute-muted: rgb(255 255 255 / .68);
+  --absolute-accent: #3c6e58;
+  --absolute-accent-text: #9cc5af;
+  --absolute-accent-highlight: #e2ece5;
 
   /* Type — RecapTypography (serif titles, SF body) and RecapOnboardingHeadline (rounded).
      v2 zh display titles load Noto Serif SC Medium themselves (zh-title-font.css). */
@@ -113,7 +115,7 @@
   --hairline: rgb(140 196 163 / .16);
   --line: rgb(242 240 236 / .08);
   --shadow-color: 0 0 0;
-  --shadow-cta: 0 12px 28px rgb(0 0 0 / .4);
+  --shadow-cta: 0 8px 20px rgb(0 0 0 / .24);
   --glass: rgb(31 30 28 / .88);
   --glass-soft: rgb(31 30 28 / .86);
   --frame-bg: #1b1a18;
