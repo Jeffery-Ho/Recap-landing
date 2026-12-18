@@ -3,7 +3,7 @@
  * References: placify.app (badge, bento), hive.ink (in-page demo), Polarsteps (stats).
  */
 
-/* Hero badge: a glass pill with a green dot and a chevron; it opens the TestFlight invitation. */
+/* Hero badge: a glass pill with a green dot and a chevron; it opens the App Store listing. */
 .hero-badge { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px 0 16px; background: var(--glass); border: 1px solid var(--border); border-radius: var(--radius-pill); box-shadow: 0 6px 18px -10px rgb(var(--shadow-color) / .3); color: var(--ink-soft); font-size: 15px; font-weight: 500; letter-spacing: -.01em; transition: border-color var(--dur-fast), background-color var(--dur-fast); }
 .hero-badge:hover { border-color: var(--border-strong); background: var(--card); }
 .hero-badge-chevron { width: 14px; height: 14px; fill: none; stroke: var(--subtle); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

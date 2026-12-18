@@ -100,7 +100,7 @@ export function structuredData(locale: Locale, page: string, title: string, desc
     operatingSystem: 'iOS 18.6 or later',
     isAccessibleForFree: true,
     softwareVersion: releases[0]?.version,
-    ...(site.testflightUrl ? { downloadUrl: site.testflightUrl, installUrl: site.testflightUrl } : {}),
+    ...(site.appStoreUrl ? { downloadUrl: site.appStoreUrl, installUrl: site.appStoreUrl } : {}),
     screenshot: locale === 'zh' ? `${origin}/onboarding/week-zh.jpg` : `${origin}/onboarding/week-en.jpg`,
     image: `${origin}/app-icon.png`,
     featureList: t.pricingCopy.free.features,

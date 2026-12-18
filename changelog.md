@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18
+
+- Recap 1.0.2 已上架 App Store：官网中英文下载主入口改为 App Store（`https://apps.apple.com/app/id6806902034`），覆盖导航、首屏徽标与主按钮、定价卡片、安装区；TestFlight（`https://testflight.apple.com/join/zhd3PaV4`）保留为次要入口，文案为 “Want early access to new features” / 「想抢先体验新功能」。结构化数据 `downloadUrl`/`installUrl` 与 `llms.txt` 安装说明同步指向 App Store。验证：`npm run check`（0 错误、2 条既有 CircleHelp hint）、`npm run build`（15 页）、`npm run verify`（14 静态路由、460 内部链接），并在浏览器点击核对英文/中文首页（1440px）与英文窄屏（375px）的 App Store 主按钮、TestFlight 次要链接、定价 CTA 与页脚 `#install`。
+
 ## 2026-12-13
 
 - 同步 App 付费墙最新设计与 Linger 风格文案到官网定价区（`src/styles/tokens.css`、`src/data/site.ts`、`src/components/sections/Pricing.astro`、`src/styles/global.css`）：将 `--absolute-*` 配色 token 更新为森林绿体系并减轻卡片与 CTA 阴影；更新中英文免费/年付/终身权益与按钮文案（如「让记忆更珍贵，让相册更轻松」「去留随心，清理不设限」「开启 Recap Pro」「解锁 Recap Absolute」，同步免费版清理每日 45 张、回忆每月 3 张、漂流默认样式等最新分层）；在定价区展开「日常相册 vs 在 Recap 里」错位双卡对比模块（支持暗色模式与移动端堆叠）。验证：`npm run check`（0 错误、0 警告）、`npm run build`（15 页）与 `npm run verify`（14 静态路由、462 内部链接）全部通过。

@@ -107,7 +107,7 @@ html:not(.js) .theme-toggle { display: none; }
 .hero-chip img.is-current { opacity: 1; }
 .hero-description { max-width: 563px; margin: 32px auto 0; color: var(--muted); font-size: 18px; line-height: 1.5; text-wrap: pretty; }
 .locale-zh .hero-description { max-width: 531px; }
-.hero-actions { display: flex; justify-content: center; margin-top: 44px; }
+.hero-actions { display: grid; justify-items: center; gap: 16px; margin-top: 44px; }
 .hero-visual { margin-top: 72px; padding: 0 0 24px; }
 
 /* Feature intro and photo strips, after savee.com: two-part title, a typed pill, and photos that swap with it. */
@@ -246,7 +246,7 @@ html:not(.js) .theme-toggle { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .feature-slide, .feature-dot, .feature-dot::before { transition: none; } }
 
-/* Store-style badges, after hive.ink: black TestFlight badge, muted App Store "coming soon" badge. */
+/* Store-style badges, after hive.ink: black App Store badge, muted App Store "coming soon" badge. */
 .store-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .store-badge { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 20px 8px 16px; border-radius: 14px; background: var(--badge-bg); color: var(--paper); text-align: left; transition: transform var(--dur-fast), background-color var(--dur-fast); }
 a.store-badge:hover { background: var(--badge-hover); transform: translateY(-1px); }
