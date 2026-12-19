@@ -16,7 +16,7 @@ const parts = (line: string) => line.split(/(\{\d\})/).filter(Boolean);
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero-pin" data-hero-pin>
   <div class="container">
-    <a class="hero-badge" href={site.testflightUrl || '#features'} data-beta-cta={site.testflightUrl ? '' : undefined} data-hero-line style="--i:0">
+    <a class="hero-badge" href={site.appStoreUrl || '#features'} data-beta-cta={site.appStoreUrl ? '' : undefined} data-hero-line style="--i:0">
       <span class="hero-badge-dot" aria-hidden="true"></span>{t.heroBadge}
       <svg class="hero-badge-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" /></svg>
     </a>
@@ -37,7 +37,10 @@ const parts = (line: string) => line.split(/(\{\d\})/).filter(Boolean);
       ))}
     </h1>
     <p class="hero-description" data-hero-line style="--i:2">{t.heroDescription}</p>
-    <div class="hero-actions" data-hero-line style="--i:3"><BetaButton locale={locale} size="hero" /></div>
+    <div class="hero-actions" data-hero-line style="--i:3">
+      <BetaButton locale={locale} size="hero" />
+      {site.testflightUrl && <a class="install-help" href={site.testflightUrl} data-testflight-cta>{t.earlyAccess}</a>}
+    </div>
   </div>
   <div class="hero-visual" data-nosnippet><HeroStage locale={locale} /></div>
   </div>

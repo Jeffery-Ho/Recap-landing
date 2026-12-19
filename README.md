@@ -21,11 +21,12 @@ npm run verify
 
 ## 对外资料
 
-复制 `.env.example` 为 `.env` 后填写公开 TestFlight 邀请并核对联系邮箱。两种语言的导航、首屏及页尾共用同一个邀请配置。链接为空时显示“测试邀请准备中”，不会显示无效按钮。
+复制 `.env.example` 为 `.env` 后填写 App Store 链接、公开 TestFlight 邀请并核对联系邮箱。两种语言的导航、首屏、定价与安装区共用同一个 App Store 配置，TestFlight 作为抢先体验的次要入口。App Store 链接为空时显示“即将推出”，不会显示无效按钮。
 
 | 配置 | 用途 |
 | --- | --- |
-| `PUBLIC_TESTFLIGHT_URL` | 公开 TestFlight 邀请，默认 `https://testflight.apple.com/join/zhd3PaV4`；设为空字符串时显示“测试邀请准备中” |
+| `PUBLIC_APP_STORE_URL` | 公开 App Store 页面，默认 `https://apps.apple.com/app/id6806902034`；设为空字符串时显示“即将推出” |
+| `PUBLIC_TESTFLIGHT_URL` | 公开 TestFlight 邀请，默认 `https://testflight.apple.com/join/zhd3PaV4`；设为空字符串时隐藏抢先体验入口 |
 | `PUBLIC_CONTACT_EMAIL` | 隐私及支持邮箱；默认 support@recapmoments.app，生产环境需显式配置，空值隐藏邮箱入口 |
 | `BETA_FEATURES_VERIFIED` | 对照公开 TestFlight 构建核对全部卖点后设为 `true` |
 | `LEGAL_CONTENT_APPROVED` | 当前中英文法律文件已获准发布，默认 `true`；需要审阅新草稿时显式设为 `false` |

@@ -2,6 +2,7 @@ export type Locale = 'en' | 'zh';
 
 export const site = {
   origin: 'https://www.recapmoments.app',
+  appStoreUrl: (import.meta.env.PUBLIC_APP_STORE_URL ?? 'https://apps.apple.com/app/id6806902034').trim(),
   testflightUrl: (import.meta.env.PUBLIC_TESTFLIGHT_URL ?? 'https://testflight.apple.com/join/zhd3PaV4').trim(),
   operator: 'Recap Team',
   // The developer credit in the footer, as on polaris-ai.work.
@@ -11,6 +12,9 @@ export const site = {
   legalApproved: (import.meta.env.LEGAL_CONTENT_APPROVED ?? 'true') === 'true',
 };
 
+if (site.appStoreUrl && !/^https:\/\/apps\.apple\.com(?:\/[a-z]{2})?\/app(?:\/[^/]+)?\/id\d+\/?$/.test(site.appStoreUrl)) {
+  throw new Error('PUBLIC_APP_STORE_URL must be a public https://apps.apple.com/ app listing.');
+}
 if (site.testflightUrl && !/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$/.test(site.testflightUrl)) {
   throw new Error('PUBLIC_TESTFLIGHT_URL must be a public https://testflight.apple.com/join/ invitation.');
 }
@@ -82,7 +86,8 @@ export const copy = {
     creditsDescription: 'Apart from the island photos at the top of the home page, in the iPhone Duo screen and in Drift, every travel, theme, and demo photograph on this site is sourced from Unsplash.',
     skip: 'Skip to content',
     nav: { features: 'Features', pricing: 'Pricing', faq: 'FAQ', updates: 'Updates', menu: 'Main navigation' },
-    join: 'Join TestFlight', pending: 'TestFlight invitations coming soon',
+    join: 'Download on the App Store', pending: 'App Store link coming soon',
+    earlyAccess: 'Want early access to new features',
     heroLines: ['Your {0} memories,', 'week to {1} week.'],
     heroBadge: 'Recap now runs on iPhone Duo',
     heroDescription: 'The photo organizer that sorts on its own: organize every week, explore your photo memories, share the best of them.',
@@ -237,7 +242,7 @@ export const copy = {
       body: 'Home stacks this week’s photos like prints, with past years and your memories right below. Open with one hand and start flipping.',
       alt: 'Recap’s Home on iPhone with this week’s stack of photo prints, a shortcut to the same week last year, and Memories below.',
     },
-    badge: { join: 'Join on', joinMain: 'TestFlight', soon: 'Coming soon to the', soonMain: 'App Store' },
+    badge: { join: 'Download on the', joinMain: 'App Store', soon: 'Coming soon to the', soonMain: 'App Store' },
     privacySection: {
       title: ['Your photos stay on your phone.', 'No account. No cloud album.'],
       lead: 'Recap works with the library you already have, and nothing leaves your device to do it.',
@@ -303,9 +308,9 @@ export const copy = {
     },
     install: {
       title: ['Your memories, ', 'week to week.'],
-      lead: 'Available now on TestFlight for iPhone and iPad on iOS 18.6 or later. No account needed.',
-      help: 'How to install from TestFlight',
-      steps: ['Install TestFlight from the App Store.', 'Open the Recap invitation and accept it.', 'Install Recap and pick the photos it can see.'],
+      lead: 'Available now on the App Store for iPhone and iPad on iOS 18.6 or later. No account needed.',
+      help: 'How to install from the App Store',
+      steps: ['Open Recap on the App Store.', 'Tap Get and install Recap.', 'Open Recap and pick the photos it can see.'],
       note: 'Feedback sent from TestFlight goes straight to the developer.',
     },
     faq: 'Questions', faqTitle: 'Questions?',
@@ -347,7 +352,8 @@ export const copy = {
     creditsDescription: '除首屏、iPhone Duo 屏幕和照片漂流里的海岛照片外，本站旅行、主题和演示照片均来自 Unsplash。',
     skip: '跳到正文',
     nav: { features: '功能', pricing: '定价', faq: '常见问题', updates: '更新', menu: '主导航' },
-    join: '在 TestFlight 体验', pending: 'TestFlight 邀请准备中',
+    join: '在 App Store 下载', pending: 'App Store 链接准备中',
+    earlyAccess: '想抢先体验新功能',
     heroLines: ['你的{0}回忆，', '一周又{1}一周。'],
     heroBadge: 'Recap 现已适配 iPhone Duo',
     heroDescription: '相册自动整理，每周照片回顾，轻松分享，每一周的照片都有去处。',
@@ -502,7 +508,7 @@ export const copy = {
       body: '这一周的照片叠成一摞相纸，往年同周与回忆就在下面。随时打开，单手就能翻看。',
       alt: 'iPhone 上的 Recap 主页，显示本周照片相纸、去年本周入口和下方的回忆。',
     },
-    badge: { join: '加入', joinMain: 'TestFlight', soon: '即将上架', soonMain: 'App Store' },
+    badge: { join: '前往', joinMain: 'App Store', soon: '即将上架', soonMain: 'App Store' },
     privacySection: {
       title: ['你的照片，只在你的手机上。', '没有账号，也没有云端相册。'],
       lead: 'Recap 用你已有的相册工作，整理照片不需要把任何东西传出去。',
@@ -568,9 +574,9 @@ export const copy = {
     },
     install: {
       title: ['你的回忆，', '一周又一周。'],
-      lead: '现已上线 TestFlight，支持 iOS 18.6 及以上的 iPhone 和 iPad，无需注册账号。',
-      help: '如何通过 TestFlight 安装',
-      steps: ['在 App Store 安装 TestFlight。', '打开 Recap 邀请并接受。', '安装 Recap，选择允许访问的照片。'],
+      lead: '现已上线 App Store，支持 iOS 18.6 及以上的 iPhone 和 iPad，无需注册账号。',
+      help: '如何通过 App Store 安装',
+      steps: ['在 App Store 打开 Recap。', '点获取并安装 Recap。', '打开 Recap，选择允许访问的照片。'],
       note: '在 TestFlight 里发送的反馈，会直接到开发者手里。',
     },
     faq: '常见问题', faqTitle: '还有疑问？',

@@ -27,7 +27,8 @@ The website is published at https://www.recapmoments.app/ (English) and https://
 ## Install
 
 - [Homepage](https://www.recapmoments.app/): Product overview, how it works, features, pricing and installation.
-- [TestFlight](https://testflight.apple.com/join/zhd3PaV4): Current public beta for iPhone and iPad. Recap is not on the App Store yet.
+- [App Store](https://apps.apple.com/app/id6806902034): Recap for iPhone and iPad.
+- [TestFlight](https://testflight.apple.com/join/zhd3PaV4): Early access to new features.
 
 ## Pricing
 

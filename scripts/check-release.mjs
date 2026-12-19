@@ -7,6 +7,9 @@ if (process.argv.includes('--if-production') && env.RECAP_RELEASE !== 'true') {
 }
 
 const missing = [];
+if (!/^https:\/\/apps\.apple\.com(?:\/[a-z]{2})?\/app(?:\/[^/]+)?\/id\d+\/?$/.test((env.PUBLIC_APP_STORE_URL ?? 'https://apps.apple.com/app/id6806902034').trim())) {
+  missing.push('PUBLIC_APP_STORE_URL: a real public App Store listing is required.');
+}
 if (!/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$/.test((env.PUBLIC_TESTFLIGHT_URL ?? 'https://testflight.apple.com/join/zhd3PaV4').trim())) {
   missing.push('PUBLIC_TESTFLIGHT_URL: a real public TestFlight invitation is required.');
 }

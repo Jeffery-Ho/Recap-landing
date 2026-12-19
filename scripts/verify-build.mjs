@@ -87,24 +87,33 @@ for (const [route, nodes] of documents) {
 
 const englishCtas = documents.get('/').filter((node) => attr(node, 'data-beta-cta') !== undefined);
 const chineseCtas = documents.get('/zh/').filter((node) => attr(node, 'data-beta-cta') !== undefined);
-// Header, hero, install and closing.
+// Header, hero badge, hero button and install.
 assert.equal(englishCtas.length, 4);
 assert.equal(chineseCtas.length, 4);
 const ctas = [...englishCtas, ...chineseCtas];
-assert.equal(new Set(ctas.map((node) => node.tagName === 'a' ? attr(node, 'href') : 'pending')).size, 1, 'All beta CTAs must have the same destination/state');
-const testflightHref = ctas.find((node) => node.tagName === 'a') ? attr(ctas.find((node) => node.tagName === 'a'), 'href') : null;
+assert.equal(new Set(ctas.map((node) => node.tagName === 'a' ? attr(node, 'href') : 'pending')).size, 1, 'All store CTAs must have the same destination/state');
+const appStoreHref = ctas.find((node) => node.tagName === 'a') ? attr(ctas.find((node) => node.tagName === 'a'), 'href') : null;
 for (const node of ctas) {
-  if (node.tagName === 'a') assert.match(attr(node, 'href'), /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$/);
-  else assert.equal(attr(node, 'role'), 'status', 'Pending invitations must not be dead buttons');
+  if (node.tagName === 'a') assert.match(attr(node, 'href'), /^https:\/\/apps\.apple\.com(?:\/[a-z]{2})?\/app(?:\/[^/]+)?\/id\d+\/?$/);
+  else assert.equal(attr(node, 'role'), 'status', 'Pending store listings must not be dead buttons');
 }
-assert(testflightHref, 'Primary Join TestFlight buttons must be live links');
+assert(appStoreHref, 'Primary App Store buttons must be live links');
+const englishEarlyAccess = documents.get('/').filter((node) => attr(node, 'data-testflight-cta') !== undefined);
+const chineseEarlyAccess = documents.get('/zh/').filter((node) => attr(node, 'data-testflight-cta') !== undefined);
+assert.equal(englishEarlyAccess.length, 2, 'English home has TestFlight early-access links in hero and install');
+assert.equal(chineseEarlyAccess.length, 2, 'Chinese home has TestFlight early-access links in hero and install');
+const testflightHref = attr(englishEarlyAccess[0], 'href');
+for (const node of [...englishEarlyAccess, ...chineseEarlyAccess]) {
+  assert.match(attr(node, 'href'), /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$/);
+  assert.equal(attr(node, 'href'), testflightHref, 'All TestFlight early-access links must share the invitation URL');
+}
 for (const route of ['/', '/zh/']) {
   const pricing = documents.get(route).find((node) => node.tagName === 'section' && attr(node, 'id') === 'pricing');
   const pricingLinks = all(pricing).filter((node) => node.tagName === 'a');
   assert.equal(pricingLinks.length, 3, `${route}: three pricing CTAs`);
   for (const link of pricingLinks) {
-    assert.equal(attr(link, 'href'), testflightHref, `${route}: pricing CTA must use the primary TestFlight URL, not #install`);
-    assert.equal(attr(link, 'data-beta-cta'), undefined, `${route}: pricing CTA keeps its own label and is not a header/hero beta button`);
+    assert.equal(attr(link, 'href'), appStoreHref, `${route}: pricing CTA must use the primary App Store URL, not #install`);
+    assert.equal(attr(link, 'data-beta-cta'), undefined, `${route}: pricing CTA keeps its own label and is not a header/hero store button`);
   }
 }
 for (const route of ['/', '/zh/']) {
@@ -176,6 +185,10 @@ assert(css.includes(fontHref), 'stylesheet and preload use the same font file');
 assert(/font-weight:500/.test(css), 'zh titles request weight 500');
 const zhHomeHtml = readFileSync(pathFor('/zh/'), 'utf8');
 const enHomeHtml = readFileSync(pathFor('/'), 'utf8');
+assert(enHomeHtml.includes('Want early access to new features'), 'English TestFlight secondary label');
+assert(zhHomeHtml.includes('想抢先体验新功能'), 'Chinese TestFlight secondary label');
+assert(enHomeHtml.includes('Download on the App Store'), 'English App Store primary label');
+assert(zhHomeHtml.includes('在 App Store 下载'), 'Chinese App Store primary label');
 for (const badge of ['整理', '发现', '分享']) {
   assert(zhHomeHtml.includes(`<p class="section-kicker">${badge}</p>`), `zh home has the ${badge} badge`);
   assert(!enHomeHtml.includes(`<p class="section-kicker">${badge}</p>`), `english home does not show the zh ${badge} badge`);
@@ -279,4 +292,4 @@ assert.doesNotMatch(hostedRedirects, /https:\/\/www\.recapmoments\.app\/\* https
 assert(redirects.some((rule) => rule.source === '/sitemap-index.xml' && rule.destination === '/sitemap.xml' && rule.permanent === true), 'permanent /sitemap-index.xml -> /sitemap.xml');
 assert(redirects.some((rule) => rule.source === '/sitemap-0.xml' && rule.destination === '/sitemap.xml' && rule.permanent === true), 'permanent /sitemap-0.xml -> /sitemap.xml');
 
-console.log(`Verified ${routes.length} static routes, ${checkedLinks} local links, consistent beta CTAs, SEO, responsive assets, script-free FAQ markup, the zh title font, and retired /v2/ redirects.`);
+console.log(`Verified ${routes.length} static routes, ${checkedLinks} local links, consistent App Store CTAs, SEO, responsive assets, script-free FAQ markup, the zh title font, and retired /v2/ redirects.`);
