@@ -17,6 +17,8 @@ User-agent: PerplexityBot
 User-agent: Perplexity-User
 User-agent: Google-Extended
 User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: Meta-ExternalAgent
 User-agent: CCBot
 Allow: /
 Disallow: /v2/

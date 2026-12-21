@@ -1,6 +1,6 @@
 import { localPath, type Locale } from './site';
 
-type FaqLink = { phrase: string; hash: string };
+type FaqLink = { phrase: string; hash?: string; page?: string };
 
 function linkFaqAnswer(answer: string, links: readonly { phrase: string; href: string }[]): string {
   const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -212,6 +212,44 @@ export const faqCatalog = [
       links: [{ phrase: '照片漂流', hash: 'browse-random' }] satisfies FaqLink[],
     },
   },
+  {
+    id: 'annual-photo-recap',
+    en: {
+      question: 'How do I make a 2026 photo year-in-review video on my iPhone?',
+      answer: 'Apple Photos builds automatic Memories, but you cannot easily pick a tight set of favorite shots for the whole year or export a clean flash video in social ratios. Recap’s Annual Rewind appears on Home every December 1 to January 31: pick 4 to 24 photos month by month, watch your full-screen slideshow and archive grid, and export unlimited flash videos straight on your iPhone (free with a small watermark, or watermark-free in 3:4 and 16:9 with Pro).',
+      links: [
+        { phrase: 'Annual Rewind', page: 'annual-rewind' },
+        { phrase: 'flash videos', hash: 'browse-rewind' },
+      ] satisfies FaqLink[],
+    },
+    zh: {
+      question: '怎么在 iPhone 上把 2026 年的照片做成年度回顾快闪视频？',
+      answer: '系统“照片”自带的回忆由算法自动挑选，很难按自己的想法挑出这一年最珍贵的几张，也不方便直接导出多比例的快闪视频。Recap 的“年度回顾”每年 12 月 1 日至次年 1 月 31 日出现在主页：按月份挑选 4 至 24 张照片，即可生成全屏年度幻灯片与档案宫格，并在本地不限次导出快闪视频（免费带水印，Pro 可去水印并解锁 3:4、16:9 比例与慢/快速度）。',
+      links: [
+        { phrase: '年度回顾', page: 'annual-rewind' },
+        { phrase: '快闪视频', hash: 'browse-rewind' },
+      ] satisfies FaqLink[],
+    },
+  },
+  {
+    id: 'year-in-review-privacy',
+    en: {
+      question: 'Can I create a yearly photo recap without uploading my photos to the cloud?',
+      answer: 'Yes. Many year-in-review web tools and template apps require an account and upload your photos to render a video on their servers. Recap has no account and no Recap photo server—Annual Rewind selects photos, plays your full-screen slideshow, and renders the exported flash video completely on-device, and saved years stay in your library after January 31.',
+      links: [
+        { phrase: 'no Recap photo server', hash: 'privacy' },
+        { phrase: 'Annual Rewind', page: 'annual-rewind' },
+      ] satisfies FaqLink[],
+    },
+    zh: {
+      question: '不想把照片上传到云端，怎么做年度照片总结？',
+      answer: '很多在线年度总结网页或模板 App 需要注册账号并把照片上传到服务器才能生成视频。Recap 不需要注册账号，也没有接收照片的服务器：年度回顾的按月选片、全屏幻灯片播放与快闪视频导出全部在你的 iPhone 本地完成，2 月 1 日后已生成的年份也会保留在主页合集区。',
+      links: [
+        { phrase: '没有接收照片的服务器', hash: 'privacy' },
+        { phrase: '年度回顾', page: 'annual-rewind' },
+      ] satisfies FaqLink[],
+    },
+  },
 ] as const;
 
 export type FaqId = (typeof faqCatalog)[number]['id'];
@@ -241,12 +279,15 @@ function localize(entry: (typeof faqCatalog)[number], locale: Locale): FaqItem {
     answer: copy.answer,
     answerHtml: linkFaqAnswer(
       copy.answer,
-      copy.links.map((link) => ({ phrase: link.phrase, href: `${localPath(locale)}#${link.hash}` })),
+      copy.links.map((link: FaqLink) => ({
+        phrase: link.phrase,
+        href: link.page ? `${localPath(locale, link.page)}${link.hash ? `#${link.hash}` : ''}` : `${localPath(locale)}#${link.hash}`,
+      })),
     ),
   };
 }
 
-/** All 12 published Q&As, in draft order. */
+/** All 14 published Q&As, in draft order. */
 export function faqItems(locale: Locale): FaqItem[] {
   return faqCatalog.map((entry) => localize(entry, locale));
 }

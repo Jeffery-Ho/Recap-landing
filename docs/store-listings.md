@@ -1,6 +1,6 @@
 # App Store 商店文案与站外简介（Store Listings）
 
-更新日期：2026-12-08。本文档为 App Store Connect 手动粘贴使用的唯一文案来源，不自动发布。
+更新日期：2026-12-17。本文档为 App Store Connect 手动粘贴使用的唯一文案来源，不自动发布。
 
 命名、副标题与核心关键词与 `docs/aso.md` 及 `src/data/site.ts` 的 `aso` 字段保持同步；功能口径与边界声明与 `src/data/site.ts`、`src/data/faq.ts`、`public/llms.txt` 保持一致。撰写结构参考哥飞 SEO 方案建议（核心词前置、意图匹配、痛点场景化、FAQ 承接长尾词、避免堆砌）与 Polaris 商店页实践。
 
@@ -8,9 +8,10 @@
 
 | 字段 | 英文（English） | 简体中文（Simplified Chinese） |
 | --- | --- | --- |
-| App 名称 | Recap – Your Weekly Photos | Recap - 相册整理与回顾 |
-| 副标题 | Auto Photo Organizer & Frames | 每周照片、相似清理与拍立得相框 |
-| 核心关键词（参考 `docs/aso.md`） | `photo organizer`, `weekly photo organizer`, `auto photo organizer`, `photo memories`, `photo shuffle`, `photo frame` | `相册整理`, `每周照片回顾`, `自动整理`, `回忆相册`, `随机看照片`, `拍立得相框` |
+| App 名称 | Recap: Weekly Photo Organizer | Recap：相册整理、照片清理与每周回顾 |
+| 副标题 | Memories, Cleaner & Frames | 每周照片、相似清理与拍立得相框 |
+| Keywords 字段（≤ 100 字符） | `duplicate,similar,burst,storage,gallery,album,journal,instant,film,border,print,drift,rewind,private` | `重复,连拍,去重,瘦身,回忆,去年今天,往年今日,旅行,相纸,边框,胶片,实况,快闪,视频,本地,隐私,无账号,足迹,日记,日历,地图,空间,批量,随机,管理,相片,工具,筛选,分类,纪念,年度` |
+| 跨区补充 Keywords | `es-MX`: `swipe,delete,offline,travel,city,map,live,video,flash,shuffle,calendar,heatmap,year,sort,tidy,camera` | `zh-Hant`: `相簿,整理,清理,重複,連拍,去重,回憶,拍立得,相框,相紙,邊框,膠片,實況,影片,旅行,足跡,日記,本地,隱私,空間,批次,隨機,管理,篩選,分類,紀念,年度,去年今天,往年今日,每週,回顧` |
 | 官网 URL | `https://www.recapmoments.app/` | `https://www.recapmoments.app/zh/` |
 | 支持 URL | `https://www.recapmoments.app/contact/` | `https://www.recapmoments.app/zh/contact/` |
 | 隐私政策 URL | `https://www.recapmoments.app/privacy/` | `https://www.recapmoments.app/zh/privacy/` |
@@ -19,7 +20,7 @@
 
 ## 宣传文本（Promotional Text，≤ 170 字符）
 
-- **ZH**（82 字符）：`Recap 自动按周、城市与主题整理 iPhone 相册，帮你清理相似照片、重温往年同周，还能用照片漂流随机看旧照、制作拍立得相框与快闪视频。全程本地处理，无需账号。`
+- **ZH**（82 字符）：`Recap 自动按周、城市与主题整理 iPhone 相册，帮你清理相似照片、重温往年本周，还能用照片漂流随机看旧照、制作拍立得相框与快闪视频。全程本地处理，无需账号。`
 - **EN**（161 chars）：`Auto photo organizer for iPhone & iPad: weekly recaps, city & theme memories, similar photo cleanup, Photo Drift, Rewind videos, and custom frames—all on-device.`
 
 ## 长描述（简体中文）
@@ -68,20 +69,22 @@ Recap 是一款为 iPhone 与 iPad 打造的自动相册整理与每周照片回
 
 --------------------
 
-【免费版与 Absolute 区别】
+【免费版与 Pro / Absolute 区别】
 
 免费版（无需账号，无需支付信息）
-- 每周照片回顾与往年同周
+- 每周照片回顾与往年本周
 - 按城市整理的地点回顾
-- 清理助手（相似照片分组清理）
-- 快闪视频与分享卡片
+- 清理助手（每日 45 张）
+- 专属回忆（每月 3 张主题卡片）
+- 照片漂流（景深漂浮样式）
+- 快闪视频与基础相纸
 
-Absolute（支持订阅或一次性终身买断）
-- 专属回忆（按主题订阅与自动收集）
-- 照片漂流（沉浸式随机看照片）
-- 定制相纸与更多相框模板
-- Live Photo 直连分享
-- 快闪视频多格式导出
+Recap Pro / Absolute（支持按年订阅或一次性终身买断）
+- 清理助手不限张数，去留随心
+- 专属回忆不限次生成
+- Live Photo 导出与更多定制相纸模板
+- 周回顾与年度快闪视频无水印导出
+- 更多照片漂流样式（相纸落桌、方块轮换）
 
 --------------------
 
@@ -153,11 +156,11 @@ KEY FEATURES
 - Organizing, theme recognition, search, and the assistant run on-device—photos are never uploaded to a Recap server
 - Supports Selected Photos access; network is used only by Apple services (iCloud downloads, maps, place names)
 
-FREE & ABSOLUTE
+FREE & PRO / ABSOLUTE
 
-Free (no account, no payment details): Weekly recaps, this week in past years, Place Memories, Cleanup Assistant, Rewind, and share cards.
+Free (no account, no payment details): Weekly recaps, past-year weeks, Place Memories, Cleanup Assistant (up to 45 photos/day), Themed Memories (3 cards/month), Photo Drift (Floating style), flash videos, and core prints.
 
-Absolute (subscription or one-time lifetime purchase): Personal Memories, Photo Drift, Custom Prints & more templates, Live Photo sharing, and multi-format Rewind export.
+Recap Pro / Absolute (yearly subscription or one-time lifetime purchase): Unlimited cleanup, unlimited themed memories, Live Photo export & custom prints, watermark-free weekly & yearly films, and more Drift styles (Prints & Tiles).
 
 FAQ
 

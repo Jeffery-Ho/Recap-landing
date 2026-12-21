@@ -13,7 +13,7 @@ const groups: { title: string; rows: Row[] }[] = [
   { title: c.groups.help, rows: [
     { ...c.faq, href: localPath(locale, 'faq'), icon: 'faq' },
     ...(site.contactEmail ? [{ ...c.email, href: `mailto:${site.contactEmail}`, icon: 'mail' as const }] : []),
-    { ...c.feedback, href: site.testflightUrl, icon: 'feedback', external: true },
+    { ...c.feedback, href: site.appStoreUrl, icon: 'feedback', external: true },
     { ...c.discord, href: site.discordUrl, icon: 'discord', external: true },
   ] },
   { title: c.groups.follow, rows: [
@@ -22,7 +22,7 @@ const groups: { title: string; rows: Row[] }[] = [
   ] },
 ];
 ---
-<Base locale={locale} page="contact" title={`${c.title} · Recap`} description={c.description}>
+<Base locale={locale} page="contact" title={locale === 'zh' ? '联系与支持 — Recap' : 'Contact & Support — Recap'} description={c.description}>
   <article class="contact">
     <header class="contact-hero"><h1>{c.title}</h1></header>
     <div class="contact-groups" aria-label={c.channels}>

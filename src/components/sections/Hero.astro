@@ -39,7 +39,6 @@ const parts = (line: string) => line.split(/(\{\d\})/).filter(Boolean);
     <p class="hero-description" data-hero-line style="--i:2">{t.heroDescription}</p>
     <div class="hero-actions" data-hero-line style="--i:3">
       <BetaButton locale={locale} size="hero" />
-      {site.testflightUrl && <a class="install-help" href={site.testflightUrl} data-testflight-cta>{t.earlyAccess}</a>}
     </div>
   </div>
   <div class="hero-visual" data-nosnippet><HeroStage locale={locale} /></div>

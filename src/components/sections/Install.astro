@@ -1,8 +1,8 @@
 ---
 // Install, after the reference the owner shared: the app icon on a fading dot grid, a one-line two-part headline, one line,
-// a black App Store button, a quiet TestFlight early-access link, and the three App Store install steps.
+// a black App Store button, and the three App Store install steps.
 import BetaButton from '../BetaButton.astro';
-import { copy, site, withBase, type Locale } from '../../data/site';
+import { copy, withBase, type Locale } from '../../data/site';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = copy[locale];
@@ -14,7 +14,6 @@ const i = t.install;
   <p class="install-lead" data-enter>{i.lead}</p>
   <div class="install-actions" data-enter>
     <BetaButton locale={locale} variant="dark" />
-    {site.testflightUrl && <a class="install-help" href={site.testflightUrl} data-testflight-cta>{t.earlyAccess}</a>}
   </div>
   <ol class="install-steps" id="installation" data-enter>
     {i.steps.map((step) => <li>{step}</li>)}

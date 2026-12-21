@@ -11,6 +11,56 @@ export const changeGroups = ['added', 'improved', 'fixed'] as const;
 
 export const releases: readonly Release[] = [
   {
+    version: '1.0.2', date: '2026-12-17',
+    title: { en: 'Annual Rewind, Video Support, Redesigned Home and Photo Drift', zh: '年度回顾、视频支持、全新主页与照片漂流' },
+    body: {
+      en: 'Turn 4 to 24 moments from your year into a full-screen Annual Rewind slideshow and flash video, alongside video support, themed Memories, Photo Drift, and Siri shortcuts.',
+      zh: '挑选 4 至 24 张照片生成年度回顾幻灯片与快闪视频，同时带来视频支持、专属回忆、照片漂流与 Siri 快捷唤醒。',
+    },
+    changes: {
+      en: {
+        added: [
+          'Weekly & Annual Rewind (December 1 to January 31): pick 4 to 24 photos by month to build a full-screen slideshow, archive grid, and flash video—unlimited watermarked exports are free; Pro removes watermarks and unlocks 3:4, 16:9, and slow/fast speeds',
+          'Video support across Weekly Recaps and timelines, with muted auto-play in Photo Detail, a precision scrubber, built-in trimming, and sound removal',
+          'Personal Memories: automatically gather photos by themes like Pets, Sunsets, or the Sea on your schedule with optional notifications (3 cards/month free; unlimited with Pro)',
+          'Photo Drift in portrait and landscape with free unlimited Floating depth layers, plus Prints and Tiles styles with Pro',
+          'Monthly Gallery view with large featured week prints and quick jumping across iPhone, iPad, and landscape split view',
+          'Siri shortcuts for Recap Assistant on iOS 26+ devices with Apple Intelligence enabled (this week, last week, last month, or same week last year)',
+        ],
+        improved: [
+          'Redesigned Home with a swipeable Polaroid stack for this week, one-tap access to past years (now free for all years), Cleanup, Memories, and Place Memories',
+          'Focused dark interface across Editor, Cleanup (duplicates, similar shots, blurs, and screenshots), and Share (Default, Even Inset, Wide, plus Pro instax Mini, Square, and Live Photo export)',
+          'Richer photo statistics with days photographed and longest streak, fuller shooting parameters with date editing, and full-page swiping on iPad and iPhone Duo',
+          'Unified SQLite thumbnail caching for faster launch, smoother scrolling, lower memory use, and streaming flash video exports; native language names in Settings',
+        ],
+        fixed: [
+          'Fixed cached location titles sometimes missing when launching a saved rewind right after a cold start',
+          'Fixed thumbnail decoding stalls, filmstrip drag interruptions during library refresh, and foreground classification retries',
+        ],
+      },
+      zh: {
+        added: [
+          '周回顾与年度回顾（12 月 1 日至次年 1 月 31 日）：按月份挑选 4 至 24 张照片生成全屏幻灯片、档案宫格并导出快闪视频；免费不限次导出（带水印），Pro 去除水印并解锁小红书 3:4、X 16:9 与慢/快速度',
+          '新增视频支持：照片与视频混排归入每周回顾与时间线，详情页支持静音自动播放、精确进度条、剪辑片段与去除声音',
+          '新增「专属回忆」：按宠物、日落、海边等主题定时收集新照片并整理往年合集，支持推送提醒（免费每月 3 张，Pro 不限次数）',
+          '全新「照片漂流」：支持横竖屏切换，免费不限次使用「景深漂浮」，Pro 解锁「相纸落桌」与「方块轮换」',
+          '图库按月浏览：每月最新一周以相纸大图展示，支持在 iPhone、iPad 与横向分栏一键跳转',
+          'Siri 唤起 Recap 助手（需支持并开启 Apple Intelligence 的 iOS 26+ 设备）：一句话按本周、上周、上个月或去年同周直接本地查找照片',
+        ],
+        improved: [
+          '主页全新改版：首屏呈现可翻看的本周拍立得相纸叠，所有年份的「往年本周」全面免费，下方依次整合清理、回忆与地点回顾',
+          '编辑、清理与分享统一深色全屏界面；清理支持重复、相似、模糊与截屏（免费每日 45 张，Pro 不限张数）；分享支持多种相纸模板与 Live Photo 导出',
+          '照片统计新增拍照天数与最长连续记录，详情卡片支持更多拍摄参数与修改拍摄时间，iPad 与 iPhone Duo 支持整页左右滑动及隐藏信息栏',
+          '统一全应用缩略图缓存，大幅提升冷启动、瀑布流滚动与快闪视频导出流畅度并降低内存占用；设置中的语言选项改用各自原生名称',
+        ],
+        fixed: [
+          '修复冷启动后直接播放已保存回顾幻灯片时，偶发未显示已缓存地点名称的问题',
+          '修复缩略图并发解码卡顿、浏览旧周时拖动胶卷条被打断以及前台重复分类重试的问题',
+        ],
+      },
+    },
+  },
+  {
     version: '0.1 (264)', date: '2026-11-24',
     title: { en: 'Recap Assistant, Cleanup and a new first run', zh: 'Recap 助手、清理与全新引导' },
     body: {
@@ -55,7 +105,7 @@ export const releases: readonly Release[] = [
           'Recap 助手可按日期、日期区间、季节、节日、拍摄时段、地点、智能分类或收藏找照片；也可以直接问 Siri；离开页面后对话保留',
           '清理：连拍和相似照片自动归组，每组挑出最好的一张，并显示占用的空间',
           '整理进度显示在锁屏与灵动岛',
-          '往年同周可以切换年份',
+          '往年本周可以切换年份',
           '启动时回到上次打开的页面',
           '首次引导时可以先浏览示例图库，再决定是否授权相册',
           '照片长按菜单新增「收藏」',

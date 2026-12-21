@@ -1,8 +1,35 @@
 # Changelog
 
+## 2026-12-21
+
+- 参照 Tweed 编辑型博客专题页结构重构并升级年度回顾双语专题页（`/annual-rewind/` 与 `/zh/annual-rewind/`），并配齐多组图文内容（`src/data/annual-rewind.ts`、`src/components/AnnualRewindPage.astro`、`src/styles/global.css`、`src/data/seo.ts`、`scripts/verify-build.mjs`）：
+  - **编辑型博客信息架构**：改为居中文章头（面包屑、双行主标题、导语、App Store 下载按钮）、宽幅主视觉舞台、版本与发布日期元信息条（核心要点仅保留在 `/llms-full.txt` 供 GEO 检索，不在页面展示），正文按「为什么 → 怎么用 → 开放时间 → 权益」顺序组织，去除全文重复语义的导语、小节副文案与复述式图注，搭配竖屏手机展示舞台、森林绿顶线引用块、破格权益对比表、5 条原生 FAQ 手风琴、极简单行延伸阅读列表及无框居中收尾转化区（标题展示 App 副标题 `aso.subtitle`）；严格忠实于 Recap `1.0.2` 年度回顾真实功能与 App Store 正式下载口径。
+  - **实机录屏与模拟器原生截图**：顶部主视觉采用从 `Recap/Exports` 剪辑转码的 16:9 双语 App 录屏演示（`public/onboarding/annual-rewind-{en,zh}.mp4` 及对应封面 `.jpg`，去掉尾部落版并按视口自动循环静音播放）；正文 5 张双语配图全部基于模拟器截取的原生 Retina 画面（`src/assets/annual-rewind/rewind-{picker,archive,home-card,export,export-free}-{en,zh}.webp`，分别对应按月选片、3×3 档案宫格、2 月 1 日后已过期常驻主页「年度回顾」合集区 2026/2025 卡片，以及「免费版 vs Recap Pro」小节中免费版带 `Recap` 水印与 Recap Pro 无水印的快闪视频导出并排对比图），第一部分三个核心优势改为纵向分段独立阐述，全部通过 `astro:assets` `<Image>` 渲染并适配浅/深色主题与 375px 移动端无溢出。
+  - **中文标题字体与排版规范**：重新生成覆盖全站与年度回顾页全部 231 个标题汉字的 `Noto Serif SC` `500` 子集（`src/assets/fonts/noto-serif-sc-500.woff2`，43.9 KB，同步 `src/styles/zh-title-font.css` `unicode-range`）；将 `.journal-section h2` 与 `.journal-quote` 纳入 `Noto Serif SC` `500` 体系，修正中文标题字距/行高并取消中文引用块的伪斜体（`font-style: normal`）。
+  - **结构化数据与校验**：为年度回顾专题页补充 `Article` JSON-LD（与既有 `BreadcrumbList`、`HowTo`、`FAQPage` 并存），同步更新 `SITEMAP_LASTMOD` 至 `2026-12-21`，并在 `scripts/verify-build.mjs` 增加 `Article` 与响应式配图断言。验证：`npm run check`（0 错误、0 警告）、`npm run build`（17 页）与 `npm run verify`（16 静态路由、540 内部链接）全部通过；未在真实浏览器中进行截图复核。
+
+- 官网安装与下载口径统一切换为 App Store 正式下载（`https://apps.apple.com/app/id6806902034`），不再强化 TestFlight（`src/data/site.ts`、`src/data/annual-rewind.ts`、`src/data/seo.ts`、`src/data/llms.ts`、`src/components/BetaButton.astro`、`src/components/sections/Hero.astro`、`src/components/sections/Pricing.astro`、`src/components/ContactPage.astro`、`src/layouts/Base.astro`、`public/llms.txt`、`scripts/verify-build.mjs`、`scripts/check-release.mjs`、`.env.example`）：全站导航、首屏、定价卡片、安装区、年度回顾专题页及联系页 CTA 统一指向 `site.appStoreUrl`（环境变量 `PUBLIC_APP_STORE_URL`），按钮与安装步骤更新为中英文 App Store 下载口径（「App Store 下载」/ `Download on App Store`），同步更新 `SoftwareApplication.downloadUrl` / `installUrl`、`/llms.txt` 与 `/llms-full.txt`；法律条款页（`src/data/legal.ts`）中的 TestFlight 条款说明保持原样。验证：`npm run check`（0 错误、0 警告）、`npm run build`（17 页）与 `npm run verify`（16 静态路由、536 内部链接及 App Store CTA 校验）全部通过。
+
+## 2026-12-20
+
+- 围绕「年度回顾（Annual Rewind）」推进官网 SEO 与 GEO 优化（`src/data/annual-rewind.ts`、`src/components/AnnualRewindPage.astro`、`src/pages/annual-rewind.astro`、`src/pages/zh/annual-rewind.astro`、`src/data/releases.ts`、`src/data/faq.ts`、`src/data/seo.ts`、`src/data/llms.ts`、`src/layouts/Base.astro`、`src/styles/global.css`、`astro.config.mjs`、`public/llms.txt`、`scripts/verify-build.mjs`）：
+  - **新增年度回顾双语专题页**：上线 `/annual-rewind/` 与 `/zh/annual-rewind/`，承接 12 月–1 月「2026 年度照片回顾 / iPhone year in review photos / 年度快闪视频」搜索与 AI 检索意图；完整呈现 12/1–1/31 时间窗口、按月选 4–24 张照片流程、全屏幻灯片与档案宫格、100% 本地隐私优势、免费版 vs Pro/Absolute 权益对比及 5 条年度回顾专属问答，并在全站页脚「产品 / Product」栏增加直达入口。
+  - **结构化数据与 Sitemap**：为年度回顾专题页输出 `BreadcrumbList`、`HowTo`（4 步流程）与 `FAQPage`（5 条问答）JSON-LD；在 `src/data/faq.ts` 新增 2 条年度回顾高意图 FAQ（总计 14 条，支持内链至 `/annual-rewind/` 与首页锚点）；将 `/annual-rewind/` 与 `/zh/annual-rewind/` 纳入 `/sitemap.xml`（含 `en`/`zh-CN`/`x-default` `hreflang`）并更新 `lastmod` 至 `2026-12-20`。
+  - **同步 `v1.0.2` 更新日志与 GEO 文档**：在 `src/data/releases.ts` 同步 `1.0.2`（年度回顾、视频支持、主页改版、专属回忆、照片漂流、月度图库与 Siri 助手），同步更新 `SoftwareApplication.softwareVersion`；在 `public/llms.txt` 与 `src/data/llms.ts`（`/llms-full.txt`）补齐年度回顾完整事实、规则、对比表与专题页链接。
+  - 验证：`npm run check`（0 错误、0 警告）、`npm run build`（17 页）与 `npm run verify`（16 静态路由、536 内部链接及新增年度回顾 JSON-LD/FAQ/LLMs 校验）全部通过；未在浏览器中做视觉截图复核。
+
 ## 2026-12-18
 
 - Recap 1.0.2 已上架 App Store：官网中英文下载主入口改为 App Store（`https://apps.apple.com/app/id6806902034`），覆盖导航、首屏徽标与主按钮、定价卡片、安装区；TestFlight（`https://testflight.apple.com/join/zhd3PaV4`）保留为次要入口，文案为 “Want early access to new features” / 「想抢先体验新功能」。结构化数据 `downloadUrl`/`installUrl` 与 `llms.txt` 安装说明同步指向 App Store。验证：`npm run check`（0 错误、2 条既有 CircleHelp hint）、`npm run build`（15 页）、`npm run verify`（14 静态路由、460 内部链接），并在浏览器点击核对英文/中文首页（1440px）与英文窄屏（375px）的 App Store 主按钮、TestFlight 次要链接、定价 CTA 与页脚 `#install`。
+
+## 2026-12-17
+
+- 同步新版中英文 App Store ASO 标题、副标题与 100 字符关键词方案（`src/data/site.ts`、`docs/aso.md`、`docs/store-listings.md`、`public/llms.txt`、`scripts/og-images.mjs`）：英文更新为 `Recap: Weekly Photo Organizer` / `Memories, Cleaner & Frames`，中文更新为 `Recap：相册整理、照片清理与每周回顾` / `每周照片、相似清理与拍立得相框`，补充 `en-US`、`es-MX`、`zh-Hans`、`zh-Hant` 100 字符关键词字段，并重新生成 `public/og-home.jpg` 与 `public/og-home-zh.jpg`。验证：`node scripts/og-images.mjs`、目视核对两张分享图无溢出、`npm run check`、`npm run build`、`npm run verify` 全部通过。
+
+- 官网 SEO 与 GEO 优化（`src/data/site.ts`、`src/data/seo.ts`、`src/data/llms.ts`、`src/layouts/Base.astro`、`src/components/ContactPage.astro`、`astro.config.mjs`、`public/llms.txt`、`public/robots.txt`、`public/_headers`、`docs/store-listings.md`、`scripts/verify-build.mjs`）：
+  - **SEO**：将中英文首页 `meta description` 扩展为完整卖点摘要（EN 153 字符 / ZH 75 字符），优化 FAQ、更新日志与联系页的 `<title>` 和描述并统一分隔符；为所有子页面补充 `BreadcrumbList` 结构化数据，补全 `SoftwareApplication` 的 `featureList`（含 Free 与 Pro/Absolute 全部核心功能）、`applicationSubCategory`、`inLanguage`、`author`、`releaseNotes`、`softwareHelp`、`dateModified` 与 `offers.availability`；更新 sitemap `lastmod` 至 `2026-12-17`，为 `/llms.txt`、`/llms-full.txt` 和 `/sitemap.xml` 增加缓存与类型响应头。
+  - **GEO**：修复 `public/llms.txt`、`src/data/llms.ts` 与 `docs/store-listings.md` 中免费版/Pro/Absolute 权益与最新定价表的口径漂移；在 `llms.txt` 增补 `Quick Facts` 与 `Best For & How Recap Differs from Apple Photos` 对比块；在 `llms-full.txt` 补全生活场景、iPhone Duo 形态与「日常相册 vs Recap」对比；在 `<head>` 添加 `llms.txt` / `llms-full.txt` 自动发现链接并在 `robots.txt` 补齐主流 AI 检索爬虫声明。
+  - 验证：`npm run check`（0 错误、0 警告）、`npm run build`（15 页）与 `npm run verify`（14 静态路由、462 内部链接及新增 SEO/GEO 校验）全部通过。
 
 ## 2026-12-13
 

@@ -1,5 +1,6 @@
 // /llms-full.txt for LLM crawlers (llmstxt.org): both languages in full, built from the same copy and release data as the
 // pages. The short /llms.txt is hand-written in public/.
+import { annualRewindCopy } from './annual-rewind';
 import { changeGroups, releases } from './releases';
 import { faqItems } from './faq';
 import { aso, copy, pricing, site, sitePath, type Locale } from './site';
@@ -16,9 +17,30 @@ function plans(locale: Locale) {
     items.map((item) => (typeof item === 'string' ? item : item.label)).join(', ');
   return [
     `- ${p.free.name} (${p.free.price}): ${labels(p.free.features)}.`,
-    `- Absolute ${p.yearly.name} (${yearly.price} ${yearly.period}): ${labels(p.yearly.features)}.`,
-    `- Absolute ${p.lifetime.name} (${lifetime.price}, ${lifetime.period}): ${labels(p.lifetime.features)}.`,
+    `- Recap Pro ${p.yearly.name} (${yearly.price} ${yearly.period}): ${labels(p.yearly.features)}.`,
+    `- Recap Absolute ${p.lifetime.name} (${lifetime.price}, ${lifetime.period}): ${labels(p.lifetime.features)}.`,
     `- ${p.footnote}`,
+  ];
+}
+
+function scenarios(locale: Locale) {
+  const s = copy[locale].scenarios;
+  return [
+    s.lead,
+    ...s.items.map((item) => `- ${item.tag}: ${join(item.title)} ${item.body}`),
+  ];
+}
+
+function comparison(locale: Locale) {
+  const c = copy[locale].pricingCopy.comparison;
+  return c.items.map((item) => `- ${c.regularTitle}: ${item.regular} -> ${c.recapTitle}: ${item.recap}`);
+}
+
+function duoPostures(locale: Locale) {
+  const d = copy[locale].duoPostures;
+  return [
+    `${join(d.title)} ${d.body}`,
+    ...d.postures.map((p) => `- ${p.label}: ${p.text}`),
   ];
 }
 
@@ -30,6 +52,25 @@ function features(locale: Locale) {
     ...t.browse.items.map((b) => `- ${b.label}: ${b.title} ${offPage(b.body)}`),
     `- ${t.chapters.share}: ${t.share.body} ${join(t.share.templates.title)}`,
     `- ${t.chapters.stats}: ${t.heatmap.body}`,
+  ];
+}
+
+function annualRewind(locale: Locale) {
+  const r = annualRewindCopy[locale];
+  return [
+    `${url(locale, 'annual-rewind')}`,
+    '',
+    `${r.heading} ${r.lead}`,
+    '',
+    ...r.summaryPoints.map((point) => `- ${point}`),
+    '',
+    ...r.steps.map((step, i) => `${i + 1}. ${step.title}: ${step.body}`),
+    '',
+    ...r.planRows.map((row) => `- ${row.label}: ${r.planHeaders.free} (${row.free}) | ${r.planHeaders.pro} (${row.pro})`),
+    '',
+    r.availabilityBody,
+    '',
+    ...r.faqs.flatMap((q) => [`**${q.question}**`, q.answer, '']),
   ];
 }
 
@@ -45,9 +86,24 @@ function section(locale: Locale) {
     '',
     `${join(t.heroLines.map((line) => line.replace(/\{\d\}/g, '')))} ${t.heroDescription} ${t.heroNote}`,
     '',
+    `### ${zh ? '适用场景' : 'Use Cases'}`,
+    '',
+    ...scenarios(locale),
+    '',
     `### ${zh ? '功能' : 'Features'}`,
     '',
     ...features(locale),
+    '',
+    `### ${zh ? '年度回顾（Annual Rewind）' : 'Annual Rewind (2026 Photo Year in Review)'}`,
+    '',
+    ...annualRewind(locale),
+    `### ${zh ? '设备适配（iPhone、iPad 与 iPhone Duo）' : 'Devices (iPhone, iPad & iPhone Duo)'}`,
+    '',
+    ...duoPostures(locale),
+    '',
+    `### ${zh ? '日常相册 vs Recap' : 'Everyday Camera Roll vs Recap'}`,
+    '',
+    ...comparison(locale),
     '',
     `### ${zh ? '隐私' : 'Privacy'}`,
     '',
@@ -65,8 +121,7 @@ function section(locale: Locale) {
     t.install.lead,
     '',
     ...t.install.steps.map((step, i) => `${i + 1}. ${step}`),
-    ...(site.appStoreUrl ? [`App Store: ${site.appStoreUrl}`] : []),
-    ...(site.testflightUrl ? [`TestFlight: ${site.testflightUrl}`] : []),
+    `App Store: ${site.appStoreUrl}`,
     '',
     `### ${t.faq}`,
     '',

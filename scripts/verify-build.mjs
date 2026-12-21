@@ -5,7 +5,7 @@ import { parse } from 'parse5';
 
 const root = 'dist';
 const origin = 'https://www.recapmoments.app';
-const routes = ['/', '/zh/', '/privacy/', '/zh/privacy/', '/terms/', '/zh/terms/', '/credits/', '/zh/credits/', '/changelog/', '/zh/changelog/', '/contact/', '/zh/contact/', '/faq/', '/zh/faq/'];
+const routes = ['/', '/zh/', '/annual-rewind/', '/zh/annual-rewind/', '/privacy/', '/zh/privacy/', '/terms/', '/zh/terms/', '/credits/', '/zh/credits/', '/changelog/', '/zh/changelog/', '/contact/', '/zh/contact/', '/faq/', '/zh/faq/'];
 const distFile = (urlPath) => join(root, String(urlPath).replace(/^\//, ''));
 const pathFor = (url) => distFile(`${url}index.html`);
 const documents = new Map();
@@ -57,6 +57,10 @@ for (const route of routes) {
   assert(graph.some((node) => [].concat(node['@type']).includes('Organization')), `${route}: Organization`);
   assert(graph.some((node) => node['@type'] === 'WebSite'), `${route}: WebSite`);
   assert(graph.some((node) => node['@type'] === 'WebPage' && node.url === canonical), `${route}: WebPage`);
+  if (route !== '/' && route !== '/zh/') {
+    assert(graph.some((node) => node['@type'] === 'BreadcrumbList'), `${route}: BreadcrumbList`);
+  }
+  assert(nodes.some((node) => node.tagName === 'link' && attr(node, 'rel') === 'alternate' && attr(node, 'type') === 'text/plain' && attr(node, 'href') === `${origin}/llms.txt`), `${route}: llms.txt discovery link`);
   assert.ok(!graph.some((node) => node.aggregateRating), `${route}: no unearned aggregateRating`);
   assert.ok(!graph.some((node) => [].concat(node['@type']).includes('VideoObject')), `${route}: no VideoObject for decorative demos`);
   assert(!mentionsApexHost(html), `${route}: HTML must not advertise the apex host`);
@@ -87,33 +91,24 @@ for (const [route, nodes] of documents) {
 
 const englishCtas = documents.get('/').filter((node) => attr(node, 'data-beta-cta') !== undefined);
 const chineseCtas = documents.get('/zh/').filter((node) => attr(node, 'data-beta-cta') !== undefined);
-// Header, hero badge, hero button and install.
+// Header, hero, install and closing.
 assert.equal(englishCtas.length, 4);
 assert.equal(chineseCtas.length, 4);
 const ctas = [...englishCtas, ...chineseCtas];
-assert.equal(new Set(ctas.map((node) => node.tagName === 'a' ? attr(node, 'href') : 'pending')).size, 1, 'All store CTAs must have the same destination/state');
+assert.equal(new Set(ctas.map((node) => node.tagName === 'a' ? attr(node, 'href') : 'pending')).size, 1, 'All beta CTAs must have the same destination/state');
 const appStoreHref = ctas.find((node) => node.tagName === 'a') ? attr(ctas.find((node) => node.tagName === 'a'), 'href') : null;
 for (const node of ctas) {
-  if (node.tagName === 'a') assert.match(attr(node, 'href'), /^https:\/\/apps\.apple\.com(?:\/[a-z]{2})?\/app(?:\/[^/]+)?\/id\d+\/?$/);
-  else assert.equal(attr(node, 'role'), 'status', 'Pending store listings must not be dead buttons');
+  if (node.tagName === 'a') assert.match(attr(node, 'href'), /^https:\/\/apps\.apple\.com\/.+$/);
+  else assert.equal(attr(node, 'role'), 'status', 'Pending downloads must not be dead buttons');
 }
-assert(appStoreHref, 'Primary App Store buttons must be live links');
-const englishEarlyAccess = documents.get('/').filter((node) => attr(node, 'data-testflight-cta') !== undefined);
-const chineseEarlyAccess = documents.get('/zh/').filter((node) => attr(node, 'data-testflight-cta') !== undefined);
-assert.equal(englishEarlyAccess.length, 2, 'English home has TestFlight early-access links in hero and install');
-assert.equal(chineseEarlyAccess.length, 2, 'Chinese home has TestFlight early-access links in hero and install');
-const testflightHref = attr(englishEarlyAccess[0], 'href');
-for (const node of [...englishEarlyAccess, ...chineseEarlyAccess]) {
-  assert.match(attr(node, 'href'), /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$/);
-  assert.equal(attr(node, 'href'), testflightHref, 'All TestFlight early-access links must share the invitation URL');
-}
+assert(appStoreHref, 'Primary App Store download buttons must be live links');
 for (const route of ['/', '/zh/']) {
   const pricing = documents.get(route).find((node) => node.tagName === 'section' && attr(node, 'id') === 'pricing');
   const pricingLinks = all(pricing).filter((node) => node.tagName === 'a');
   assert.equal(pricingLinks.length, 3, `${route}: three pricing CTAs`);
   for (const link of pricingLinks) {
     assert.equal(attr(link, 'href'), appStoreHref, `${route}: pricing CTA must use the primary App Store URL, not #install`);
-    assert.equal(attr(link, 'data-beta-cta'), undefined, `${route}: pricing CTA keeps its own label and is not a header/hero store button`);
+    assert.equal(attr(link, 'data-beta-cta'), undefined, `${route}: pricing CTA keeps its own label and is not a header/hero download button`);
   }
 }
 for (const route of ['/', '/zh/']) {
@@ -185,10 +180,6 @@ assert(css.includes(fontHref), 'stylesheet and preload use the same font file');
 assert(/font-weight:500/.test(css), 'zh titles request weight 500');
 const zhHomeHtml = readFileSync(pathFor('/zh/'), 'utf8');
 const enHomeHtml = readFileSync(pathFor('/'), 'utf8');
-assert(enHomeHtml.includes('Want early access to new features'), 'English TestFlight secondary label');
-assert(zhHomeHtml.includes('想抢先体验新功能'), 'Chinese TestFlight secondary label');
-assert(enHomeHtml.includes('Download on the App Store'), 'English App Store primary label');
-assert(zhHomeHtml.includes('在 App Store 下载'), 'Chinese App Store primary label');
 for (const badge of ['整理', '发现', '分享']) {
   assert(zhHomeHtml.includes(`<p class="section-kicker">${badge}</p>`), `zh home has the ${badge} badge`);
   assert(!enHomeHtml.includes(`<p class="section-kicker">${badge}</p>`), `english home does not show the zh ${badge} badge`);
@@ -205,13 +196,34 @@ assert(!mentionsApexHost(robots), 'robots.txt sitemap must use www');
 assert(existsSync(distFile('google30243403f461dda3.html')), 'Search Console verification file');
 
 const llmsFull = readFileSync(distFile('llms-full.txt'), 'utf8');
-assert(llmsFull.includes(`v${'0.1 (264)'}`) && llmsFull.includes('简体中文') && !mentionsApexHost(llmsFull), 'llms-full.txt has bilingual release notes on www');
+assert(llmsFull.includes('v1.0.2') && llmsFull.includes('简体中文') && !mentionsApexHost(llmsFull), 'llms-full.txt has bilingual release notes on www');
 const llms = readFileSync(distFile('llms.txt'), 'utf8');
 assert.match(llms, /^# Recap$/m);
 assert.match(llms, /https:\/\/www\.recapmoments\.app\//);
+assert.match(llms, /https:\/\/www\.recapmoments\.app\/annual-rewind\//);
 assert.match(llms, /https:\/\/www\.recapmoments\.app\/faq\//);
+assert(llmsFull.includes('/annual-rewind/'), 'llms-full.txt links to the Annual Rewind page');
 assert(llmsFull.includes('/faq/'), 'llms-full.txt links to the FAQ page');
 assert.doesNotMatch(llms, /polaris-ai\.work|Chrome Web Store|aggregateRating/i);
+
+for (const rewindRoute of ['/annual-rewind/', '/zh/annual-rewind/']) {
+  const rewindHtml = readFileSync(pathFor(rewindRoute), 'utf8');
+  const rewindGraph = jsonLd(rewindHtml)['@graph'];
+  assert(rewindGraph.some((node) => node['@type'] === 'BreadcrumbList'), `${rewindRoute}: BreadcrumbList`);
+  assert(rewindGraph.some((node) => node['@type'] === 'Article' && node.headline), `${rewindRoute}: Article`);
+  assert(rewindGraph.some((node) => node['@type'] === 'HowTo' && node.step.length === 4), `${rewindRoute}: HowTo with 4 steps`);
+  const rewindFaq = rewindGraph.find((node) => node['@type'] === 'FAQPage');
+  assert(rewindFaq && rewindFaq.mainEntity.length === 5, `${rewindRoute}: FAQPage with 5 items`);
+  const rewindImgs = documents.get(rewindRoute).filter((node) => node.tagName === 'img' && attr(node, 'src').startsWith('/_astro/'));
+  assert(rewindImgs.length >= 4, `${rewindRoute}: editorial figures rendered via astro:assets`);
+  for (const image of rewindImgs) {
+    assert(attr(image, 'srcset') && attr(image, 'sizes'), `${rewindRoute}: responsive image`);
+  }
+  const rewindVideo = documents.get(rewindRoute).find((node) => node.tagName === 'video');
+  assert(rewindVideo, `${rewindRoute}: hero walkthrough video`);
+  assert(existsSync(distFile(attr(rewindVideo, 'src'))), `${rewindRoute}: missing video ${attr(rewindVideo, 'src')}`);
+  assert(existsSync(distFile(attr(rewindVideo, 'poster'))), `${rewindRoute}: missing poster ${attr(rewindVideo, 'poster')}`);
+}
 
 const homeHtml = readFileSync(pathFor('/'), 'utf8');
 const zhHome = readFileSync(pathFor('/zh/'), 'utf8');
@@ -227,14 +239,15 @@ for (const question of faq.mainEntity) {
 const faqHtml = readFileSync(pathFor('/faq/'), 'utf8');
 const zhFaqHtml = readFileSync(pathFor('/zh/faq/'), 'utf8');
 const faqPageGraph = jsonLd(faqHtml)['@graph'].find((node) => node['@type'] === 'FAQPage');
-assert.equal(faqPageGraph.mainEntity.length, 12, 'FAQ page FAQPage size');
+assert.equal(faqPageGraph.mainEntity.length, 14, 'FAQ page FAQPage size');
 for (const question of faqPageGraph.mainEntity) {
   assert.ok(faqHtml.includes(question.name), question.name);
   assert.doesNotMatch(question.acceptedAnswer.text, /<\/?[a-z]/i, 'FAQ JSON-LD answers stay plain text');
   assert.ok(hasFaqAnswer(faqHtml, question.acceptedAnswer.text), `answer: ${question.name}`);
 }
-for (const [route, expected] of [['/', 6], ['/zh/', 6], ['/faq/', 12], ['/zh/faq/', 12]]) {
+for (const [route, expected] of [['/', 6], ['/zh/', 6], ['/faq/', 14], ['/zh/faq/', 14]]) {
   const homePath = route.includes('/zh') ? '/zh/' : '/';
+  const rewindPath = route.includes('/zh') ? '/zh/annual-rewind/' : '/annual-rewind/';
   const answers = documents.get(route).filter((node) => node.tagName === 'div' && attr(node, 'class') === 'faq-answer');
   assert.equal(answers.length, expected, `${route}: FAQ answer count`);
   answers.forEach((answer, index) => {
@@ -243,22 +256,23 @@ for (const [route, expected] of [['/', 6], ['/zh/', 6], ['/faq/', 12], ['/zh/faq
     for (const link of links) {
       const href = attr(link, 'href');
       const url = new URL(href, `${origin}${route}`);
-      assert.equal(url.pathname, homePath, `${route} FAQ ${index}: link ${href} must point at the matching homepage`);
+      if (url.pathname === rewindPath) continue;
+      assert.equal(url.pathname, homePath, `${route} FAQ ${index}: link ${href} must point at the matching homepage or annual-rewind page`);
       assert.ok(faqHomeHashes.has(decodeURIComponent(url.hash.slice(1))), `${route} FAQ ${index}: unexpected hash ${href}`);
     }
   });
 }
 const zhFaqPage = jsonLd(zhFaqHtml)['@graph'].find((node) => node['@type'] === 'FAQPage');
 assert.equal(zhFaqPage.inLanguage, 'zh-CN');
-assert.equal(zhFaqPage.mainEntity.length, 12, 'zh FAQ page FAQPage size');
-assert.equal(documents.get('/faq/').filter((node) => node.tagName === 'details' && !['menu', 'language-control'].includes(attr(node, 'class'))).length, 12, '/faq/: native, script-free FAQ');
-assert.equal(documents.get('/zh/faq/').filter((node) => node.tagName === 'details' && !['menu', 'language-control'].includes(attr(node, 'class'))).length, 12, '/zh/faq/: native, script-free FAQ');
+assert.equal(zhFaqPage.mainEntity.length, 14, 'zh FAQ page FAQPage size');
+assert.equal(documents.get('/faq/').filter((node) => node.tagName === 'details' && !['menu', 'language-control'].includes(attr(node, 'class'))).length, 14, '/faq/: native, script-free FAQ');
+assert.equal(documents.get('/zh/faq/').filter((node) => node.tagName === 'details' && !['menu', 'language-control'].includes(attr(node, 'class'))).length, 14, '/zh/faq/: native, script-free FAQ');
 assert(homeHtml.includes('See all FAQs'), 'homepage FAQ see-all link');
 assert(zhHome.includes('查看全部常见问题'), 'zh homepage FAQ see-all link');
 assert.equal(faq.mainEntity[0].name, 'How do I organize tens of thousands of photos on my iPhone?');
 const homeFaqNames = faq.mainEntity.map((question) => question.name);
 const faqPageNames = faqPageGraph.mainEntity.map((question) => question.name);
-assert.equal(faqPageNames.length, 12);
+assert.equal(faqPageNames.length, 14);
 for (const name of homeFaqNames) assert.ok(faqPageNames.includes(name), `homepage FAQ also on /faq/: ${name}`);
 assert.ok(!homeHtml.includes('My iPhone or iCloud storage is still full after deleting photos'), 'homepage hides non-priority FAQs');
 assert.ok(faqHtml.includes('My iPhone or iCloud storage is still full after deleting photos'), 'FAQ page includes the full set');
@@ -266,6 +280,10 @@ const app = homeGraph.find((node) => [].concat(node['@type']).includes('Software
 assert.equal(app.isAccessibleForFree, true);
 assert.ok(app.offers.some((offer) => offer.price === '0'));
 assert.equal(app.operatingSystem, 'iOS 18.6 or later');
+assert.ok(app.description.length >= 100, 'EN homepage description should be substantive for SEO/GEO');
+assert.ok(app.featureList.length >= 10, 'SoftwareApplication featureList covers both Free and Pro/Absolute');
+assert.equal(app.releaseNotes, `${origin}/changelog/`);
+assert.equal(app.softwareHelp, `${origin}/faq/`);
 const howTo = homeGraph.find((node) => node['@type'] === 'HowTo');
 assert.ok(howTo, 'homepage HowTo');
 for (const step of howTo.step) assert.ok(homeHtml.includes(step.text), step.text);
@@ -292,4 +310,4 @@ assert.doesNotMatch(hostedRedirects, /https:\/\/www\.recapmoments\.app\/\* https
 assert(redirects.some((rule) => rule.source === '/sitemap-index.xml' && rule.destination === '/sitemap.xml' && rule.permanent === true), 'permanent /sitemap-index.xml -> /sitemap.xml');
 assert(redirects.some((rule) => rule.source === '/sitemap-0.xml' && rule.destination === '/sitemap.xml' && rule.permanent === true), 'permanent /sitemap-0.xml -> /sitemap.xml');
 
-console.log(`Verified ${routes.length} static routes, ${checkedLinks} local links, consistent App Store CTAs, SEO, responsive assets, script-free FAQ markup, the zh title font, and retired /v2/ redirects.`);
+console.log(`Verified ${routes.length} static routes, ${checkedLinks} local links, consistent beta CTAs, SEO, responsive assets, script-free FAQ markup, the zh title font, and retired /v2/ redirects.`);

@@ -2,10 +2,11 @@
 import '../styles/global.css';
 import zhTitleFont from '../assets/fonts/noto-serif-sc-500.woff2';
 import BetaButton from '../components/BetaButton.astro';
+import { annualRewindCopy } from '../data/annual-rewind';
 import { aso, copy, isPreviewBuild, localPath, site, sitePath, withBase, type Locale } from '../data/site';
 import { HREFLANG, shareImage, structuredData } from '../data/seo';
-interface Props { locale: Locale; page?: string; title?: string; description?: string; noindex?: boolean; }
-const { locale, page = '', title, description, noindex = false } = Astro.props;
+interface Props { locale: Locale; page?: string; title?: string; description?: string; keywords?: readonly string[]; noindex?: boolean; }
+const { locale, page = '', title, description, keywords, noindex = false } = Astro.props;
 const t = copy[locale];
 const home = localPath(locale);
 const canonical = new URL(sitePath(locale, page), site.origin).href;
@@ -16,7 +17,7 @@ const isHome = page === '';
 const useHomepagePreview = isHome && locale === 'en';
 const ogImage = useHomepagePreview ? new URL('/og-home-preview.jpg', site.origin).href : shareImage(locale);
 const ogImageAlt = useHomepagePreview
-  ? 'Recap homepage with the TestFlight button, floating photos, and the full iPhone Duo gallery preview'
+  ? 'Recap homepage with the App Store download button, floating photos, and the full iPhone Duo gallery preview'
   : t.ogImageAlt;
 const jsonLd = !(noindex || isPreviewBuild) ? structuredData(locale, page, pageTitle, pageDescription, canonical) : null;
 const navLinks = [
@@ -53,12 +54,14 @@ const navLinks = [
     </script>
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    {isHome && <meta name="keywords" content={aso.keywords[locale].join(', ')} />}
+    {(isHome || keywords?.length) && <meta name="keywords" content={(keywords?.length ? keywords : aso.keywords[locale]).join(', ')} />}
     {(noindex || isPreviewBuild) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={HREFLANG.en} href={new URL(sitePath('en', page), site.origin).href} />
     <link rel="alternate" hreflang={HREFLANG.zh} href={new URL(sitePath('zh', page), site.origin).href} />
     <link rel="alternate" hreflang={HREFLANG.xDefault} href={new URL(sitePath('en', page), site.origin).href} />
+    <link rel="alternate" type="text/plain" href={new URL('/llms.txt', site.origin).href} title="LLM Summary" />
+    <link rel="alternate" type="text/plain" href={new URL('/llms-full.txt', site.origin).href} title="Full LLM Documentation" />
     {locale === 'zh' && isHome && <link rel="preload" href={zhTitleFont} as="font" type="font/woff2" crossorigin />}
     <link rel="icon" type="image/png" href={withBase('/app-icon.png')} />
     <link rel="apple-touch-icon" href={withBase('/app-icon.png')} />
@@ -121,6 +124,7 @@ const navLinks = [
           <h2 id="footer-product">{t.footer.product}</h2>
           <ul>
             <li><a href={`${home}#features`}>{t.nav.features}</a></li>
+            <li><a href={localPath(locale, 'annual-rewind')}>{annualRewindCopy[locale].navLabel}</a></li>
             <li><a href={`${home}#pricing`}>{t.nav.pricing}</a></li>
             <li><a href={localPath(locale, 'changelog')}>{t.updates.title}</a></li>
           </ul>

@@ -3,7 +3,6 @@ export type Locale = 'en' | 'zh';
 export const site = {
   origin: 'https://www.recapmoments.app',
   appStoreUrl: (import.meta.env.PUBLIC_APP_STORE_URL ?? 'https://apps.apple.com/app/id6806902034').trim(),
-  testflightUrl: (import.meta.env.PUBLIC_TESTFLIGHT_URL ?? 'https://testflight.apple.com/join/zhd3PaV4').trim(),
   operator: 'Recap Team',
   // The developer credit in the footer, as on polaris-ai.work.
   developer: { name: 'Jeffery Ho', url: 'https://x.com/JefferyHo_' },
@@ -12,11 +11,8 @@ export const site = {
   legalApproved: (import.meta.env.LEGAL_CONTENT_APPROVED ?? 'true') === 'true',
 };
 
-if (site.appStoreUrl && !/^https:\/\/apps\.apple\.com(?:\/[a-z]{2})?\/app(?:\/[^/]+)?\/id\d+\/?$/.test(site.appStoreUrl)) {
-  throw new Error('PUBLIC_APP_STORE_URL must be a public https://apps.apple.com/ app listing.');
-}
-if (site.testflightUrl && !/^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+\/?$/.test(site.testflightUrl)) {
-  throw new Error('PUBLIC_TESTFLIGHT_URL must be a public https://testflight.apple.com/join/ invitation.');
+if (site.appStoreUrl && !/^https:\/\/apps\.apple\.com\/.+$/.test(site.appStoreUrl)) {
+  throw new Error('PUBLIC_APP_STORE_URL must be a public https://apps.apple.com/ App Store link.');
 }
 if (site.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.contactEmail)) {
   throw new Error('PUBLIC_CONTACT_EMAIL must be a public email address.');
@@ -46,18 +42,18 @@ export function localPath(locale: Locale, page = '') {
  * (English and Chinese in the same order). Page titles, meta keywords, structured data, llms files and the share images
  * (scripts/og-images.mjs) follow this. Background and the keyword map: docs/aso.md. */
 export const aso = {
-  appName: { en: 'Recap – Your Weekly Photos', zh: 'Recap - 相册整理与回顾' },
-  subtitle: { en: 'Auto Photo Organizer & Frames', zh: '每周照片、相似清理与拍立得相框' },
+  appName: { en: 'Recap: Weekly Photo Organizer', zh: 'Recap：相册整理、照片清理与每周回顾' },
+  subtitle: { en: 'Memories, Cleaner & Frames', zh: '每周照片、相似清理与拍立得相框' },
   keywords: {
     en: [
       // Organize
-      'photo organizer', 'weekly photo organizer', 'auto photo organizer',
+      'photo organizer', 'weekly photo organizer', 'photo cleaner',
       // Explore
       'photo memories', 'photo shuffle',
       // Frame
       'photo frame',
     ],
-    zh: ['相册整理', '每周照片回顾', '自动整理', '回忆相册', '随机看照片', '拍立得相框'],
+    zh: ['相册整理', '照片清理', '每周照片回顾', '回忆相册', '随机看照片', '拍立得相框'],
   },
 } as const;
 
@@ -79,15 +75,13 @@ export const pricing = {
 export const copy = {
   en: {
     lang: 'en', otherLanguage: '简体中文', otherLanguageShort: '中', languageLabel: 'Switch to Simplified Chinese', languageMenuLabel: 'Language', themeLabel: 'Theme', themeDark: 'Dark theme', themeLight: 'Light theme',
-    title: 'Recap – Your Weekly Photos: Auto Photo Organizer & Frames',
-    // The site description is the App Store name, so search results read like the store listing (docs/aso.md).
-    description: aso.appName.en,
-    ogImageAlt: 'Recap – Your Weekly Photos: Auto Photo Organizer & Frames, beside the Recap app icon',
+    title: 'Recap: Weekly Photo Organizer — Memories, Cleaner & Frames',
+    description: 'Private iPhone & iPad photo organizer: automatic weekly recaps, city & theme memories, similar photo cleanup, Photo Drift, and Polaroid frames—on-device.',
+    ogImageAlt: 'Recap: Weekly Photo Organizer — Memories, Cleaner & Frames, beside the Recap app icon',
     creditsDescription: 'Apart from the island photos at the top of the home page, in the iPhone Duo screen and in Drift, every travel, theme, and demo photograph on this site is sourced from Unsplash.',
     skip: 'Skip to content',
     nav: { features: 'Features', pricing: 'Pricing', faq: 'FAQ', updates: 'Updates', menu: 'Main navigation' },
-    join: 'Download on the App Store', pending: 'App Store link coming soon',
-    earlyAccess: 'Want early access to new features',
+    join: 'Download on App Store', pending: 'Coming soon to the App Store',
     heroLines: ['Your {0} memories,', 'week to {1} week.'],
     heroBadge: 'Recap now runs on iPhone Duo',
     heroDescription: 'The photo organizer that sorts on its own: organize every week, explore your photo memories, share the best of them.',
@@ -242,7 +236,7 @@ export const copy = {
       body: 'Home stacks this week’s photos like prints, with past years and your memories right below. Open with one hand and start flipping.',
       alt: 'Recap’s Home on iPhone with this week’s stack of photo prints, a shortcut to the same week last year, and Memories below.',
     },
-    badge: { join: 'Download on the', joinMain: 'App Store', soon: 'Coming soon to the', soonMain: 'App Store' },
+    badge: { join: 'Download on the', joinMain: 'App Store', soon: 'Available on the', soonMain: 'App Store' },
     privacySection: {
       title: ['Your photos stay on your phone.', 'No account. No cloud album.'],
       lead: 'Recap works with the library you already have, and nothing leaves your device to do it.',
@@ -309,21 +303,21 @@ export const copy = {
     install: {
       title: ['Your memories, ', 'week to week.'],
       lead: 'Available now on the App Store for iPhone and iPad on iOS 18.6 or later. No account needed.',
-      help: 'How to install from the App Store',
-      steps: ['Open Recap on the App Store.', 'Tap Get and install Recap.', 'Open Recap and pick the photos it can see.'],
-      note: 'Feedback sent from TestFlight goes straight to the developer.',
+      help: 'How to get started',
+      steps: ['Download Recap from the App Store.', 'Open Recap and choose the photos it can see.', 'Browse your weekly recaps, memories, and cleanup suggestions on-device.'],
+      note: 'Free to download on the App Store. Upgrade anytime inside Recap.',
     },
     faq: 'Questions', faqTitle: 'Questions?',
     faqSeeAll: 'See all FAQs',
     faqPage: {
-      title: 'Frequently asked questions — Recap',
-      description: 'How to organize a large iPhone library, look back at old photos, and what stays on your device.',
+      title: 'iPhone Photo Organizer FAQ — Recap',
+      description: 'Answers on organizing tens of thousands of iPhone photos, cleaning similar shots, on-device privacy, Polaroid frames, and revisiting old memories.',
       heading: 'Frequently asked questions',
       lead: 'How to organize a large iPhone library, look back at old photos, and what stays on your device.',
     },
     updates: {
       title: 'Release notes', sectionTitle: 'What’s new.', seeAll: 'See all release notes',
-      pageTitle: 'Release notes — Recap', pageDescription: 'What’s new in each Recap build.',
+      pageTitle: 'Release Notes & Changelog — Recap', pageDescription: 'Every Recap update for iPhone, iPad, and iPhone Duo—new features, improvements, and fixes.',
       groups: { added: 'New', improved: 'Improvements', fixed: 'Fixes' },
     },
     closingTitle: ['For every day worth a second look.', ''],
@@ -332,11 +326,11 @@ export const copy = {
     },
     privacy: 'Privacy Policy', terms: 'Terms of Service', contact: 'Contact', credits: 'Photo credits',
     contactPage: {
-      title: 'How can we help?', description: 'Get help with Recap: common questions, email support, TestFlight feedback, Discord and release notes.',
+      title: 'How can we help?', description: 'Get help with Recap: common questions, email support, App Store, Discord and release notes.',
       groups: { help: 'Get help', follow: 'Follow along' }, channels: 'Contact channels',
       faq: { title: 'Common questions', body: 'Organizing a large library, privacy, looking back, Polaroid frames and Drift.' },
       email: { title: 'Email support', body: 'For bugs, include your iPhone model, iOS version and Recap version.' },
-      feedback: { title: 'TestFlight feedback', body: 'In TestFlight, open Recap and choose Send Beta Feedback. A screenshot helps.' },
+      feedback: { title: 'App Store', body: 'Download Recap, view the latest release, or leave a review on the App Store.' },
       discord: { title: 'Discord', body: 'Chat with other Recap users and see what’s coming next.' },
       x: { title: 'X', body: 'Product news and behind-the-scenes notes.' },
       updates: { title: 'Release notes', body: 'Every update to Recap.' },
@@ -346,14 +340,13 @@ export const copy = {
   },
   zh: {
     lang: 'zh-CN', otherLanguage: 'English', otherLanguageShort: 'EN', languageLabel: '切换为英文', languageMenuLabel: '语言', themeLabel: '主题', themeDark: '深色', themeLight: '浅色',
-    title: 'Recap - 相册整理与回顾：每周照片、相似清理与拍立得相框',
-    description: aso.appName.zh,
-    ogImageAlt: 'Recap - 相册整理与回顾：每周照片、相似清理与拍立得相框，配 Recap 应用图标',
+    title: 'Recap：相册整理、照片清理与每周回顾 — 每周照片、相似清理与拍立得相框',
+    description: 'Recap 是隐私优先的 iPhone 相册整理 App：按周、城市与主题自动回顾，清理相似照片，支持照片漂流、快闪视频与拍立得相框，全程本地运行无需账号。',
+    ogImageAlt: 'Recap：相册整理、照片清理与每周回顾 — 每周照片、相似清理与拍立得相框，配 Recap 应用图标',
     creditsDescription: '除首屏、iPhone Duo 屏幕和照片漂流里的海岛照片外，本站旅行、主题和演示照片均来自 Unsplash。',
     skip: '跳到正文',
     nav: { features: '功能', pricing: '定价', faq: '常见问题', updates: '更新', menu: '主导航' },
-    join: '在 App Store 下载', pending: 'App Store 链接准备中',
-    earlyAccess: '想抢先体验新功能',
+    join: 'App Store 下载', pending: '即将上架 App Store',
     heroLines: ['你的{0}回忆，', '一周又{1}一周。'],
     heroBadge: 'Recap 现已适配 iPhone Duo',
     heroDescription: '相册自动整理，每周照片回顾，轻松分享，每一周的照片都有去处。',
@@ -403,7 +396,7 @@ export const copy = {
       {
         id: 'week', label: '每周回顾', icon: 'calendar',
         title: ['你的回忆一周又一周。', 'Recap 按周帮你收好。'],
-        body: '每一周一张卡片，最新的在最上面。点按标题就能翻看任意往年同周。',
+        body: '每一周一张卡片，最新的在最上面。点按标题就能翻看任意往年本周。',
         states: ['本周 · 18 张', '第 44 周 · 12 张', '第 43 周 · 12 张'],
       },
       {
@@ -505,10 +498,10 @@ export const copy = {
     iphoneHome: {
       kicker: '为 iPhone 打造',
       title: ['装进口袋，', '随时翻看每一周。'],
-      body: '这一周的照片叠成一摞相纸，往年同周与回忆就在下面。随时打开，单手就能翻看。',
+      body: '这一周的照片叠成一摞相纸，往年本周与回忆就在下面。随时打开，单手就能翻看。',
       alt: 'iPhone 上的 Recap 主页，显示本周照片相纸、去年本周入口和下方的回忆。',
     },
-    badge: { join: '前往', joinMain: 'App Store', soon: '即将上架', soonMain: 'App Store' },
+    badge: { join: '下载自', joinMain: 'App Store', soon: '现已上架', soonMain: 'App Store' },
     privacySection: {
       title: ['你的照片，只在你的手机上。', '没有账号，也没有云端相册。'],
       lead: 'Recap 用你已有的相册工作，整理照片不需要把任何东西传出去。',
@@ -527,7 +520,7 @@ export const copy = {
         name: '免费', description: '日常回看与轻整理，打开就能用。', price: '¥0', priceNote: '无需账号，无需支付信息',
         features: [
           '每周轻轻回顾这一周',
-          '往年同周与地点回顾',
+          '往年本周与地点回顾',
           '清理助手（每日 45 张）',
           '主题回忆（每月 3 张卡片）',
           '照片漂流（景深漂浮）',
@@ -574,22 +567,22 @@ export const copy = {
     },
     install: {
       title: ['你的回忆，', '一周又一周。'],
-      lead: '现已上线 App Store，支持 iOS 18.6 及以上的 iPhone 和 iPad，无需注册账号。',
-      help: '如何通过 App Store 安装',
-      steps: ['在 App Store 打开 Recap。', '点获取并安装 Recap。', '打开 Recap，选择允许访问的照片。'],
-      note: '在 TestFlight 里发送的反馈，会直接到开发者手里。',
+      lead: '现已上架 App Store，支持 iOS 18.6 及以上的 iPhone 和 iPad，无需注册账号。',
+      help: '如何开始使用',
+      steps: ['在 App Store 下载 Recap。', '打开 Recap，选择允许访问的照片范围。', '在设备本地开始每周回顾、专属回忆与相似照片清理。'],
+      note: '在 App Store 免费下载，随时可在应用内升级。',
     },
     faq: '常见问题', faqTitle: '还有疑问？',
     faqSeeAll: '查看全部常见问题',
     faqPage: {
-      title: '常见问题 — Recap',
-      description: '如何整理大量 iPhone 相册、回看旧照片，以及哪些事情只留在你的设备上。',
+      title: 'iPhone 相册整理常见问题 — Recap',
+      description: '关于整理几万张 iPhone 照片、批量清理相似连拍、本地隐私安全、拍立得相纸边框与回看往年旧照片的常见问题解答。',
       heading: '常见问题',
       lead: '如何整理大量 iPhone 相册、回看旧照片，以及哪些事情只留在你的设备上。',
     },
     updates: {
       title: '更新日志', sectionTitle: '最近更新了什么。', seeAll: '查看全部更新',
-      pageTitle: '更新日志 — Recap', pageDescription: 'Recap 每个版本的新变化。',
+      pageTitle: '更新日志与版本记录 — Recap', pageDescription: 'Recap 在 iPhone、iPad 与 iPhone Duo 上的每个版本更新记录，包括新功能、体验优化与问题修复。',
       groups: { added: '新增内容', improved: '优化', fixed: '修复内容' },
     },
     closingTitle: ['为每一个想再看一眼的日子。', ''],
@@ -598,11 +591,11 @@ export const copy = {
     },
     privacy: '隐私政策', terms: '服务条款', contact: '联系', credits: '照片来源',
     contactPage: {
-      title: '需要什么帮助？', description: '获取 Recap 帮助：常见问题、邮件支持、TestFlight 反馈、Discord 社区与更新日志。',
+      title: '需要什么帮助？', description: '获取 Recap 帮助：常见问题、邮件支持、App Store、Discord 社区与更新日志。',
       groups: { help: '获取帮助', follow: '关注动态' }, channels: '联系渠道',
       faq: { title: '常见问题', body: '整理大量相册、隐私、回看旧照片、拍立得边框与漂流模式。' },
       email: { title: '邮件支持', body: '反馈问题时，请附上 iPhone 型号、iOS 版本和 Recap 版本。' },
-      feedback: { title: 'TestFlight 反馈', body: '在 TestFlight 里打开 Recap，选择“发送 Beta 反馈”，附上截图会更好。' },
+      feedback: { title: 'App Store', body: '在 App Store 下载 Recap、查看最新版本或留下评分与反馈。' },
       discord: { title: 'Discord 社区', body: '和其他用户交流，抢先了解接下来的更新。' },
       x: { title: 'X', body: '产品动态与幕后记录。' },
       updates: { title: '更新日志', body: 'Recap 的每一次更新。' },

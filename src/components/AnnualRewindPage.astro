@@ -1,0 +1,252 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BetaButton from './BetaButton.astro';
+import homeCardEn from '../assets/annual-rewind/rewind-home-card-en.webp';
+import homeCardZh from '../assets/annual-rewind/rewind-home-card-zh.webp';
+import pickerEn from '../assets/annual-rewind/rewind-picker-en.webp';
+import pickerZh from '../assets/annual-rewind/rewind-picker-zh.webp';
+import archiveEn from '../assets/annual-rewind/rewind-archive-en.webp';
+import archiveZh from '../assets/annual-rewind/rewind-archive-zh.webp';
+import exportFreeEn from '../assets/annual-rewind/rewind-export-free-en.webp';
+import exportFreeZh from '../assets/annual-rewind/rewind-export-free-zh.webp';
+import exportEn from '../assets/annual-rewind/rewind-export-en.webp';
+import exportZh from '../assets/annual-rewind/rewind-export-zh.webp';
+import { annualRewindCopy, type AnnualRewindRelatedLink } from '../data/annual-rewind';
+import { aso, localPath, withBase, type Locale } from '../data/site';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const page = annualRewindCopy[locale];
+const home = localPath(locale);
+const isZh = locale === 'zh';
+
+const demoBase = withBase(`/onboarding/annual-rewind-${isZh ? 'zh' : 'en'}`);
+const media = {
+  homeCard: isZh ? homeCardZh : homeCardEn,
+  picker: isZh ? pickerZh : pickerEn,
+  archive: isZh ? archiveZh : archiveEn,
+  exportFree: isZh ? exportFreeZh : exportFreeEn,
+  exportPro: isZh ? exportZh : exportEn,
+};
+
+const relatedHref = (target: AnnualRewindRelatedLink['target']) => {
+  switch (target) {
+    case 'home-rewind': return `${home}#browse-rewind`;
+    case 'home-privacy': return `${home}#privacy`;
+    case 'faq': return localPath(locale, 'faq');
+    case 'changelog': return localPath(locale, 'changelog');
+  }
+};
+---
+<Base
+  locale={locale}
+  page="annual-rewind"
+  title={page.title}
+  description={page.description}
+  keywords={page.keywords}
+>
+  <article class="journal rewind-page">
+    <header class="journal-header">
+      <nav class="journal-crumb" aria-label={page.eyebrow}>
+        <a href={home}>{page.crumbHome}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{page.crumbCurrent}</span>
+      </nav>
+      <h1 class="journal-title">
+        <span>{page.headingLead}</span>
+        <span class="journal-title-muted">{page.headingTail}</span>
+      </h1>
+      <p class="journal-dek">{page.lead}</p>
+      <div class="journal-header-cta">
+        <BetaButton locale={locale} variant="dark" />
+      </div>
+
+      <figure class="journal-hero">
+        <div class="journal-hero-video">
+          <video
+            src={`${demoBase}.mp4`}
+            poster={`${demoBase}.jpg`}
+            width="1280"
+            height="720"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label={page.heroFigure.videoLabel}
+            data-loop-video
+            data-nosnippet
+          ></video>
+        </div>
+      </figure>
+
+      <div class="journal-byline">
+        <span>{page.meta.version}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={page.meta.publishedDate}>{page.meta.publishedLabel}</time>
+      </div>
+    </header>
+
+    <div class="journal-body">
+      <section id="why-recap" class="journal-section journal-section--first">
+        <h2>{page.whyTitle}</h2>
+
+        <blockquote class="journal-quote">
+          <p>{page.quote}</p>
+        </blockquote>
+
+        <div class="journal-points">
+          {page.whyItems.map((item) => (
+            <div class="journal-point">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              {item.figure && (
+                <figure class="journal-figure journal-figure--phone">
+                  <div class="journal-phone-stage">
+                    <div class="journal-phone-screen">
+                      <Image
+                        src={media[item.figure]}
+                        alt={page.figures[item.figure].alt}
+                        widths={[340, 640, 900]}
+                        sizes="(max-width: 640px) min(280px, calc(100vw - 80px)), 310px"
+                        format="webp"
+                        loading="lazy"
+                      />
+                    </div>
+                  </div>
+                  <figcaption>{page.figures[item.figure].caption}</figcaption>
+                </figure>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="how-it-works" class="journal-section">
+        <h2>{page.howToTitle}</h2>
+        <ol class="rewind-steps">
+          {page.steps.map((step, index) => (
+            <li>
+              <span class="rewind-step-num" aria-hidden="true">{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="availability" class="journal-section">
+        <h2>{page.availabilityTitle}</h2>
+        <p>{page.availabilityBody}</p>
+
+        <figure class="journal-figure journal-figure--phone">
+          <div class="journal-phone-stage">
+            <div class="journal-phone-screen">
+              <Image
+                src={media.homeCard}
+                alt={page.figures.homeCard.alt}
+                widths={[340, 640, 900]}
+                sizes="(max-width: 640px) min(280px, calc(100vw - 80px)), 310px"
+                format="webp"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <figcaption>{page.figures.homeCard.caption}</figcaption>
+        </figure>
+      </section>
+
+      <section id="plans" class="journal-section">
+        <h2>{page.plansTitle}</h2>
+
+        <figure class="journal-figure journal-figure--compare">
+          <div class="journal-compare-stage">
+            <div class="journal-compare-item">
+              <span class="journal-compare-label">{page.figures.exportCompare.freeLabel}</span>
+              <div class="journal-phone-screen">
+                <Image
+                  src={media.exportFree}
+                  alt={page.figures.exportCompare.freeAlt}
+                  widths={[320, 600, 900]}
+                  sizes="(max-width: 640px) min(280px, calc(100vw - 80px)), 290px"
+                  format="webp"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div class="journal-compare-item">
+              <span class="journal-compare-label journal-compare-label--pro">{page.figures.exportCompare.proLabel}</span>
+              <div class="journal-phone-screen">
+                <Image
+                  src={media.exportPro}
+                  alt={page.figures.exportCompare.proAlt}
+                  widths={[320, 600, 900]}
+                  sizes="(max-width: 640px) min(280px, calc(100vw - 80px)), 290px"
+                  format="webp"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+          <figcaption>{page.figures.exportCompare.caption}</figcaption>
+        </figure>
+
+        <div class="journal-table-wrap">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th scope="col">{page.planHeaders.feature}</th>
+                <th scope="col">{page.planHeaders.free}</th>
+                <th scope="col">{page.planHeaders.pro}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {page.planRows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.free}</td>
+                  <td>{row.pro}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="annual-rewind-faq" class="journal-section journal-faq">
+        <h2>{page.faqTitle}</h2>
+        <div class="faq-list">
+          {page.faqs.map((item) => (
+            <details>
+              <summary>
+                <span>{item.question}</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </summary>
+              <div class="faq-answer"><p>{item.answer}</p></div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <aside class="journal-aside" aria-labelledby="journal-related-title">
+        <h2 id="journal-related-title">{page.relatedTitle}</h2>
+        <ul class="journal-related">
+          {page.relatedLinks.map((item) => (
+            <li><a href={relatedHref(item.target)}>{item.label}</a></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+
+    <section class="journal-closing" aria-labelledby="journal-closing-title">
+      <img class="journal-closing-icon" src={withBase('/app-icon.png')} width="64" height="64" alt="Recap" loading="lazy" />
+      <h2 id="journal-closing-title" class="journal-closing-title">{aso.subtitle[locale]}</h2>
+      <div class="journal-closing-cta">
+        <BetaButton locale={locale} variant="dark" />
+      </div>
+    </section>
+  </article>
+</Base>

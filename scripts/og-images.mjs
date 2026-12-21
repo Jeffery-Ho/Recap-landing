@@ -5,8 +5,8 @@ import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 // Keep in step with `aso` in src/data/site.ts.
-const name = { brand: 'Recap', product: { en: 'Your Weekly Photos', zh: '相册整理与回顾' } };
-const subtitle = { en: 'Auto Photo Organizer & Frames', zh: '每周照片、相似清理与拍立得相框' };
+const name = { brand: 'Recap', product: { en: 'Weekly Photo Organizer', zh: '相册整理、照片清理与每周回顾' } };
+const subtitle = { en: 'Memories, Cleaner & Frames', zh: '每周照片、相似清理与拍立得相框' };
 
 const width = 1200;
 const height = 630;
