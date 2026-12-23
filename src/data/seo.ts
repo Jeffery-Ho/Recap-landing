@@ -5,7 +5,7 @@ import { releases } from './releases';
 
 export const CANONICAL_ORIGIN = 'https://www.recapmoments.app';
 export const HREFLANG = { en: 'en', zh: 'zh-CN', xDefault: 'x-default' } as const;
-export const SITEMAP_LASTMOD = '2026-12-21';
+export const SITEMAP_LASTMOD = '2026-12-23';
 export const INDEXABLE_PAGES = ['', 'annual-rewind', 'privacy', 'terms', 'credits', 'changelog', 'contact', 'faq'] as const;
 
 export function absoluteUrl(locale: Locale, page = '') {

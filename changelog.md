@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23
+
+- 围绕搜索词「Recap 2026」加强既有年度回顾专题页，不另开竞争页（`src/data/annual-rewind.ts`、`src/data/site.ts`、`src/components/sections/Browse.astro`、`src/data/faq.ts`、`src/data/seo.ts`、`src/data/llms.ts`、`public/llms.txt`、`scripts/verify-build.mjs`）：
+  - **英文**：标题改为 `Recap 2026: Photo Year in Review on iPhone — Annual Rewind`，H1 改为 `Your Recap 2026, made on your iPhone.`，导语、制作步骤标题、开放时间与 FAQ 自然写入连续短语 Recap 2026，并补上 `2026 recap` / `2026 photo recap` 关键词。
+  - **中文**：标题改为 `Recap 2026 年度回顾：iPhone 年度照片回顾与快闪视频`，H1 改为 `你的 Recap 2026，在 iPhone 本地完成。`，导语、四步标题、开放时间与 FAQ 将 Recap 2026 作为品牌短语与「年度回顾」并列。
+  - **首页内链**：在 Explore / 发现章节导语下增加正文链接，锚文本为 Recap 2026，分别指向 `/annual-rewind/` 与 `/zh/annual-rewind/`，不改动首屏产品文案。
+  - **GEO / 结构化数据**：`Article` headline、keywords、`WebPage` name、Open Graph title、`/llms.txt` 与 `/llms-full.txt` 与可见文案对齐，sitemap `lastmod` 更新为 `2026-12-23`。
+  - 验证：`npm run check`（0 错误、2 条既有 CircleHelp hint）、`npm run build`（17 页）与 `npm run verify`（16 静态路由、540 内部链接及 Recap 2026 标题/H1/导语/JSON-LD/OG/llms 与首页正文内链断言）全部通过。浏览器在 `http://127.0.0.1:4321` 核对英文/中文首页（1440px）点击 Recap 2026 正文链接进入年度回顾页，并核对窄屏 375px 英文首页链接与年度回顾 H1 无溢出，以及 `/faq/` 答案内链。
+
 ## 2026-12-21
 
 - 参照 Tweed 编辑型博客专题页结构重构并升级年度回顾双语专题页（`/annual-rewind/` 与 `/zh/annual-rewind/`），并配齐多组图文内容（`src/data/annual-rewind.ts`、`src/components/AnnualRewindPage.astro`、`src/styles/global.css`、`src/data/seo.ts`、`scripts/verify-build.mjs`）：

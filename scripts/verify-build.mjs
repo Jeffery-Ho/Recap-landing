@@ -223,10 +223,26 @@ for (const rewindRoute of ['/annual-rewind/', '/zh/annual-rewind/']) {
   assert(rewindVideo, `${rewindRoute}: hero walkthrough video`);
   assert(existsSync(distFile(attr(rewindVideo, 'src'))), `${rewindRoute}: missing video ${attr(rewindVideo, 'src')}`);
   assert(existsSync(distFile(attr(rewindVideo, 'poster'))), `${rewindRoute}: missing poster ${attr(rewindVideo, 'poster')}`);
+  assert.match(rewindHtml, /<title>[^<]*Recap 2026/, `${rewindRoute}: title names Recap 2026`);
+  assert.match(rewindHtml, /<h1 class="journal-title">[\s\S]*?Recap 2026/, `${rewindRoute}: h1 names Recap 2026`);
+  assert.match(rewindHtml, /<p class="journal-dek">[\s\S]*?Recap 2026/, `${rewindRoute}: opening copy names Recap 2026`);
+  const rewindArticle = rewindGraph.find((node) => node['@type'] === 'Article');
+  assert.match(rewindArticle.headline, /Recap 2026/, `${rewindRoute}: Article headline names Recap 2026`);
+  assert.match(rewindArticle.keywords, /Recap 2026/, `${rewindRoute}: Article keywords include Recap 2026`);
+  const rewindPage = rewindGraph.find((node) => node['@type'] === 'WebPage');
+  assert.match(rewindPage.name, /Recap 2026/, `${rewindRoute}: WebPage name names Recap 2026`);
+  const ogTitle = attr(documents.get(rewindRoute).find((node) => attr(node, 'property') === 'og:title'), 'content');
+  assert.match(ogTitle, /Recap 2026/, `${rewindRoute}: og:title names Recap 2026`);
 }
+assert.match(readFileSync(pathFor('/zh/annual-rewind/'), 'utf8'), /Recap 2026 年度回顾/, 'zh Annual Rewind keeps Recap 2026 beside 年度回顾');
+assert.match(llms, /Recap 2026/);
+assert.match(llmsFull, /Recap 2026/);
 
 const homeHtml = readFileSync(pathFor('/'), 'utf8');
 const zhHome = readFileSync(pathFor('/zh/'), 'utf8');
+const mainHtml = (html) => html.match(/<main[\s\S]*?<\/main>/)[0];
+assert.match(mainHtml(homeHtml), /<a href="\/annual-rewind\/">Recap 2026<\/a>/, 'EN homepage in-content link to Annual Rewind');
+assert.match(mainHtml(zhHome), /<a href="\/zh\/annual-rewind\/">Recap 2026<\/a>/, 'ZH homepage in-content link to Annual Rewind');
 assert.match(homeHtml, /data-nosnippet/);
 const homeGraph = jsonLd(homeHtml)['@graph'];
 const faq = homeGraph.find((node) => node['@type'] === 'FAQPage');
