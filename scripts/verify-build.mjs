@@ -49,8 +49,19 @@ for (const route of routes) {
   assert.equal(attr(nodes.find((node) => attr(node, 'name') === 'twitter:card'), 'content'), route === '/' ? 'summary' : 'summary_large_image', `${route}: twitter:card`);
   assert(attr(nodes.find((node) => attr(node, 'name') === 'twitter:image:alt'), 'content'), `${route}: twitter:image:alt`);
   const image = attr(nodes.find((node) => attr(node, 'property') === 'og:image'), 'content');
-  const imageFile = route === '/' ? 'og-home-preview.jpg' : route.startsWith('/zh/') ? 'og-home-zh.jpg' : 'og-home.jpg';
+  const imageFile = route === '/'
+    ? 'og-home-preview.jpg'
+    : route === '/annual-rewind/'
+      ? 'og-annual-rewind.jpg'
+      : route === '/zh/annual-rewind/'
+        ? 'og-annual-rewind-zh.jpg'
+        : route.startsWith('/zh/') ? 'og-home-zh.jpg' : 'og-home.jpg';
   assert.equal(image, `${origin}/${imageFile}`, `${route}: locale share image`);
+  const ogType = attr(nodes.find((node) => attr(node, 'property') === 'og:type'), 'content');
+  assert.equal(ogType, route.includes('annual-rewind') ? 'article' : 'website', `${route}: og:type`);
+  assert.equal(attr(nodes.find((node) => attr(node, 'name') === 'apple-itunes-app'), 'content'), 'app-id=6806902034', `${route}: Apple Smart App Banner`);
+  const rewindNav = route.startsWith('/zh/') ? '/zh/annual-rewind/' : '/annual-rewind/';
+  assert(nodes.some((node) => node.tagName === 'a' && attr(node, 'class') === 'header-link' && attr(node, 'href') === rewindNav), `${route}: header nav links to Annual Rewind`);
   assert.equal(attr(nodes.find((node) => attr(node, 'name') === 'twitter:image'), 'content'), image, `${route}: sharing tags use the same image`);
   assert(!nodes.some((node) => attr(node, 'name') === 'robots' && /noindex/.test(attr(node, 'content') ?? '')), `${route}: root canonical pages must be indexable`);
   const graph = jsonLd(html)['@graph'];
@@ -129,7 +140,7 @@ for (const route of ['/', '/zh/']) {
     assert(attr(image, 'srcset') && attr(image, 'sizes'), `${route}: responsive image`);
   }
 }
-for (const file of ['404.html', '_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og-home.jpg', 'og-home-zh.jpg']) assert(existsSync(join(root, file)), `Missing ${file}`);
+for (const file of ['404.html', '_redirects', '_headers', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', 'og-home.jpg', 'og-home-zh.jpg', 'og-annual-rewind.jpg', 'og-annual-rewind-zh.jpg']) assert(existsSync(join(root, file)), `Missing ${file}`);
 assert(!existsSync(join(root, 'sitemap-index.xml')), 'must not emit sitemap-index.xml; canonical sitemap is sitemap.xml');
 assert(!existsSync(join(root, 'sitemap-0.xml')), 'must not emit sitemap-0.xml; canonical sitemap is sitemap.xml');
 for (const [route, nodes] of documents) {
@@ -145,7 +156,7 @@ assert(!mentionsRetiredV2(notFound), '404 page must not use /v2/');
 const sitemapXml = readFileSync(distFile('sitemap.xml'), 'utf8');
 assert.match(sitemapXml, /<urlset /);
 assert.doesNotMatch(sitemapXml, /<sitemapindex/);
-assert.match(sitemapXml, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+assert.match(sitemapXml, /<lastmod>2026-12-23<\/lastmod>/);
 assert.match(sitemapXml, /hreflang="en"/);
 assert.match(sitemapXml, /hreflang="zh-CN"/);
 assert.match(sitemapXml, /hreflang="x-default"/);
@@ -158,6 +169,11 @@ for (const route of routes) {
 assert.equal(readFileSync(distFile('og-home-preview.jpg')).readUInt16BE(0), 0xffd8, 'og-home-preview.jpg is JPEG');
 assert.equal(readFileSync(distFile('og-home.jpg')).readUInt16BE(0), 0xffd8, 'og-home.jpg is JPEG');
 assert.equal(readFileSync(distFile('og-home-zh.jpg')).readUInt16BE(0), 0xffd8, 'og-home-zh.jpg is JPEG');
+assert.equal(readFileSync(distFile('og-annual-rewind.jpg')).readUInt16BE(0), 0xffd8, 'og-annual-rewind.jpg is JPEG');
+assert.equal(readFileSync(distFile('og-annual-rewind-zh.jpg')).readUInt16BE(0), 0xffd8, 'og-annual-rewind-zh.jpg is JPEG');
+const indexNowKey = 'b2bae20472e2a1921cde6ea477bb2c3d';
+assert.equal(readFileSync(distFile(`${indexNowKey}.txt`), 'utf8').trim(), indexNowKey, 'IndexNow key file');
+assert.match(readFileSync(distFile('_headers'), 'utf8'), new RegExp(`/${indexNowKey}\\.txt`));
 
 const fontPreloads = (nodes) => nodes.filter((node) => node.tagName === 'link' && attr(node, 'rel') === 'preload' && attr(node, 'as') === 'font');
 const zhFont = fontPreloads(documents.get('/zh/'));
@@ -169,7 +185,9 @@ const fontFile = distFile(fontHref);
 assert(existsSync(fontFile), 'preloaded title font exists');
 const fontBytes = readFileSync(fontFile).length;
 assert(fontBytes < 80_000, `title font is ${fontBytes} bytes; keep the subset small`);
-for (const route of ['/', '/privacy/', '/zh/privacy/', '/zh/changelog/']) {
+assert.equal(fontPreloads(documents.get('/zh/annual-rewind/')).length, 1, 'zh Annual Rewind preloads the title font');
+assert.equal(attr(fontPreloads(documents.get('/zh/annual-rewind/'))[0], 'href'), fontHref, 'zh Annual Rewind preloads the same title font');
+for (const route of ['/', '/privacy/', '/zh/privacy/', '/zh/changelog/', '/annual-rewind/']) {
   assert.equal(fontPreloads(documents.get(route)).length, 0, `${route} must not preload the zh title font`);
 }
 const stylesheet = attr(documents.get('/zh/').find((node) => node.tagName === 'link' && attr(node, 'rel') === 'stylesheet'), 'href');
@@ -223,10 +241,45 @@ for (const rewindRoute of ['/annual-rewind/', '/zh/annual-rewind/']) {
   assert(rewindVideo, `${rewindRoute}: hero walkthrough video`);
   assert(existsSync(distFile(attr(rewindVideo, 'src'))), `${rewindRoute}: missing video ${attr(rewindVideo, 'src')}`);
   assert(existsSync(distFile(attr(rewindVideo, 'poster'))), `${rewindRoute}: missing poster ${attr(rewindVideo, 'poster')}`);
+  assert.match(rewindHtml, /<title>[^<]*Recap 2026/, `${rewindRoute}: title names Recap 2026`);
+  assert.match(rewindHtml, /<h1 class="journal-title(?: journal-title-inline)?">[\s\S]*?Recap 2026/, `${rewindRoute}: h1 names Recap 2026`);
+  assert.match(rewindHtml, /<p class="journal-dek">[\s\S]*?Recap 2026/, `${rewindRoute}: opening copy names Recap 2026`);
+  const rewindArticle = rewindGraph.find((node) => node['@type'] === 'Article');
+  assert.equal(rewindArticle.url, `${origin}${rewindRoute}`, `${rewindRoute}: Article url`);
+  assert.match(rewindArticle.headline, /Recap 2026/, `${rewindRoute}: Article headline names Recap 2026`);
+  assert.match(rewindArticle.keywords, /Recap 2026/, `${rewindRoute}: Article keywords include Recap 2026`);
+  assert.equal(rewindArticle.dateModified, '2026-12-23', `${rewindRoute}: Article dateModified matches sitemap`);
+  const rewindPage = rewindGraph.find((node) => node['@type'] === 'WebPage');
+  assert.match(rewindPage.name, /Recap 2026/, `${rewindRoute}: WebPage name names Recap 2026`);
+  const ogTitle = attr(documents.get(rewindRoute).find((node) => attr(node, 'property') === 'og:title'), 'content');
+  assert.match(ogTitle, /Recap 2026/, `${rewindRoute}: og:title names Recap 2026`);
+  if (rewindRoute === '/zh/annual-rewind/') {
+    assert.equal(rewindArticle.headline, '把这一年，做成你的 Recap 2026。', 'zh Article headline matches visible H1');
+    assert.match(rewindArticle.description, /用 Recap 2026 做年度回顾/, 'zh Article description matches page description');
+    assert.match(rewindHtml, /og:description" content="用 Recap 2026 做年度回顾/);
+  }
 }
+assert.match(readFileSync(pathFor('/zh/annual-rewind/'), 'utf8'), /Recap 2026 年度回顾/, 'zh Annual Rewind keeps Recap 2026 beside 年度回顾');
+assert.match(
+  readFileSync(pathFor('/zh/annual-rewind/'), 'utf8'),
+  /<h1 class="journal-title journal-title-inline">\s*把这一年，做成你的 Recap 2026。\s*<\/h1>/,
+  'zh Annual Rewind H1 is one heading with a space before Recap 2026',
+);
+assert.match(
+  readFileSync(pathFor('/zh/annual-rewind/'), 'utf8'),
+  /<p class="journal-dek">[\s\S]*年底再翻相册[\s\S]*Recap 2026/,
+  'zh Annual Rewind lead uses the literary opening',
+);
+assert.match(llms, /Recap 2026/);
+assert.match(llmsFull, /Recap 2026/);
+assert.match(llmsFull, /把这一年，做成你的 Recap 2026。/);
+assert.match(llmsFull, /是全年的那一份。/);
 
 const homeHtml = readFileSync(pathFor('/'), 'utf8');
 const zhHome = readFileSync(pathFor('/zh/'), 'utf8');
+const mainHtml = (html) => html.match(/<main[\s\S]*?<\/main>/)[0];
+assert.match(mainHtml(homeHtml), /<a href="\/annual-rewind\/">Recap 2026<\/a>/, 'EN homepage in-content link to Annual Rewind');
+assert.match(mainHtml(zhHome), /<a href="\/zh\/annual-rewind\/">Recap 2026<\/a> 是全年的那一份。/, 'ZH homepage Recap 2026 in-content link uses the revised after copy');
 assert.match(homeHtml, /data-nosnippet/);
 const homeGraph = jsonLd(homeHtml)['@graph'];
 const faq = homeGraph.find((node) => node['@type'] === 'FAQPage');
@@ -262,6 +315,8 @@ for (const [route, expected] of [['/', 6], ['/zh/', 6], ['/faq/', 14], ['/zh/faq
     }
   });
 }
+assert.match(zhFaqHtml, /不一定是你想留下的那几张/, 'zh FAQ annual-photo-recap uses the literary answer');
+assert.match(zhFaqHtml, /不少在线年度总结要你注册账号/, 'zh FAQ year-in-review-privacy uses the literary answer');
 const zhFaqPage = jsonLd(zhFaqHtml)['@graph'].find((node) => node['@type'] === 'FAQPage');
 assert.equal(zhFaqPage.inLanguage, 'zh-CN');
 assert.equal(zhFaqPage.mainEntity.length, 14, 'zh FAQ page FAQPage size');

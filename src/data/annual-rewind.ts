@@ -88,10 +88,12 @@ export type AnnualRewindCopy = {
 export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
   en: {
     navLabel: 'Annual Rewind',
-    title: '2026 Photo Year in Review on iPhone — Annual Rewind by Recap',
+    title: 'Recap 2026: Photo Year in Review on iPhone — Annual Rewind',
     description:
-      'Turn 4 to 24 photos from your year into a full-screen slideshow, archive grid, and flash video on iPhone—100% on-device with no account or cloud upload.',
+      'Recap 2026 turns 4 to 24 photos from your year into a full-screen slideshow, archive grid, and flash video on iPhone—100% on-device with no account or cloud upload.',
     keywords: [
+      'Recap 2026',
+      '2026 recap',
       '2026 photo recap',
       'iPhone year in review photos',
       'annual photo recap app',
@@ -102,11 +104,11 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
     eyebrow: 'Recap / Annual Rewind',
     crumbHome: 'Recap',
     crumbCurrent: 'Annual Rewind',
-    heading: 'Your 2026 photo year in review, made on your iPhone.',
-    headingLead: 'Your 2026 photo year in review,',
+    heading: 'Your Recap 2026, made on your iPhone.',
+    headingLead: 'Your Recap 2026,',
     headingTail: 'made on your iPhone.',
     lead:
-      'Turn 4 to 24 favorite photos from your year into a full-screen slideshow, an archive grid, and an exportable flash video—completely on-device.',
+      'Recap 2026 lets you turn 4 to 24 favorite photos from your year into a full-screen slideshow, an archive grid, and an exportable flash video—completely on-device.',
     meta: {
       version: 'iOS 18.6+ · Recap 1.0.2',
       publishedDate: '2026-12-20',
@@ -160,7 +162,7 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
         caption: 'Flash video export: with vs without watermark',
       },
     },
-    howToTitle: 'How to make your 2026 photo recap',
+    howToTitle: 'How to make Recap 2026',
     howToLead: 'Four steps from picking photos to exporting.',
     steps: [
       {
@@ -182,7 +184,7 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
     ],
     availabilityTitle: 'Availability & saved years',
     availabilityBody:
-      'The seasonal card appears on Home from December 1 through January 31 whenever your year has at least 4 dated photos. On February 1 it tucks away automatically, while every year you generated stays in the Annual Rewind collection on Home.',
+      'Recap 2026 appears on Home from December 1 through January 31 whenever your year has at least 4 dated photos. On February 1 the seasonal card tucks away automatically, while every year you generated stays in the Annual Rewind collection on Home.',
     plansTitle: 'Free vs Recap Pro',
     planHeaders: { feature: 'Capability', free: 'Free', pro: 'Recap Pro' },
     planRows: [
@@ -194,9 +196,9 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
     faqTitle: 'Questions',
     faqs: [
       {
-        question: 'When is Annual Rewind available in Recap?',
+        question: 'When is Recap 2026 available?',
         answer:
-          'The Annual Rewind card appears on the Home screen every year from December 1 to January 31 as long as your library has at least 4 dated photos from that year. After February 1, any year you generated stays saved in the Annual Rewind section on Home.',
+          'The Recap 2026 card appears on the Home screen from December 1 to January 31 as long as your library has at least 4 dated photos from that year. After February 1, any year you generated stays saved in the Annual Rewind section on Home.',
       },
       {
         question: 'How many photos can I include in my 2026 year in review?',
@@ -229,25 +231,27 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
   },
   zh: {
     navLabel: '年度回顾',
-    title: '2026 iPhone 年度照片回顾与快闪视频 — Recap 年度回顾',
+    title: 'Recap 2026 年度回顾：iPhone 年度照片回顾与快闪视频',
     description:
-      '在 iPhone 本地挑选 4 至 24 张照片，一键生成 2026 年度全屏幻灯片、档案宫格与快闪视频。无需注册账号、不上传云端，免费不限次导出。',
+      '用 Recap 2026 做年度回顾。按月份挑出 4 至 24 张照片，在 iPhone 上做成这一年的全屏幻灯片和快闪视频。不用注册账号，照片也不会上传。',
     keywords: [
+      'Recap 2026',
+      'Recap 2026 年度回顾',
+      '2026 年度回顾',
       '2026 年度照片回顾',
       'iPhone 年度照片总结',
       '年度照片快闪视频',
       '年度回顾 App',
       '本地隐私照片回顾',
-      '相册年度总结',
     ],
     eyebrow: 'Recap / 年度回顾',
     crumbHome: 'Recap',
     crumbCurrent: '年度回顾',
-    heading: '你的 2026 年度照片回顾，在 iPhone 本地完成。',
-    headingLead: '你的 2026 年度照片回顾，',
-    headingTail: '在 iPhone 本地完成。',
+    heading: '把这一年，做成你的 Recap 2026。',
+    headingLead: '把这一年，做成你的 ',
+    headingTail: 'Recap 2026。',
     lead:
-      '把这一年最珍贵的 4 至 24 张照片，变成全屏年度幻灯片、档案宫格与可分享的快闪视频——全程在设备本地完成。',
+      '年底再翻相册，总有几张照片你还想再看。Recap 2026 让你按月份挑出 4 至 24 张，做成全屏幻灯片，最后停在一整年的档案宫格上。选片和导出都在你的 iPhone 里完成。',
     meta: {
       version: 'iOS 18.6+ · Recap 1.0.2',
       publishedDate: '2026-12-20',
@@ -262,21 +266,21 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
       '生成带时间与地点节奏的全屏年度幻灯片，收尾呈现整年档案宫格并支持导出快闪视频。',
       '免费不限次选片、观看与导出（带 Recap 水印）；Pro 与终身版去除水印并解锁小红书 3:4、X 16:9 及慢/快速度。',
     ],
-    whyTitle: '为什么用 Recap 做年度回顾',
-    quote: '真正属于你的年度回顾，应当由你亲手挑选，而不是在别人的服务器上被算法草率拼凑。',
+    whyTitle: '这一年留下哪几张，由你来挑',
+    quote: '相册里装着一整年。年度回顾只留下你自己挑出来的那几张。',
     whyItems: [
       {
-        title: '100% 设备本地隐私',
-        body: '无需登录账号，也没有接收照片的服务器。选片、播放与视频导出全部在你的 iPhone 或 iPad 本地完成，离线同样可用。',
+        title: '照片一直留在你的 iPhone 里',
+        body: '不用登录，也没有一台服务器等着接收你的照片。选片、播放和导出都在你的 iPhone 或 iPad 上完成，没网也能做。',
       },
       {
-        title: '由你亲手挑选，告别算法乱拼',
-        body: '系统自动回忆常会混入截图与连拍废片。Recap 首次进入默认不预选，让你按月份只挑真正值得留念的瞬间。',
+        title: '你自己挑，不交给算法',
+        body: '系统自动生成的回忆，常常夹进截图和连拍。Recap 打开时不会先替你选好，你按月份往下翻，只留下你还想再看的那些。',
         figure: 'picker',
       },
       {
-        title: '既适合私密珍藏，也适合导出分享',
-        body: '平时可留在本地随时回放，想分享时一键生成快闪视频，无需手动剪辑时间线。',
+        title: '留着自己看，也可以发出去',
+        body: '平时放在手机里随时回看。想发给朋友时，直接导出快闪视频，不用自己剪时间线。',
         figure: 'archive',
       },
     ],
@@ -301,29 +305,29 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
         caption: '快闪视频导出对比：含水印 vs 无水印',
       },
     },
-    howToTitle: '四步制作你的 2026 年度回顾',
-    howToLead: '从选片到导出，只需四步。',
+    howToTitle: '怎么做 Recap 2026',
+    howToLead: '从选照片到导出，一共四步。',
     steps: [
       {
         title: '打开「2026 回顾」卡片',
-        body: '在主页本周相纸下方点击年度回顾卡片，或通过 App Store 活动链接直达。',
+        body: '在主页「本周」下面点开年度回顾卡片，也可以从 App Store 的活动链接直接进来。',
       },
       {
-        title: '按月份挑选 4 至 24 张照片',
-        body: '用底部月份条切换全年，勾选 4 至 24 张代表这一年的瞬间。',
+        title: '按月份挑 4 至 24 张',
+        body: '用底部的月份条翻过这一年，勾出你想留下的照片。',
       },
       {
-        title: '观看全屏幻灯片与档案宫格',
-        body: '点击「生成回顾」，伴随简洁的时间与地点提示全屏播放，并定格在整年档案宫格。',
+        title: '看全屏幻灯片',
+        body: '点「生成回顾」。照片会带着时间和地点全屏播完，最后停在一整年的档案宫格上。',
       },
       {
         title: '保存或分享快闪视频',
-        body: '保存至系统相册，或分享到小红书、Instagram 快拍、Threads 与 X；随时可「重新选片」。',
+        body: '可以存进系统相册，也可以分享到小红书、Instagram 快拍、Threads 和 X。想换照片，随时点「重新选片」。',
       },
     ],
-    availabilityTitle: '开放时间与往年留存',
+    availabilityTitle: '什么时候能做',
     availabilityBody:
-      '每年 12 月 1 日至次年 1 月 31 日，只要当年带拍摄日期的照片不少于 4 张，主页就会显示年度回顾卡片。2 月 1 日起限时卡片自动收起，已生成的年份会常驻主页「年度回顾」合集区。',
+      '每年 12 月 1 日到次年 1 月 31 日，只要这一年至少有 4 张带拍摄日期的照片，主页就会出现 Recap 2026 年度回顾卡片。2 月 1 日之后，这张限时卡片会收起来，已经做好的年份会留在主页的「年度回顾」里。',
     plansTitle: '免费版 vs Recap Pro',
     planHeaders: { feature: '功能项', free: '免费版', pro: 'Recap Pro' },
     planRows: [
@@ -335,29 +339,29 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
     faqTitle: '常见问题',
     faqs: [
       {
-        question: 'Recap 的年度回顾什么时候可以用？',
+        question: 'Recap 2026 什么时候可以用？',
         answer:
-          '每年 12 月 1 日至次年 1 月 31 日，只要当年带拍摄日期的照片不少于 4 张，Recap 主页就会自动显示「YYYY 回顾」卡片。2 月 1 日之后，已生成的年份会收纳在主页的「年度回顾」区，随时可回看。',
+          '每年 12 月 1 日到次年 1 月 31 日。只要这一年至少有 4 张带拍摄日期的照片，主页就会出现 Recap 2026 年度回顾卡片。2 月 1 日之后，已经做好的年份还在主页的「年度回顾」里，随时可以再看。',
       },
       {
         question: '2026 年度回顾可以选多少张照片？',
         answer:
-          '每次可按月份挑选 4 至 24 张照片。生成之后随时可以点击「重新选片」调整照片，幻灯片与合集封面都会即时更新。',
+          '按月份挑 4 至 24 张。做好之后还可以点「重新选片」，换掉不想要的照片，幻灯片和封面会跟着更新。',
       },
       {
-        question: '年度回顾导出快闪视频要付费吗？',
+        question: '导出快闪视频要付钱吗？',
         answer:
-          '不需要。免费版即可不限次选片、完整观看并导出带「App 图标 + Recap」水印的快闪视频。开通 Recap Pro（¥68/年）或 Recap Absolute 终身版（¥128 买断）后可去除水印，并解锁小红书 3:4、X 16:9 比例以及慢/快播放速度。',
+          '不用。免费版就能不限次数地选片、观看，并导出带「App 图标 + Recap」水印的快闪视频。想去掉水印，或者用小红书 3:4、X 16:9 比例和慢/快速度，可以开通 Recap Pro（¥68/年）或 Recap Absolute 终身版（¥128 买断）。',
       },
       {
-        question: '制作年度回顾会把照片上传到服务器吗？',
+        question: '照片会上传到服务器吗？',
         answer:
-          '不会。Recap 不需要注册账号，也没有接收照片的服务器。年度回顾的选片、幻灯片播放与快闪视频导出全部在你的 iPhone 或 iPad 本地完成。',
+          '不会。Recap 不用注册账号，也没有接收照片的服务器。选片、播放和导出都在你的 iPhone 或 iPad 上完成。',
       },
       {
-        question: '除了年度回顾，平时能做单周的照片快闪视频吗？',
+        question: '平时也能做一周的快闪视频吗？',
         answer:
-          '可以。每周回顾的快闪视频（Rewind）全年可用，同样支持挑选 4 至 24 张照片生成全屏幻灯片、档案宫格并导出快闪视频。',
+          '可以。每周回顾的快闪视频全年都能用，同样是挑 4 至 24 张照片，做成全屏幻灯片、档案宫格和快闪视频。',
       },
     ],
     relatedTitle: '延伸阅读',

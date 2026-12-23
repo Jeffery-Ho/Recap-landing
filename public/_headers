@@ -16,3 +16,7 @@
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=3600
+
+/b2bae20472e2a1921cde6ea477bb2c3d.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400

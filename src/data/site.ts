@@ -170,6 +170,11 @@ export const copy = {
     browse: {
       title: ['Looking back should be fun.', 'Three new ways to explore.'],
       body: 'Let past memories resurface with Photo Drift, commemorate special events with custom prints, or replay a past week in seconds with Rewind.',
+      yearLink: {
+        before: '',
+        link: 'Recap 2026',
+        after: ' is the yearly version: pick 4 to 24 photos for a slideshow, archive grid, and flash video, from December 1 through January 31.',
+      },
       driftBar: { title: 'Photo Drift', range: 'This Week · 128 photos' },
       items: [
         { id: 'random', label: 'Photo Drift', title: 'Let past memories resurface.', body: 'No scrolling required—open Photo Drift and turn your iPhone sideways. A distinctive floating style brings forgotten moments back into view.' },
@@ -435,6 +440,11 @@ export const copy = {
     browse: {
       title: ['回看照片，也可以很好玩。', '三种新的翻相册方式。'],
       body: '打开照片漂流让往日回忆浮现，用定制相纸纪念特别事件，或把过往的某一周剪成快闪视频重温。',
+      yearLink: {
+        before: '',
+        link: 'Recap 2026',
+        after: ' 是全年的那一份。从 12 月 1 日到次年 1 月 31 日，按月份挑出 4 至 24 张照片，做成这一年的幻灯片和快闪视频。',
+      },
       driftBar: { title: '照片漂流', range: '本周 · 128 张' },
       items: [
         { id: 'random', label: '照片漂流', title: '浮现往日回忆。', body: '不用刻意翻找，打开照片漂流，横过来就能沉浸浏览。独特的飘浮风格，让差点忘记的往日回忆重新浮现眼前。' },

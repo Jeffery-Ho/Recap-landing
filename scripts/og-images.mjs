@@ -34,3 +34,15 @@ async function render(locale, file) {
 
 await render('en', 'public/og-home.jpg');
 await render('zh', 'public/og-home-zh.jpg');
+
+async function renderAnnualRewind(locale, file) {
+  const source = locale === 'zh' ? 'public/onboarding/annual-rewind-zh.jpg' : 'public/onboarding/annual-rewind-en.jpg';
+  await sharp(source)
+    .resize(width, height, { fit: 'cover', position: 'centre' })
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toFile(file);
+  console.log(`Wrote ${file}`);
+}
+
+await renderAnnualRewind('en', 'public/og-annual-rewind.jpg');
+await renderAnnualRewind('zh', 'public/og-annual-rewind-zh.jpg');

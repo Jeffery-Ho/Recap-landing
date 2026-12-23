@@ -30,7 +30,7 @@ Full documentation for LLMs: https://www.recapmoments.app/llms-full.txt.
 - Cleanup Assistant (Chinese: 清理助手): Groups bursts and near-duplicate shots, selects the best photo in each set, and clears the rest in one go.
 - Photo Drift (Chinese: 照片漂流): Turn your iPhone sideways to resurface forgotten memories with floating depth, falling prints, and flipping tile styles.
 - Custom Prints & direct sharing (Chinese: 定制相纸): Commemorate moments with Even Border, instax Mini, instax Square, and instax Wide paper styles, custom paper tints, captions, back-of-print time and location, toggleable watermarks, and direct sharing (including Live Photos) to Instagram Stories, Threads, and X.
-- Rewind & Annual Rewind (Chinese: 快闪视频与年度回顾): Turn 4 to 24 photos from a week—or an entire year—into a full-screen slideshow, archive grid, and exportable flash video. Annual Rewind appears on Home every December 1 to January 31 (and saved years stay in the Annual Rewind collection after February 1). Unlimited watermarked exports are free; Pro removes watermarks and unlocks 3:4, 16:9, and slow/fast speeds. Guide: https://www.recapmoments.app/annual-rewind/ (Chinese: https://www.recapmoments.app/zh/annual-rewind/).
+- Rewind & Annual Rewind (Chinese: 快闪视频与年度回顾): Turn 4 to 24 photos from a week—or an entire year—into a full-screen slideshow, archive grid, and exportable flash video. Recap 2026 (Annual Rewind) appears on Home every December 1 to January 31 (and saved years stay in the Annual Rewind collection after February 1). Unlimited watermarked exports are free; Pro removes watermarks and unlocks 3:4, 16:9, and slow/fast speeds. Guide: https://www.recapmoments.app/annual-rewind/ (Chinese: https://www.recapmoments.app/zh/annual-rewind/).
 - Activity Heatmap & Recap Assistant (Chinese: 年度热力图与 Recap 助手): A year-long daily photo activity heatmap, plus natural-language on-device search via Recap Assistant or Siri.
 
 ## Pricing & Plan Limits
@@ -43,7 +43,7 @@ Full documentation for LLMs: https://www.recapmoments.app/llms-full.txt.
 
 - [Homepage (EN)](https://www.recapmoments.app/): Overview, scenarios, features, iPhone Duo postures, privacy, pricing, and App Store download steps.
 - [Homepage (ZH)](https://www.recapmoments.app/zh/): 简体中文官网首页。
-- [Annual Rewind / 2026 Photo Year in Review (EN)](https://www.recapmoments.app/annual-rewind/): How to turn 4–24 photos from your year into a private, on-device slideshow, archive grid, and flash video on iPhone (Free vs Pro comparison & FAQ). Chinese: https://www.recapmoments.app/zh/annual-rewind/.
+- [Recap 2026 / Annual Rewind (EN)](https://www.recapmoments.app/annual-rewind/): How to make Recap 2026 — turn 4–24 photos from your year into a private, on-device slideshow, archive grid, and flash video on iPhone (Free vs Pro comparison & FAQ). Chinese (Recap 2026 年度回顾): https://www.recapmoments.app/zh/annual-rewind/.
 - [FAQ](https://www.recapmoments.app/faq/): 14 detailed answers on organizing large iPhone libraries, duplicate cleanup, iCloud storage, privacy, On This Day, Annual Rewind, Live Photos, Polaroid frames, and Photo Drift. Chinese: https://www.recapmoments.app/zh/faq/.
 - [Release notes](https://www.recapmoments.app/changelog/): Every Recap build and change list.
 - [Privacy policy](https://www.recapmoments.app/privacy/): On-device processing, permissions, and purchases.

@@ -50,6 +50,7 @@ function features(locale: Locale) {
     ...t.features.map((f) => `- ${f.label}: ${join(f.title)} ${f.body}${'note' in f && f.note ? ` ${f.note}` : ''}`),
     `- ${t.assistant.label}: ${join(t.assistant.title)} ${t.assistant.body}${t.assistant.note ? ` ${t.assistant.note}` : ''}`,
     ...t.browse.items.map((b) => `- ${b.label}: ${b.title} ${offPage(b.body)}`),
+    `- ${t.browse.yearLink.link}${t.browse.yearLink.after} ${url(locale, 'annual-rewind')}`,
     `- ${t.chapters.share}: ${t.share.body} ${join(t.share.templates.title)}`,
     `- ${t.chapters.stats}: ${t.heatmap.body}`,
   ];
@@ -94,7 +95,7 @@ function section(locale: Locale) {
     '',
     ...features(locale),
     '',
-    `### ${zh ? '年度回顾（Annual Rewind）' : 'Annual Rewind (2026 Photo Year in Review)'}`,
+    `### ${zh ? 'Recap 2026 年度回顾（Annual Rewind）' : 'Recap 2026 — Annual Rewind (Photo Year in Review)'}`,
     '',
     ...annualRewind(locale),
     `### ${zh ? '设备适配（iPhone、iPad 与 iPhone Duo）' : 'Devices (iPhone, iPad & iPhone Duo)'}`,

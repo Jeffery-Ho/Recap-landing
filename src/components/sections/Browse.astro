@@ -6,7 +6,7 @@ import ChapterHeader from '../ChapterHeader.astro';
 import ShuffleFrame from '../ShuffleFrame.astro';
 import PolaroidEditor from '../PolaroidEditor.astro';
 import RewindScene from '../scenes/RewindScene.astro';
-import { copy, type Locale } from '../../data/site';
+import { copy, localPath, type Locale } from '../../data/site';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = copy[locale];
@@ -16,6 +16,9 @@ const b = t.browse;
   <div class="container">
     <p class="section-kicker">{t.chapters.browse}</p>
     <ChapterHeader id="browse-title" number={2} label={t.chapters.browse} title={b.title} body={b.body} />
+    <p class="feature-body browse-year-link" data-enter>
+      {b.yearLink.before}<a href={localPath(locale, 'annual-rewind')}>{b.yearLink.link}</a>{b.yearLink.after}
+    </p>
   </div>
   <div class="feature-gallery" data-feature-gallery data-enter aria-roledescription="carousel" aria-label={b.title[0]} data-nosnippet>
     <div class="feature-track" data-feature-track tabindex="0">

@@ -7,7 +7,7 @@ import { releaseEnvironment } from './scripts/environment.mjs';
 const env = releaseEnvironment();
 const base = env.SITE_BASE || '/';
 const origin = 'https://www.recapmoments.app';
-const sitemapLastmod = '2026-12-20';
+const sitemapLastmod = '2026-12-23';
 // One canonical sitemap: /sitemap.xml (urlset + hreflang including x-default). Do not also emit sitemap-index.xml.
 
 function recapSitemapXml() {
