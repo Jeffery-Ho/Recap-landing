@@ -53,9 +53,15 @@ const relatedHref = (target: AnnualRewindRelatedLink['target']) => {
         <span aria-hidden="true">/</span>
         <span aria-current="page">{page.crumbCurrent}</span>
       </nav>
-      <h1 class="journal-title">
-        <span>{page.headingLead}</span>
-        <span class="journal-title-muted">{page.headingTail}</span>
+      <h1 class:list={['journal-title', { 'journal-title-inline': isZh }]}>
+        {isZh ? (
+          page.heading
+        ) : (
+          <>
+            <span>{page.headingLead}</span>
+            <span class="journal-title-muted">{page.headingTail}</span>
+          </>
+        )}
       </h1>
       <p class="journal-dek">{page.lead}</p>
       <div class="journal-header-cta">

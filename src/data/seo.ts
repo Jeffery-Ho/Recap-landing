@@ -12,7 +12,10 @@ export function absoluteUrl(locale: Locale, page = '') {
   return `${site.origin}${sitePath(locale, page)}`;
 }
 
-export function shareImage(locale: Locale) {
+export function shareImage(locale: Locale, page = '') {
+  if (page === 'annual-rewind') {
+    return `${site.origin}${locale === 'zh' ? '/og-annual-rewind-zh.jpg' : '/og-annual-rewind.jpg'}`;
+  }
   return `${site.origin}${locale === 'zh' ? '/og-home-zh.jpg' : '/og-home.jpg'}`;
 }
 
@@ -108,6 +111,10 @@ export function structuredData(locale: Locale, page: string, title: string, desc
     dateModified: SITEMAP_LASTMOD,
     isPartOf: { '@id': websiteId },
     ...(page !== '' ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
+    ...(page === 'annual-rewind' ? {
+      primaryImageOfPage: shareImage(locale, page),
+      mainEntity: { '@id': `${canonical}#article` },
+    } : {}),
   };
   const graph: Record<string, unknown>[] = [organization, website, webpage];
   if (page !== '') {
@@ -123,12 +130,13 @@ export function structuredData(locale: Locale, page: string, title: string, desc
       {
         '@type': 'Article',
         '@id': `${canonical}#article`,
+        url: canonical,
         headline: rewind.heading,
         description: rewind.description,
         inLanguage,
         datePublished: rewind.meta.publishedDate,
         dateModified: SITEMAP_LASTMOD,
-        image: shareImage(locale),
+        image: shareImage(locale, page),
         keywords: rewind.keywords.join(', '),
         author: {
           '@type': 'Person',

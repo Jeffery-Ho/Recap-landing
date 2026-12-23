@@ -4,7 +4,7 @@ import zhTitleFont from '../assets/fonts/noto-serif-sc-500.woff2';
 import BetaButton from '../components/BetaButton.astro';
 import { annualRewindCopy } from '../data/annual-rewind';
 import { aso, copy, isPreviewBuild, localPath, site, sitePath, withBase, type Locale } from '../data/site';
-import { HREFLANG, shareImage, structuredData } from '../data/seo';
+import { HREFLANG, SITEMAP_LASTMOD, shareImage, structuredData } from '../data/seo';
 interface Props { locale: Locale; page?: string; title?: string; description?: string; keywords?: readonly string[]; noindex?: boolean; }
 const { locale, page = '', title, description, keywords, noindex = false } = Astro.props;
 const t = copy[locale];
@@ -14,14 +14,19 @@ const contactHref = localPath(locale, 'contact');
 const pageTitle = title ?? t.title;
 const pageDescription = description ?? t.description;
 const isHome = page === '';
+const isAnnualRewind = page === 'annual-rewind';
 const useHomepagePreview = isHome && locale === 'en';
-const ogImage = useHomepagePreview ? new URL('/og-home-preview.jpg', site.origin).href : shareImage(locale);
+const ogImage = useHomepagePreview ? new URL('/og-home-preview.jpg', site.origin).href : shareImage(locale, page);
 const ogImageAlt = useHomepagePreview
   ? 'Recap homepage with the App Store download button, floating photos, and the full iPhone Duo gallery preview'
-  : t.ogImageAlt;
+  : isAnnualRewind
+    ? pageTitle
+    : t.ogImageAlt;
 const jsonLd = !(noindex || isPreviewBuild) ? structuredData(locale, page, pageTitle, pageDescription, canonical) : null;
+const appStoreId = site.appStoreUrl.match(/\/id(\d+)/)?.[1];
 const navLinks = [
   { href: `${home}#features`, label: t.nav.features },
+  { href: localPath(locale, 'annual-rewind'), label: annualRewindCopy[locale].navLabel },
   { href: `${home}#pricing`, label: t.nav.pricing },
   { href: localPath(locale, 'faq'), label: t.nav.faq },
   { href: localPath(locale, 'contact'), label: t.contact },
@@ -62,10 +67,11 @@ const navLinks = [
     <link rel="alternate" hreflang={HREFLANG.xDefault} href={new URL(sitePath('en', page), site.origin).href} />
     <link rel="alternate" type="text/plain" href={new URL('/llms.txt', site.origin).href} title="LLM Summary" />
     <link rel="alternate" type="text/plain" href={new URL('/llms-full.txt', site.origin).href} title="Full LLM Documentation" />
-    {locale === 'zh' && isHome && <link rel="preload" href={zhTitleFont} as="font" type="font/woff2" crossorigin />}
+    {locale === 'zh' && (isHome || isAnnualRewind) && <link rel="preload" href={zhTitleFont} as="font" type="font/woff2" crossorigin />}
     <link rel="icon" type="image/png" href={withBase('/app-icon.png')} />
     <link rel="apple-touch-icon" href={withBase('/app-icon.png')} />
-    <meta property="og:type" content="website" />
+    {appStoreId && !isPreviewBuild && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
+    <meta property="og:type" content={isAnnualRewind ? 'article' : 'website'} />
     <meta property="og:site_name" content="Recap" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
@@ -81,6 +87,8 @@ const navLinks = [
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
+    {isAnnualRewind && <meta property="article:published_time" content={annualRewindCopy[locale].meta.publishedDate} />}
+    {isAnnualRewind && <meta property="article:modified_time" content={SITEMAP_LASTMOD} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class:list={[{ 'locale-zh': locale === 'zh' }]}>

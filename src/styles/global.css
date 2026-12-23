@@ -481,6 +481,7 @@ a.release-row:hover { background: var(--surface); }
 .journal-crumb a:hover { color: var(--ink); }
 .journal-title { margin: 0 auto; max-width: 18ch; font-size: clamp(36px, 4.6vw, 56px); line-height: 1.1; letter-spacing: -.028em; text-wrap: balance; }
 .journal-title > span { display: block; }
+.journal-title-inline { max-width: 16em; }
 .journal-title-muted { color: var(--subtle); }
 .journal-dek { max-width: 37rem; margin: 18px auto 0; color: var(--muted); font-size: 17px; line-height: 1.6; text-wrap: balance; }
 .journal-header-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 26px; }
