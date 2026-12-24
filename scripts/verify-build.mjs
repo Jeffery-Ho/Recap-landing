@@ -347,7 +347,13 @@ assert.equal(zhFaq.inLanguage, 'zh-CN');
 assert.match(zhFaq.mainEntity[0].name, /[\u4e00-\u9fff]/);
 
 const vercel = JSON.parse(readFileSync('vercel.json', 'utf8'));
+assert.equal(vercel.trailingSlash, true, 'vercel.json must enforce trailingSlash to match Astro canonical URLs');
 assert.equal(vercel.rewrites, undefined, '/v2/ must not be rewritten as duplicate content');
+const vercelHeaders = vercel.headers ?? [];
+const globalVercelHeaders = vercelHeaders.find((rule) => rule.source === '/(.*)')?.headers ?? [];
+assert(globalVercelHeaders.some((h) => h.key === 'X-Content-Type-Options' && h.value === 'nosniff'), 'vercel.json global X-Content-Type-Options');
+assert(globalVercelHeaders.some((h) => h.key === 'Referrer-Policy' && h.value === 'strict-origin-when-cross-origin'), 'vercel.json global Referrer-Policy');
+assert(vercelHeaders.some((rule) => rule.source === '/sitemap.xml' && rule.headers?.some((h) => h.key === 'Content-Type' && h.value === 'application/xml; charset=utf-8')), 'vercel.json sitemap Content-Type');
 const redirects = vercel.redirects ?? [];
 assert(redirects.some((rule) => rule.source === '/v2' && rule.destination === '/' && rule.permanent === true), 'permanent /v2 -> /');
 assert(redirects.some((rule) => rule.source === '/v2/' && rule.destination === '/' && rule.permanent === true), 'permanent /v2/ -> /');
