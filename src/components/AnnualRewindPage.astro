@@ -13,7 +13,7 @@ import exportFreeZh from '../assets/annual-rewind/rewind-export-free-zh.webp';
 import exportEn from '../assets/annual-rewind/rewind-export-en.webp';
 import exportZh from '../assets/annual-rewind/rewind-export-zh.webp';
 import { annualRewindCopy, type AnnualRewindRelatedLink } from '../data/annual-rewind';
-import { aso, localPath, withBase, type Locale } from '../data/site';
+import { annualRewindAppStoreUrl, aso, localPath, withBase, type Locale } from '../data/site';
 
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
@@ -29,6 +29,8 @@ const media = {
   exportFree: isZh ? exportFreeZh : exportFreeEn,
   exportPro: isZh ? exportZh : exportEn,
 };
+
+const storeHref = annualRewindAppStoreUrl();
 
 const relatedHref = (target: AnnualRewindRelatedLink['target']) => {
   switch (target) {
@@ -65,7 +67,7 @@ const relatedHref = (target: AnnualRewindRelatedLink['target']) => {
       </h1>
       <p class="journal-dek">{page.lead}</p>
       <div class="journal-header-cta">
-        <BetaButton locale={locale} variant="dark" />
+        <BetaButton locale={locale} variant="dark" href={storeHref} />
       </div>
 
       <figure class="journal-hero">
@@ -251,7 +253,7 @@ const relatedHref = (target: AnnualRewindRelatedLink['target']) => {
       <img class="journal-closing-icon" src={withBase('/app-icon.png')} width="64" height="64" alt="Recap" loading="lazy" />
       <h2 id="journal-closing-title" class="journal-closing-title">{aso.subtitle[locale]}</h2>
       <div class="journal-closing-cta">
-        <BetaButton locale={locale} variant="dark" />
+        <BetaButton locale={locale} variant="dark" href={storeHref} />
       </div>
     </section>
   </article>

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-25
+
+- 年度回顾专题页 SEO 与转化优化（A1–A4，`src/data/annual-rewind.ts`、`src/data/faq.ts`、`src/data/site.ts`、`src/data/seo.ts`、`src/components/BetaButton.astro`、`src/components/AnnualRewindPage.astro`、`src/layouts/Base.astro`、`astro.config.mjs`、`scripts/verify-build.mjs`）：
+  - **A1**：`/annual-rewind/` 与 `/zh/annual-rewind/` 的 FAQ 顶部新增「Does Apple Photos do a year in review?」/「苹果相册有年度回顾吗？」，可见问答与 `FAQPage` JSON-LD 同步为 6 条。
+  - **A2**：仅更新两页 `meta description` / OG / Twitter / WebPage / Article 描述，直接回答苹果相册有无年度回顾；`<title>` 保持 PR #8 的 Recap 2026 标题不变。
+  - **A3**：`/faq/` 与 `/zh/faq/` 的年度回顾答案改为先回答系统「照片」没有单独年度回顾、只有自动 Memories /「回忆」，再过渡到 Recap 2026；JSON-LD 随 `faq.ts` 同步。
+  - **A4**：年度回顾页 3 个下载按钮（顶栏、页头、页尾）在活动结束前（2027-01-16 23:30 UTC+8）指向 `https://apps.apple.com/app/id6806902034?eventid=6846076375`；首页等其他页面仍用普通 App Store 链接。
+  - sitemap / JSON-LD `lastmod` 更新为 `2026-12-25`。
+  - 验证：`npm run check`（0 错误、2 条既有 CircleHelp hint）、`npm run build`（17 页）、`npm run verify`（16 静态路由、572 内部链接；含 6 条年度回顾 FAQ、Apple Photos 描述、FAQ 页开场答案、活动 CTA）。浏览器在 `http://127.0.0.1:4321` 点击核对中英年度回顾 FAQ 展开、3 个活动下载按钮、FAQ 页年度回顾答案与内链，以及首页仍指向普通 App Store 链接；1280px 与 390px 下 FAQ 展开无横向溢出。
+
 ## 2026-12-23
 
 - 按 zh-humanizer-literary 文案（`zh-copy-v2.md`）更新中文年度回顾页、中文首页 Recap 2026 正文内链，以及 FAQ 中 `annual-photo-recap` / `year-in-review-privacy` 两条中文答案。H1 现为单行「把这一年，做成你的 Recap 2026。」（`Recap 2026` 前有空格）。未改英文文案、价格、配额或功能。同步中文 JSON-LD / OG / `llms-full.txt`。标题字体子集补「来」「候」「能」。
