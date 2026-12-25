@@ -90,7 +90,7 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
     navLabel: 'Annual Rewind',
     title: 'Recap 2026: Photo Year in Review on iPhone — Annual Rewind',
     description:
-      'Recap 2026 turns 4 to 24 photos from your year into a full-screen slideshow, archive grid, and flash video on iPhone—100% on-device with no account or cloud upload.',
+      'Does Apple Photos do a 2026 year in review? It makes Memories, but no year-end recap. Recap 2026 lets you pick 4 to 24 photos and make a slideshow on iPhone.',
     keywords: [
       'Recap 2026',
       '2026 recap',
@@ -196,6 +196,11 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
     faqTitle: 'Questions',
     faqs: [
       {
+        question: 'Does Apple Photos do a year in review?',
+        answer:
+          'Not as a separate year-end recap. Apple Photos makes Memories, which are short movies built automatically around people, places, and events, and you can turn an album you pick yourself into a memory movie. If you want one recap of 2026 made from photos you choose, Recap 2026 lets you pick 4 to 24 photos by month and turns them into a full-screen slideshow, an archive grid, and a flash video, all on your iPhone.',
+      },
+      {
         question: 'When is Recap 2026 available?',
         answer:
           'The Recap 2026 card appears on the Home screen from December 1 to January 31 as long as your library has at least 4 dated photos from that year. After February 1, any year you generated stays saved in the Annual Rewind section on Home.',
@@ -233,7 +238,7 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
     navLabel: '年度回顾',
     title: 'Recap 2026 年度回顾：iPhone 年度照片回顾与快闪视频',
     description:
-      '用 Recap 2026 做年度回顾。按月份挑出 4 至 24 张照片，在 iPhone 上做成这一年的全屏幻灯片和快闪视频。不用注册账号，照片也不会上传。',
+      '系统「照片」会自动生成回忆，但没有单独的年度回顾。Recap 2026 让你按月份挑 4 至 24 张，在 iPhone 上做成幻灯片和快闪视频。',
     keywords: [
       'Recap 2026',
       'Recap 2026 年度回顾',
@@ -338,6 +343,11 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
     ],
     faqTitle: '常见问题',
     faqs: [
+      {
+        question: '苹果相册有年度回顾吗？',
+        answer:
+          '系统「照片」没有单独的年度回顾。它会自动生成「回忆」，把人物、地点或某段时间的照片做成短片。想自己挑出 2026 年想留下的照片，可以用 Recap 2026：按月份挑 4 至 24 张，做成全屏幻灯片、档案宫格和快闪视频，全程在 iPhone 上完成。',
+      },
       {
         question: 'Recap 2026 什么时候可以用？',
         answer:

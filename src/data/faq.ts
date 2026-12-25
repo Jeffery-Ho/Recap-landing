@@ -216,7 +216,7 @@ export const faqCatalog = [
     id: 'annual-photo-recap',
     en: {
       question: 'How do I make a 2026 photo year-in-review video on my iPhone?',
-      answer: 'Apple Photos builds automatic Memories, but you cannot easily pick a tight set of favorite shots for the whole year or export a clean flash video in social ratios. Recap 2026 appears on Home every December 1 to January 31: pick 4 to 24 photos month by month, watch your full-screen slideshow and archive grid, and export unlimited flash videos straight on your iPhone (free with a small watermark, or watermark-free in 3:4 and 16:9 with Pro).',
+      answer: 'Apple Photos has no separate year-end recap, but it does make Memories automatically. To make your own 2026 year in review, Recap 2026 appears on Home every December 1 to January 31: pick 4 to 24 photos month by month, watch your full-screen slideshow and archive grid, and export unlimited flash videos straight on your iPhone (free with a small watermark, or watermark-free in 3:4 and 16:9 with Pro).',
       links: [
         { phrase: 'Recap 2026', page: 'annual-rewind' },
         { phrase: 'flash videos', hash: 'browse-rewind' },
@@ -224,7 +224,7 @@ export const faqCatalog = [
     },
     zh: {
       question: '怎么在 iPhone 上把 2026 年的照片做成年度回顾快闪视频？',
-      answer: '系统「照片」里的回忆是自动挑的，不一定是你想留下的那几张。Recap 2026 年度回顾从每年 12 月 1 日到次年 1 月 31 日出现在主页。你按月份挑 4 至 24 张照片，做成全屏幻灯片和档案宫格，再在手机上导出快闪视频。免费导出带水印；Pro 可以去掉水印，并使用 3:4、16:9 比例和慢/快速度。',
+      answer: '系统「照片」没有单独的年度回顾，只有自动生成的「回忆」，而且是自动挑的，不一定是你想留下的那几张。想自己挑，可以用 Recap 2026 年度回顾：每年 12 月 1 日到次年 1 月 31 日，它会出现在主页。你按月份挑 4 至 24 张照片，做成全屏幻灯片和档案宫格，再在手机上导出快闪视频。免费导出带水印；Pro 可以去掉水印，并使用 3:4、16:9 比例和慢/快速度。',
       links: [
         { phrase: 'Recap 2026', page: 'annual-rewind' },
         { phrase: '快闪视频', hash: 'browse-rewind' },

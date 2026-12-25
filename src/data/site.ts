@@ -18,6 +18,19 @@ if (site.contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(site.contactEmail)) 
   throw new Error('PUBLIC_CONTACT_EMAIL must be a public email address.');
 }
 
+/** Recap 2026 in-app event. Ends 2027-01-16 23:30 UTC+8 (2027-01-16 15:30 UTC). */
+export const APP_STORE_EVENT_ID = '6846076375';
+export const APP_STORE_EVENT_ENDS_AT_MS = Date.parse('2027-01-16T15:30:00.000Z');
+
+/** App Store URL for Annual Rewind download CTAs while the Recap 2026 event is live. */
+export function annualRewindAppStoreUrl(now = Date.now()) {
+  if (!site.appStoreUrl) return '';
+  if (now >= APP_STORE_EVENT_ENDS_AT_MS) return site.appStoreUrl;
+  const url = new URL(site.appStoreUrl);
+  url.searchParams.set('eventid', APP_STORE_EVENT_ID);
+  return url.toString();
+}
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** True when the site is built under a sub-path, which must stay out of search results. */

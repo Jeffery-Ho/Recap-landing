@@ -3,7 +3,7 @@ import '../styles/global.css';
 import zhTitleFont from '../assets/fonts/noto-serif-sc-500.woff2';
 import BetaButton from '../components/BetaButton.astro';
 import { annualRewindCopy } from '../data/annual-rewind';
-import { aso, copy, isPreviewBuild, localPath, site, sitePath, withBase, type Locale } from '../data/site';
+import { annualRewindAppStoreUrl, aso, copy, isPreviewBuild, localPath, site, sitePath, withBase, type Locale } from '../data/site';
 import { HREFLANG, SITEMAP_LASTMOD, shareImage, structuredData } from '../data/seo';
 interface Props { locale: Locale; page?: string; title?: string; description?: string; keywords?: readonly string[]; noindex?: boolean; }
 const { locale, page = '', title, description, keywords, noindex = false } = Astro.props;
@@ -104,7 +104,7 @@ const navLinks = [
         </nav>
       </div>
       <div class="header-tools">
-        <div class="nav-beta"><BetaButton locale={locale} compact /></div>
+        <div class="nav-beta"><BetaButton locale={locale} compact href={isAnnualRewind ? annualRewindAppStoreUrl() : undefined} /></div>
         <div class="theme-toggle" role="group" aria-label={t.themeLabel}>
           <button class="theme-option" type="button" data-theme-option="dark" aria-label={t.themeDark} aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" /></svg>

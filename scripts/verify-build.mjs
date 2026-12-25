@@ -5,6 +5,14 @@ import { parse } from 'parse5';
 
 const root = 'dist';
 const origin = 'https://www.recapmoments.app';
+const APP_STORE_URL = 'https://apps.apple.com/app/id6806902034';
+const APP_STORE_EVENT_URL = 'https://apps.apple.com/app/id6806902034?eventid=6846076375';
+const APP_STORE_EVENT_ENDS_AT = Date.parse('2027-01-16T15:30:00.000Z');
+const expectedRewindStoreUrl = Date.now() < APP_STORE_EVENT_ENDS_AT ? APP_STORE_EVENT_URL : APP_STORE_URL;
+const EN_REWIND_TITLE = 'Recap 2026: Photo Year in Review on iPhone — Annual Rewind';
+const ZH_REWIND_TITLE = 'Recap 2026 年度回顾：iPhone 年度照片回顾与快闪视频';
+const EN_REWIND_DESCRIPTION = 'Does Apple Photos do a 2026 year in review? It makes Memories, but no year-end recap. Recap 2026 lets you pick 4 to 24 photos and make a slideshow on iPhone.';
+const ZH_REWIND_DESCRIPTION = '系统「照片」会自动生成回忆，但没有单独的年度回顾。Recap 2026 让你按月份挑 4 至 24 张，在 iPhone 上做成幻灯片和快闪视频。';
 const routes = ['/', '/zh/', '/annual-rewind/', '/zh/annual-rewind/', '/privacy/', '/zh/privacy/', '/terms/', '/zh/terms/', '/credits/', '/zh/credits/', '/changelog/', '/zh/changelog/', '/contact/', '/zh/contact/', '/faq/', '/zh/faq/'];
 const distFile = (urlPath) => join(root, String(urlPath).replace(/^\//, ''));
 const pathFor = (url) => distFile(`${url}index.html`);
@@ -109,8 +117,10 @@ const ctas = [...englishCtas, ...chineseCtas];
 assert.equal(new Set(ctas.map((node) => node.tagName === 'a' ? attr(node, 'href') : 'pending')).size, 1, 'All beta CTAs must have the same destination/state');
 const appStoreHref = ctas.find((node) => node.tagName === 'a') ? attr(ctas.find((node) => node.tagName === 'a'), 'href') : null;
 for (const node of ctas) {
-  if (node.tagName === 'a') assert.match(attr(node, 'href'), /^https:\/\/apps\.apple\.com\/.+$/);
-  else assert.equal(attr(node, 'role'), 'status', 'Pending downloads must not be dead buttons');
+  if (node.tagName === 'a') {
+    assert.match(attr(node, 'href'), /^https:\/\/apps\.apple\.com\/.+$/);
+    assert.equal(attr(node, 'href'), APP_STORE_URL, 'homepage download CTAs stay on the plain App Store listing');
+  } else assert.equal(attr(node, 'role'), 'status', 'Pending downloads must not be dead buttons');
 }
 assert(appStoreHref, 'Primary App Store download buttons must be live links');
 for (const route of ['/', '/zh/']) {
@@ -156,7 +166,7 @@ assert(!mentionsRetiredV2(notFound), '404 page must not use /v2/');
 const sitemapXml = readFileSync(distFile('sitemap.xml'), 'utf8');
 assert.match(sitemapXml, /<urlset /);
 assert.doesNotMatch(sitemapXml, /<sitemapindex/);
-assert.match(sitemapXml, /<lastmod>2026-12-23<\/lastmod>/);
+assert.match(sitemapXml, /<lastmod>2026-12-25<\/lastmod>/);
 assert.match(sitemapXml, /hreflang="en"/);
 assert.match(sitemapXml, /hreflang="zh-CN"/);
 assert.match(sitemapXml, /hreflang="x-default"/);
@@ -231,7 +241,21 @@ for (const rewindRoute of ['/annual-rewind/', '/zh/annual-rewind/']) {
   assert(rewindGraph.some((node) => node['@type'] === 'Article' && node.headline), `${rewindRoute}: Article`);
   assert(rewindGraph.some((node) => node['@type'] === 'HowTo' && node.step.length === 4), `${rewindRoute}: HowTo with 4 steps`);
   const rewindFaq = rewindGraph.find((node) => node['@type'] === 'FAQPage');
-  assert(rewindFaq && rewindFaq.mainEntity.length === 5, `${rewindRoute}: FAQPage with 5 items`);
+  assert(rewindFaq && rewindFaq.mainEntity.length === 6, `${rewindRoute}: FAQPage with 6 items`);
+  for (const question of rewindFaq.mainEntity) {
+    assert.ok(rewindHtml.includes(question.name), `${rewindRoute}: visible FAQ ${question.name}`);
+    assert.doesNotMatch(question.acceptedAnswer.text, /<\/?[a-z]/i, `${rewindRoute}: FAQ JSON-LD answers stay plain text`);
+    assert.ok(hasFaqAnswer(rewindHtml, question.acceptedAnswer.text), `${rewindRoute} answer: ${question.name}`);
+  }
+  const rewindCtas = documents.get(rewindRoute).filter((node) => attr(node, 'data-beta-cta') !== undefined);
+  assert.equal(rewindCtas.length, 3, `${rewindRoute}: header + page download CTAs`);
+  for (const cta of rewindCtas) {
+    assert.equal(attr(cta, 'href'), expectedRewindStoreUrl, `${rewindRoute}: Annual Rewind CTA uses the live App Store event URL`);
+  }
+  const rewindDescription = attr(documents.get(rewindRoute).find((node) => attr(node, 'name') === 'description'), 'content');
+  const rewindOgDescription = attr(documents.get(rewindRoute).find((node) => attr(node, 'property') === 'og:description'), 'content');
+  const rewindTwitterDescription = attr(documents.get(rewindRoute).find((node) => attr(node, 'name') === 'twitter:description'), 'content');
+  const rewindTitle = rewindHtml.match(/<title>([^<]*)<\/title>/)[1];
   const rewindImgs = documents.get(rewindRoute).filter((node) => node.tagName === 'img' && attr(node, 'src').startsWith('/_astro/'));
   assert(rewindImgs.length >= 4, `${rewindRoute}: editorial figures rendered via astro:assets`);
   for (const image of rewindImgs) {
@@ -248,15 +272,28 @@ for (const rewindRoute of ['/annual-rewind/', '/zh/annual-rewind/']) {
   assert.equal(rewindArticle.url, `${origin}${rewindRoute}`, `${rewindRoute}: Article url`);
   assert.match(rewindArticle.headline, /Recap 2026/, `${rewindRoute}: Article headline names Recap 2026`);
   assert.match(rewindArticle.keywords, /Recap 2026/, `${rewindRoute}: Article keywords include Recap 2026`);
-  assert.equal(rewindArticle.dateModified, '2026-12-23', `${rewindRoute}: Article dateModified matches sitemap`);
+  assert.equal(rewindArticle.dateModified, '2026-12-25', `${rewindRoute}: Article dateModified matches sitemap`);
   const rewindPage = rewindGraph.find((node) => node['@type'] === 'WebPage');
   assert.match(rewindPage.name, /Recap 2026/, `${rewindRoute}: WebPage name names Recap 2026`);
   const ogTitle = attr(documents.get(rewindRoute).find((node) => attr(node, 'property') === 'og:title'), 'content');
   assert.match(ogTitle, /Recap 2026/, `${rewindRoute}: og:title names Recap 2026`);
+  assert.equal(rewindOgDescription, rewindDescription, `${rewindRoute}: og:description matches meta description`);
+  assert.equal(rewindTwitterDescription, rewindDescription, `${rewindRoute}: twitter:description matches meta description`);
+  assert.equal(rewindArticle.description, rewindDescription, `${rewindRoute}: Article description matches meta description`);
+  assert.equal(rewindPage.description, rewindDescription, `${rewindRoute}: WebPage description matches meta description`);
+  if (rewindRoute === '/annual-rewind/') {
+    assert.equal(rewindTitle, EN_REWIND_TITLE, 'EN Annual Rewind title is unchanged');
+    assert.equal(rewindDescription, EN_REWIND_DESCRIPTION, 'EN Annual Rewind meta description answers Apple Photos year-in-review');
+    assert.equal(rewindFaq.mainEntity[0].name, 'Does Apple Photos do a year in review?');
+    assert.match(rewindFaq.mainEntity[0].acceptedAnswer.text, /Not as a separate year-end recap/);
+    assert.match(rewindFaq.mainEntity[0].acceptedAnswer.text, /Apple Photos/);
+  }
   if (rewindRoute === '/zh/annual-rewind/') {
+    assert.equal(rewindTitle, ZH_REWIND_TITLE, 'ZH Annual Rewind title is unchanged');
+    assert.equal(rewindDescription, ZH_REWIND_DESCRIPTION, 'ZH Annual Rewind meta description answers 苹果相册 year-in-review');
+    assert.equal(rewindFaq.mainEntity[0].name, '苹果相册有年度回顾吗？');
+    assert.match(rewindFaq.mainEntity[0].acceptedAnswer.text, /系统「照片」没有单独的年度回顾/);
     assert.equal(rewindArticle.headline, '把这一年，做成你的 Recap 2026。', 'zh Article headline matches visible H1');
-    assert.match(rewindArticle.description, /用 Recap 2026 做年度回顾/, 'zh Article description matches page description');
-    assert.match(rewindHtml, /og:description" content="用 Recap 2026 做年度回顾/);
   }
 }
 assert.match(readFileSync(pathFor('/zh/annual-rewind/'), 'utf8'), /Recap 2026 年度回顾/, 'zh Annual Rewind keeps Recap 2026 beside 年度回顾');
@@ -315,6 +352,8 @@ for (const [route, expected] of [['/', 6], ['/zh/', 6], ['/faq/', 14], ['/zh/faq
     }
   });
 }
+assert.match(faqHtml, /Apple Photos has no separate year-end recap, but it does make Memories automatically/, 'EN FAQ annual-photo-recap opens with the Apple Photos answer');
+assert.match(zhFaqHtml, /系统「照片」没有单独的年度回顾，只有自动生成的「回忆」/, 'zh FAQ annual-photo-recap opens with the Apple Photos answer');
 assert.match(zhFaqHtml, /不一定是你想留下的那几张/, 'zh FAQ annual-photo-recap uses the literary answer');
 assert.match(zhFaqHtml, /不少在线年度总结要你注册账号/, 'zh FAQ year-in-review-privacy uses the literary answer');
 const zhFaqPage = jsonLd(zhFaqHtml)['@graph'].find((node) => node['@type'] === 'FAQPage');
