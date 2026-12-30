@@ -66,13 +66,13 @@ export const faqCatalog = [
     id: 'storage-full',
     en: {
       question: 'My iPhone or iCloud storage is still full after deleting photos. Why?',
-      answer: 'First check whether the warning is about iPhone storage or iCloud storage. With iCloud Photos on, a photo deleted on one device is deleted on all of them, and it keeps using space in Recently Deleted for 30 days. Optimize iPhone Storage only keeps smaller copies on the phone; it doesn’t shrink iCloud. Check Settings > your name > iCloud > Storage, because backups and Messages can be the real culprit. Recap works with the library in Photos and has no cloud sync of its own, so it doesn’t add another copy to iCloud.',
-      links: [{ phrase: 'has no cloud sync of its own', hash: 'privacy' }] satisfies FaqLink[],
+      answer: 'First check whether the warning is about iPhone storage or iCloud storage. With iCloud Photos on, a photo deleted on one device is deleted on all of them, and it keeps using space in Recently Deleted for 30 days. Optimize iPhone Storage only keeps smaller copies on the phone; it doesn’t shrink iCloud. Check Settings > your name > iCloud > Storage, because backups and Messages can be the real culprit. Recap works with the library in Photos and does not upload or duplicate your photos or videos to iCloud or any server. Unfinished Weekly and Annual Rewind drafts can sync lightweight selection records through your own iCloud Drive when that is enabled for Recap.',
+      links: [{ phrase: 'does not upload or duplicate your photos or videos to iCloud or any server', hash: 'privacy' }] satisfies FaqLink[],
     },
     zh: {
       question: 'iPhone 或 iCloud 空间满了，删了照片为什么还是满？',
-      answer: '先分清是 iPhone 空间还是 iCloud 空间。开着“iCloud 照片”时，在任何一台设备上删除都会同步到所有设备，而且删除的照片在“最近删除”里留 30 天才释放空间；“优化 iPhone 储存空间”只是在手机上留小图，并不会缩小 iCloud。到“设置 > 你的姓名 > iCloud > 储存空间”看分类，备份和信息也可能占大头。Recap 直接使用“照片”里的相册，自己没有云同步，不会再往 iCloud 存一份。',
-      links: [{ phrase: '自己没有云同步，不会再往 iCloud 存一份', hash: 'privacy' }] satisfies FaqLink[],
+      answer: '先分清是 iPhone 空间还是 iCloud 空间。开着“iCloud 照片”时，在任何一台设备上删除都会同步到所有设备，而且删除的照片在“最近删除”里留 30 天才释放空间；“优化 iPhone 储存空间”只是在手机上留小图，并不会缩小 iCloud。到“设置 > 你的姓名 > iCloud > 储存空间”看分类，备份和信息也可能占大头。Recap 直接使用“照片”里的相册，不会把照片或视频上传或再存一份到 iCloud 或任何服务器。若你为 Recap 开启了 iCloud 云盘，未完成的每周回顾和年度回顾草稿可以通过你自己的 iCloud 云盘同步轻量的选片记录。',
+      links: [{ phrase: '不会把照片或视频上传或再存一份到 iCloud 或任何服务器', hash: 'privacy' }] satisfies FaqLink[],
     },
   },
   {

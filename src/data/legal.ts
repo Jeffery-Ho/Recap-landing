@@ -15,7 +15,7 @@ interface LegalDocument {
   sections: LegalSection[];
 }
 
-export const legalUpdated = '2026-10-27';
+export const legalUpdated = '2026-12-30';
 
 export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> = {
   en: {
@@ -35,7 +35,7 @@ export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> =
           id: 'photo-library', title: 'Photos, metadata, and local records',
           paragraphs: [
             'With your permission, Recap reads accessible photos and videos from Apple Photos, together with capture dates, media types, favorites, album membership, and location metadata already attached to those items. These support weekly recaps, city collections, themes, search, and photo viewing.',
-            'Indexes, classification results, thumbnails, preferences, your chosen profile name and avatar, and app records are stored on your device. Photo classification runs on-device. Granting photo access does not by itself send your library to us. Photo locations can reveal sensitive information about places you have visited; city collections use this metadata and may omit photos without it.',
+            'Indexes, classification results, thumbnails, preferences, your chosen profile name and avatar, and app records are stored on your device. Weekly Rewind and Annual Rewind drafts also sync through your own iCloud Drive when that is enabled for Recap. Photo classification runs on-device. Granting photo access does not by itself send your library to us. Photo locations can reveal sensitive information about places you have visited; city collections use this metadata and may omit photos without it.',
           ],
         },
         {
@@ -83,7 +83,9 @@ export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> =
         {
           id: 'third-parties', title: 'Sharing, system services, and international processing',
           paragraphs: [
-            'Local processing does not make every feature offline. Apple may process network requests for iCloud photo downloads, maps, place-name lookups, system model downloads, purchases, device backups, and TestFlight. Map or place-name requests may send relevant location information to Apple. Recap does not currently provide its own cross-device cloud sync.',
+            'Local processing does not make every feature offline. Apple may process network requests for iCloud photo downloads, maps, place-name lookups, system model downloads, purchases, device backups, TestFlight, and iCloud Drive Rewind draft sync. Map or place-name requests may send relevant location information to Apple.',
+            'When iCloud Drive is enabled for Recap and Photos access is granted, Recap automatically syncs unfinished Weekly Rewind and Annual Rewind drafts through Apple’s iCloud Drive while the app is active. Each week or year is stored as one JSON file at Documents/Rewind Drafts/<key>.json inside Recap’s iCloud Drive container. Only the lightweight draft record syncs: the week or year key, selected Apple Photos cloud identifiers (PHCloudIdentifier) in playback order, the resume position identifier (place), last-updated timestamp, and a deletion flag (isRemoved). Photo and video originals never sync through Recap; they remain in Apple Photos.',
+            'These draft files live in your own iCloud Drive, count toward your iCloud storage, and are not sent to CloudKit or any Recap server. We cannot access them. Without iCloud Drive or Photos access, drafts stay on that device only. You can disable iCloud Drive for Recap in iOS or iPadOS Settings. Deleting or clearing a draft in Recap writes a removal marker (isRemoved set to true, with an empty photo list) so other devices drop their local copy instead of restoring it.',
             'Sharing a photo or card, opening an external map, or sending feedback passes the selected content and information needed for that action to your chosen destination. Recipients apply their own use, retention, and sharing practices. Email and website delivery providers process information needed for those services.',
             'We may disclose information where legally required or reasonably necessary to address fraud, abuse, security incidents, or legal claims. Providers may process information outside your country or region. Where a transfer arranged by us requires safeguards under applicable law, we use the safeguards that law requires.',
           ],
@@ -92,7 +94,7 @@ export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> =
         {
           id: 'retention-security', title: 'Retention, deletion, and security',
           paragraphs: [
-            'Local indexes, caches, profile details, and settings remain on your device until removed or replaced during normal app operation or deleted with the app. Revoking photo access does not necessarily erase previously created local records. Deleting the app removes its local container according to Apple’s platform behavior; offloading may retain its data.',
+            'Local indexes, caches, profile details, and settings remain on your device until removed or replaced during normal app operation or deleted with the app. Revoking photo access does not necessarily erase previously created local records. Deleting the app removes its local container according to Apple’s platform behavior; offloading may retain its data. Uninstalling Recap from a device removes local app records, while synced Rewind Drafts files remain in your own iCloud Drive until you delete them in iOS or iPadOS Settings (Apple Account → iCloud → Storage / iCloud Drive). Recap operates no server that receives these drafts, and we cannot access or remotely erase them.',
             'Removing Recap does not delete Apple Photos originals, iCloud copies, backups, shared copies, or email. Manage those through Apple or the relevant recipient. Changes or deletions you explicitly make in Apple Photos through Recap may sync through your own iCloud Photos settings.',
             'We keep support messages, attachments, and related technical records only as long as reasonably needed for support, security, legal obligations, or legal claims, and then delete or de-identify them. Providers may have separate retention periods. You can request deletion of information you sent us using the contact details below.',
             'We use reasonable safeguards appropriate to the information handled and rely on Apple’s platform protections for local app data. No storage or transmission method is completely secure. Protect your device, accounts, and backups.',
@@ -107,7 +109,8 @@ export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> =
           items: [
             'Change photo or camera access in system Settings and decide which optional features to use.',
             'Review shared content, support messages, and attachments before sending.',
-            'Contact us about information we hold. We cannot remotely view or erase a photo library stored only on your device.',
+            'Contact us about information we hold. We cannot remotely view or erase on-device data, including a photo library stored only on your device, or Rewind drafts in your iCloud Drive.',
+            'Turn off Recap in iCloud Drive settings, delete Rewind drafts in the app, or remove synced Rewind Drafts files from your iCloud storage in iOS or iPadOS Settings (Apple Account → iCloud → Storage / iCloud Drive).',
             'Use Apple’s or another provider’s privacy controls for information it holds independently. We may request only information reasonably needed to identify and handle your request.',
           ],
         },
@@ -240,7 +243,7 @@ export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> =
           id: 'photo-library', title: '照片、元数据与本地记录',
           paragraphs: [
             '获得你的授权后，Recap 会读取 Apple 照片中允许访问的照片、视频，以及拍摄日期、媒体类型、收藏状态、相册归属和照片已有的地点信息，用于周回顾、城市回忆、主题整理、检索和照片浏览。',
-            '照片索引、分类结果、缩略图、偏好设置、你选择的名字和头像等本地资料，以及 App 运行记录保存在设备上。照片分类使用设备端处理。授予照片权限本身不会将照片库发送给我们。照片地点可能反映你曾到访的位置，具有敏感性；城市回顾使用这些元数据，缺少地点信息的照片可能不会出现在相应城市中。',
+            '照片索引、分类结果、缩略图、偏好设置、你选择的名字和头像等本地资料，以及 App 运行记录保存在设备上。若你为 Recap 开启了 iCloud 云盘，每周回顾和年度回顾的草稿也会通过你自己的 iCloud 云盘同步。照片分类使用设备端处理。授予照片权限本身不会将照片库发送给我们。照片地点可能反映你曾到访的位置，具有敏感性；城市回顾使用这些元数据，缺少地点信息的照片可能不会出现在相应城市中。',
           ],
         },
         {
@@ -288,7 +291,9 @@ export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> =
         {
           id: 'third-parties', title: '分享、系统服务与跨境处理',
           paragraphs: [
-            '本地处理不代表所有功能都离线。iCloud 原片下载、地图、地名查询、系统模型下载、购买、设备备份及 TestFlight 可能由 Apple 通过网络提供；地图或地名查询可能向 Apple 发送相关地点信息。当前 Recap 不提供自建的跨设备云同步。',
+            '本地处理不代表所有功能都离线。iCloud 原片下载、地图、地名查询、系统模型下载、购买、设备备份、TestFlight，以及通过 iCloud 云盘同步回顾草稿，可能由 Apple 通过网络提供；地图或地名查询可能向 Apple 发送相关地点信息。',
+            '若你为 Recap 开启了 iCloud 云盘并已授予照片权限，Recap 在 App 处于活动状态时会自动通过 Apple 的 iCloud 云盘同步未完成的每周回顾和年度回顾草稿。每一周或每一年对应一个 JSON 文件，保存在 Recap iCloud 云盘容器内的 Documents/Rewind Drafts/<key>.json。同步的只有轻量草稿记录：周或年的键、按播放顺序排列的所选照片 Apple Photos 云标识符（PHCloudIdentifier）、续播位置标识符（place）、最近更新时间，以及删除标记（isRemoved）。照片和视频原片不会通过 Recap 同步，仍留在 Apple 照片中。',
+            '这些草稿文件存放在你自己的 iCloud 云盘中，计入你的 iCloud 储存空间，不会发送到 CloudKit 或任何 Recap 服务器。我们无法访问这些文件。若未开启 iCloud 云盘或未授予照片权限，草稿仅保存在该设备上。你可以在 iOS 或 iPadOS 设置中关闭 Recap 的 iCloud 云盘。在 Recap 内删除或清空草稿时，会写入删除标记（isRemoved 为 true，照片列表为空），以便其他设备丢弃本地副本，而不是再把它恢复回来。',
             '主动分享照片或卡片、打开外部地图，或发送反馈时，选定内容及完成操作所需的信息会交给你选择的目标。接收方按自身规则使用、保留或继续分享这些信息。邮件和网站分发服务商会处理提供相应服务所必需的信息。',
             '依法需要，或为合理处理欺诈、滥用、安全事件及法律争议时，我们可能披露相关信息。服务商可能在你所在国家或地区以外处理信息。对于由我们安排、且依法需要传输保障的数据传输，我们会采用适用法律要求的保护措施。',
           ],
@@ -297,7 +302,7 @@ export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> =
         {
           id: 'retention-security', title: '保留、删除与安全',
           paragraphs: [
-            '本地索引、缓存、个人资料和设置保留在设备上，直至被 App 正常运行移除或替换，或随 App 一并删除。撤回照片权限不一定自动清除此前的本地记录。删除 App 会按 Apple 平台机制移除本地应用容器；系统的“卸载 App”功能可能保留应用数据。',
+            '本地索引、缓存、个人资料和设置保留在设备上，直至被 App 正常运行移除或替换，或随 App 一并删除。撤回照片权限不一定自动清除此前的本地记录。删除 App 会按 Apple 平台机制移除本地应用容器；系统的“卸载 App”功能可能保留应用数据。从一台设备上卸载 Recap 会移除本地 App 记录，已同步到 iCloud 云盘的 Rewind Drafts 文件仍保留在你的 iCloud 账户中，直到你在 iOS 或 iPadOS 设置中自行删除（Apple 账户 → iCloud → 储存空间 / iCloud 云盘）。Recap 没有接收这些草稿的服务器，我们也无法访问或远程擦除它们。',
             '移除 Recap 不会删除 Apple 照片原片、iCloud 副本、设备备份、已分享副本或邮件，请通过 Apple 或相应接收方管理。你在 Recap 中明确对 Apple 照片执行的修改或删除，可能随自己的 iCloud 照片设置同步。',
             '支持邮件、附件及相关技术记录，仅在处理请求、维护安全、履行法律义务或处理争议合理必要的期限内保留，之后删除或去标识化。服务商可能有独立保留期限。你可以通过下方联系方式申请删除已发送给我们的信息。',
             '我们依据所处理信息的性质采取合理保护措施，本地 App 数据依赖 Apple 平台安全机制保护。任何存储或传输都无法保证绝对安全，请妥善保护设备、账户与备份。',
@@ -312,7 +317,8 @@ export const legal: Record<Locale, Record<'privacy' | 'terms', LegalDocument>> =
           items: [
             '在系统设置中更改照片和相机权限，选择是否使用可选功能。',
             '发送前检查分享内容、支持邮件正文与附件。',
-            '就我们实际持有的信息联系我们；我们无法远程查看或删除仅在你设备上的照片库。',
+            '就我们实际持有的信息联系我们；我们无法远程查看或删除仅在你设备上的数据（包括仅保存在设备上的照片库），也无法查看或删除你 iCloud 云盘中的回顾草稿。',
+            '可在 iCloud 云盘设置中关闭 Recap，在 App 内删除回顾草稿，或在 iOS 或 iPadOS 设置中从 iCloud 储存空间移除已同步的 Rewind Drafts 文件（Apple 账户 → iCloud → 储存空间 / iCloud 云盘）。',
             '通过 Apple 或其他服务商的隐私控制管理其独立持有的信息。处理请求时，我们可能需要合理必要的信息来核实并查找记录。',
           ],
         },
