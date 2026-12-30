@@ -8,9 +8,10 @@ const t = copy[locale];
 const content = legal[locale][kind];
 const contactTitle = locale === 'en' ? 'Contact us' : '联系我们';
 const contentsTitle = locale === 'en' ? 'On this page' : '本页内容';
-const updatedDate = new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : 'zh-CN', {
-  dateStyle: 'long', timeZone: 'UTC',
-}).format(new Date(`${legalUpdated}T00:00:00Z`));
+const updatedAt = new Date(`${legalUpdated}T00:00:00Z`);
+const updatedDate = locale === 'en'
+  ? new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(updatedAt)
+  : `${updatedAt.getUTCFullYear()} 年 ${updatedAt.getUTCMonth() + 1} 月 ${updatedAt.getUTCDate()} 日`;
 ---
 <Base locale={locale} page={kind} title={`${content.title} — Recap`} description={content.description} noindex={!site.legalApproved}>
   <article class="container legal-page legal-document">

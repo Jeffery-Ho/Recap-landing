@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30
+
+- 按 Recap 1.0.3 iCloud 云盘回顾草稿同步（commit `8bf2bef`）校正官网隐私与产品口径（`src/data/legal.ts`、`src/data/faq.ts`、`src/data/site.ts`、`src/data/seo.ts`、`public/llms.txt`、`astro.config.mjs`、`scripts/verify-build.mjs`）：
+  - **隐私政策**（`/privacy/`、`/zh/privacy/`）：第 2 节注明开启 iCloud 云盘时回顾草稿也会同步；第 8 节删除「不提供自建跨设备云同步」，改为说明 Apple iCloud Drive（非 CloudKit、非 Recap 服务器）同步每周/年度回顾轻量草稿（`Documents/Rewind Drafts/<key>.json`、`PHCloudIdentifier`、`place`、`isRemoved`），原片不离开 Apple 照片；第 9 节说明卸载 App 后 iCloud 中的草稿仍保留直至用户自行删除；第 10 节补充关闭 iCloud 云盘、App 内删除草稿与从 iCloud 储存空间移除文件的方式。最后更新日期改为 2026-12-30。
+  - **FAQ**：收窄「自己没有云同步」表述，改为 Recap 不会把照片/视频上传或再存一份到 iCloud 或任何服务器，并简要说明未完成回顾草稿可通过用户自己的 iCloud 云盘同步轻量选片记录；FAQPage JSON-LD 随 `faq.ts` 同步。
+  - **首页**：将「nothing leaves your device / everything stays on your phone」及中文「任何东西传出去 / 一切都在手机本地」收窄为照片和视频不会上传到任何 Recap 服务器。
+  - sitemap / JSON-LD `lastmod` 更新为 `2026-12-30`。
+  - 验证：`npm run check`（0 错误、2 条既有 CircleHelp hint）、`npm run build`（17 页）、`npm run verify`（16 静态路由、572 内部链接；含隐私政策日期、iCloud Drive 草稿路径、FAQ 收窄口径与首页不再使用 “nothing leaves your device”）。浏览器在 `http://127.0.0.1:4321` 核对中英隐私政策第 2/8/9/10 节、FAQ 储存问题与首页隐私区文案。
+
 ## 2026-12-25
 
 - 年度回顾专题页 SEO 与转化优化（A1–A4，`src/data/annual-rewind.ts`、`src/data/faq.ts`、`src/data/site.ts`、`src/data/seo.ts`、`src/components/BetaButton.astro`、`src/components/AnnualRewindPage.astro`、`src/layouts/Base.astro`、`astro.config.mjs`、`scripts/verify-build.mjs`）：

@@ -12,8 +12,8 @@ Full documentation for LLMs: https://www.recapmoments.app/llms-full.txt.
 - Category: Photo Organizer & Memory Recap App (iOS / iPadOS)
 - Supported devices: iPhone, iPad, and iPhone Duo (folded, tent, unfolded split-view, and landscape Drift postures)
 - System requirement: iOS 18.6 or later (Recap Assistant requires an Apple Intelligence-compatible device on iOS 26+ with Apple Intelligence enabled; not yet available on devices sold in mainland China)
-- Privacy model: 100% on-device processing; no user account; no cloud photo album; supports Selected Photos permission
-- Network usage: Only Apple system services (iCloud photo downloads, maps, and place names)
+- Privacy model: on-device processing; no user account; no Recap photo server; photos and videos are never uploaded to Recap; unfinished Rewind drafts can sync lightweight selection records via the user's own iCloud Drive when enabled
+- Network usage: Apple system services (iCloud photo downloads, maps, place names, and iCloud Drive Rewind draft sync when enabled)
 - Distribution: Available on the App Store (https://apps.apple.com/app/id6806902034)
 - Pricing: Free tier ($0 / ¥0); Recap Pro Yearly ($9.99/year or ¥68/year); Recap Absolute Lifetime ($19.99 or ¥128 one-time). Monthly is not offered on this site.
 
