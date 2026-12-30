@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-30
+
+- 仅更新中文年度回顾页 `/zh/annual-rewind/` 的 SEO `meta description`（`src/data/annual-rewind.ts`、`scripts/verify-build.mjs`）：改为强调免费可在 iPhone 上选片并做成带水印的年度幻灯片/快闪视频，开通 Recap Pro 可导出无水印视频。`og:description`、`twitter:description` 以及 WebPage / Article JSON-LD `description` 与 meta description 同源，随同一字段同步；`<title>`、正文、FAQ 与英文页均未改动。
+- 验证：`npm run check`（0 错误、2 条既有 CircleHelp hint）、`npm run build`（17 页）、`npm run verify`（16 静态路由、572 内部链接）。从 `dist/zh/annual-rewind/index.html` 确认 `meta description`、`og:description`、`twitter:description` 以及 WebPage / Article JSON-LD `description` 均为新文案，`<title>` 未改。
+
 ## 2026-12-25
 
 - 年度回顾专题页 SEO 与转化优化（A1–A4，`src/data/annual-rewind.ts`、`src/data/faq.ts`、`src/data/site.ts`、`src/data/seo.ts`、`src/components/BetaButton.astro`、`src/components/AnnualRewindPage.astro`、`src/layouts/Base.astro`、`astro.config.mjs`、`scripts/verify-build.mjs`）：
