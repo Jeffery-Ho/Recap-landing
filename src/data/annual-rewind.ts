@@ -238,7 +238,7 @@ export const annualRewindCopy: Record<Locale, AnnualRewindCopy> = {
     navLabel: '年度回顾',
     title: 'Recap 2026 年度回顾：iPhone 年度照片回顾与快闪视频',
     description:
-      '系统「照片」会自动生成回忆，但没有单独的年度回顾。Recap 2026 让你按月份挑 4 至 24 张，在 iPhone 上做成幻灯片和快闪视频。',
+      '免费就能在 iPhone 上挑选一年中的照片，用 Recap 做成年度幻灯片和带水印的快闪视频。开通 Recap Pro 可以导出无水印视频。',
     keywords: [
       'Recap 2026',
       'Recap 2026 年度回顾',

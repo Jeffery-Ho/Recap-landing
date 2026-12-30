@@ -12,7 +12,7 @@ const expectedRewindStoreUrl = Date.now() < APP_STORE_EVENT_ENDS_AT ? APP_STORE_
 const EN_REWIND_TITLE = 'Recap 2026: Photo Year in Review on iPhone — Annual Rewind';
 const ZH_REWIND_TITLE = 'Recap 2026 年度回顾：iPhone 年度照片回顾与快闪视频';
 const EN_REWIND_DESCRIPTION = 'Does Apple Photos do a 2026 year in review? It makes Memories, but no year-end recap. Recap 2026 lets you pick 4 to 24 photos and make a slideshow on iPhone.';
-const ZH_REWIND_DESCRIPTION = '系统「照片」会自动生成回忆，但没有单独的年度回顾。Recap 2026 让你按月份挑 4 至 24 张，在 iPhone 上做成幻灯片和快闪视频。';
+const ZH_REWIND_DESCRIPTION = '免费就能在 iPhone 上挑选一年中的照片，用 Recap 做成年度幻灯片和带水印的快闪视频。开通 Recap Pro 可以导出无水印视频。';
 const routes = ['/', '/zh/', '/annual-rewind/', '/zh/annual-rewind/', '/privacy/', '/zh/privacy/', '/terms/', '/zh/terms/', '/credits/', '/zh/credits/', '/changelog/', '/zh/changelog/', '/contact/', '/zh/contact/', '/faq/', '/zh/faq/'];
 const distFile = (urlPath) => join(root, String(urlPath).replace(/^\//, ''));
 const pathFor = (url) => distFile(`${url}index.html`);
@@ -290,7 +290,7 @@ for (const rewindRoute of ['/annual-rewind/', '/zh/annual-rewind/']) {
   }
   if (rewindRoute === '/zh/annual-rewind/') {
     assert.equal(rewindTitle, ZH_REWIND_TITLE, 'ZH Annual Rewind title is unchanged');
-    assert.equal(rewindDescription, ZH_REWIND_DESCRIPTION, 'ZH Annual Rewind meta description answers 苹果相册 year-in-review');
+    assert.equal(rewindDescription, ZH_REWIND_DESCRIPTION, 'ZH Annual Rewind meta description matches the free-to-Pro export copy');
     assert.equal(rewindFaq.mainEntity[0].name, '苹果相册有年度回顾吗？');
     assert.match(rewindFaq.mainEntity[0].acceptedAnswer.text, /系统「照片」没有单独的年度回顾/);
     assert.equal(rewindArticle.headline, '把这一年，做成你的 Recap 2026。', 'zh Article headline matches visible H1');
