@@ -216,8 +216,9 @@ export const faqCatalog = [
     id: 'annual-photo-recap',
     en: {
       question: 'How do I make a 2026 photo year-in-review video on my iPhone?',
-      answer: 'Apple Photos has no separate year-end recap, but it does make Memories automatically. To make your own 2026 year in review, Recap 2026 appears on Home every December 1 to January 31: pick 4 to 24 photos month by month, watch your full-screen slideshow and archive grid, and export unlimited flash videos straight on your iPhone (free with a small watermark, or watermark-free in 3:4 and 16:9 with Pro).',
+      answer: 'Apple Photos has no separate year-end recap, but it does make Memories automatically. For a longer walkthrough, see the Apple Photos year in review guide. To make your own 2026 year in review, Recap 2026 appears on Home every December 1 to January 31: pick 4 to 24 photos month by month, watch your full-screen slideshow and archive grid, and export unlimited flash videos straight on your iPhone (free with a small watermark, or watermark-free in 3:4 and 16:9 with Pro).',
       links: [
+        { phrase: 'Apple Photos year in review guide', page: 'apple-photos-year-in-review' },
         { phrase: 'Recap 2026', page: 'annual-rewind' },
         { phrase: 'flash videos', hash: 'browse-rewind' },
       ] satisfies FaqLink[],

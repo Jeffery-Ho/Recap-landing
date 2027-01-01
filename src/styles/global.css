@@ -498,6 +498,7 @@ a.release-row:hover { background: var(--surface); }
 .journal-section--first { margin-top: 0; }
 .journal-section h2 { margin-bottom: 14px; color: var(--ink); font-size: clamp(24px, 2.6vw, 30px); line-height: 1.24; letter-spacing: -.02em; }
 .journal-section > p + p { margin-top: 14px; }
+.journal-section a:not(.button) { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
 
 .journal-figure { width: min(50rem, calc(100vw - 48px)); margin: 32px 0 36px calc(50% - min(25rem, 50vw - 24px)); }
 .journal-phone-stage { display: flex; justify-content: center; padding: clamp(24px, 3.5vw, 40px) 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
@@ -522,6 +523,7 @@ a.release-row:hover { background: var(--surface); }
 .rewind-step-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px; background: var(--accent-subtle); color: var(--accent-text); font-size: 14px; font-weight: 600; }
 .rewind-steps h3 { font-family: var(--font-sans); font-size: 16.5px; font-weight: 600; line-height: 1.35; margin: 0 0 6px; color: var(--ink); }
 .rewind-steps p { margin: 0; font-size: 14.5px; line-height: 1.68; }
+.journal-section > .rewind-steps + p { margin-top: 22px; }
 
 .journal-table-wrap { width: min(50rem, calc(100vw - 48px)); margin: 28px 0 0 calc(50% - min(25rem, 50vw - 24px)); overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 18px; background: var(--raised); }
 .journal-table { width: 100%; min-width: 520px; border-collapse: collapse; text-align: left; font-size: 14.5px; font-variant-numeric: tabular-nums; }

@@ -1,5 +1,6 @@
 // /llms-full.txt for LLM crawlers (llmstxt.org): both languages in full, built from the same copy and release data as the
 // pages. The short /llms.txt is hand-written in public/.
+import { applePhotosYearInReviewCopy } from './apple-photos-year-in-review';
 import { annualRewindCopy } from './annual-rewind';
 import { changeGroups, releases } from './releases';
 import { faqItems } from './faq';
@@ -98,6 +99,27 @@ function section(locale: Locale) {
     `### ${zh ? 'Recap 2026 年度回顾（Annual Rewind）' : 'Recap 2026 — Annual Rewind (Photo Year in Review)'}`,
     '',
     ...annualRewind(locale),
+    ...(zh ? [] : [
+      '### Apple Photos year in review (English guide)',
+      '',
+      `${url('en', 'apple-photos-year-in-review')}`,
+      '',
+      `${applePhotosYearInReviewCopy.heading} ${applePhotosYearInReviewCopy.lead}`,
+      '',
+      applePhotosYearInReviewCopy.quote,
+      '',
+      applePhotosYearInReviewCopy.answerBody,
+      '',
+      ...applePhotosYearInReviewCopy.nativeItems.map((item) => `- ${item.title}: ${item.body}`),
+      '',
+      ...applePhotosYearInReviewCopy.compareRows.map((row) => `- ${row.label}: ${applePhotosYearInReviewCopy.compareHeaders.photos} (${row.photos}) | ${applePhotosYearInReviewCopy.compareHeaders.recap} (${row.recap})`),
+      '',
+      ...applePhotosYearInReviewCopy.steps.map((step, i) => `${i + 1}. ${step.title}: ${step.body}`),
+      '',
+      applePhotosYearInReviewCopy.plansNote,
+      '',
+      ...applePhotosYearInReviewCopy.faqs.flatMap((q) => [`**${q.question}**`, q.answer, '']),
+    ]),
     `### ${zh ? '设备适配（iPhone、iPad 与 iPhone Duo）' : 'Devices (iPhone, iPad & iPhone Duo)'}`,
     '',
     ...duoPostures(locale),

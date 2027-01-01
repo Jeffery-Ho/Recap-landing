@@ -2,9 +2,10 @@
 import '../styles/global.css';
 import zhTitleFont from '../assets/fonts/noto-serif-sc-500.woff2';
 import BetaButton from '../components/BetaButton.astro';
+import { applePhotosYearInReviewCopy, APPLE_PHOTOS_YEAR_IN_REVIEW_PAGE } from '../data/apple-photos-year-in-review';
 import { annualRewindCopy } from '../data/annual-rewind';
 import { annualRewindAppStoreUrl, aso, copy, isPreviewBuild, localPath, site, sitePath, withBase, type Locale } from '../data/site';
-import { HREFLANG, SITEMAP_LASTMOD, shareImage, structuredData } from '../data/seo';
+import { ENGLISH_ONLY_PAGES, HREFLANG, SITEMAP_LASTMOD, shareImage, structuredData } from '../data/seo';
 interface Props { locale: Locale; page?: string; title?: string; description?: string; keywords?: readonly string[]; noindex?: boolean; }
 const { locale, page = '', title, description, keywords, noindex = false } = Astro.props;
 const t = copy[locale];
@@ -15,14 +16,23 @@ const pageTitle = title ?? t.title;
 const pageDescription = description ?? t.description;
 const isHome = page === '';
 const isAnnualRewind = page === 'annual-rewind';
+const isGuide = page === APPLE_PHOTOS_YEAR_IN_REVIEW_PAGE;
+const isArticle = isAnnualRewind || isGuide;
+const englishOnly = (ENGLISH_ONLY_PAGES as readonly string[]).includes(page);
+const zhSwitchHref = englishOnly ? localPath('zh') : localPath('zh', page);
 const useHomepagePreview = isHome && locale === 'en';
 const ogImage = useHomepagePreview ? new URL('/og-home-preview.jpg', site.origin).href : shareImage(locale, page);
 const ogImageAlt = useHomepagePreview
   ? 'Recap homepage with the App Store download button, floating photos, and the full iPhone Duo gallery preview'
-  : isAnnualRewind
+  : isArticle
     ? pageTitle
     : t.ogImageAlt;
 const jsonLd = !(noindex || isPreviewBuild) ? structuredData(locale, page, pageTitle, pageDescription, canonical) : null;
+const articlePublished = isAnnualRewind
+  ? annualRewindCopy[locale].meta.publishedDate
+  : isGuide
+    ? applePhotosYearInReviewCopy.meta.publishedDate
+    : null;
 const appStoreId = site.appStoreUrl.match(/\/id(\d+)/)?.[1];
 const navLinks = [
   { href: `${home}#features`, label: t.nav.features },
@@ -63,7 +73,7 @@ const navLinks = [
     {(noindex || isPreviewBuild) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={HREFLANG.en} href={new URL(sitePath('en', page), site.origin).href} />
-    <link rel="alternate" hreflang={HREFLANG.zh} href={new URL(sitePath('zh', page), site.origin).href} />
+    {!englishOnly && <link rel="alternate" hreflang={HREFLANG.zh} href={new URL(sitePath('zh', page), site.origin).href} />}
     <link rel="alternate" hreflang={HREFLANG.xDefault} href={new URL(sitePath('en', page), site.origin).href} />
     <link rel="alternate" type="text/plain" href={new URL('/llms.txt', site.origin).href} title="LLM Summary" />
     <link rel="alternate" type="text/plain" href={new URL('/llms-full.txt', site.origin).href} title="Full LLM Documentation" />
@@ -71,13 +81,13 @@ const navLinks = [
     <link rel="icon" type="image/png" href={withBase('/app-icon.png')} />
     <link rel="apple-touch-icon" href={withBase('/app-icon.png')} />
     {appStoreId && !isPreviewBuild && <meta name="apple-itunes-app" content={`app-id=${appStoreId}`} />}
-    <meta property="og:type" content={isAnnualRewind ? 'article' : 'website'} />
+    <meta property="og:type" content={isArticle ? 'article' : 'website'} />
     <meta property="og:site_name" content="Recap" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'zh_CN'} />
-    <meta property="og:locale:alternate" content={locale === 'en' ? 'zh_CN' : 'en_US'} />
+    {!englishOnly && <meta property="og:locale:alternate" content={locale === 'en' ? 'zh_CN' : 'en_US'} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content={useHomepagePreview ? "1200" : "630"} />
@@ -87,8 +97,8 @@ const navLinks = [
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
-    {isAnnualRewind && <meta property="article:published_time" content={annualRewindCopy[locale].meta.publishedDate} />}
-    {isAnnualRewind && <meta property="article:modified_time" content={SITEMAP_LASTMOD} />}
+    {articlePublished && <meta property="article:published_time" content={articlePublished} />}
+    {isArticle && <meta property="article:modified_time" content={SITEMAP_LASTMOD} />}
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body class:list={[{ 'locale-zh': locale === 'zh' }]}>
@@ -104,7 +114,7 @@ const navLinks = [
         </nav>
       </div>
       <div class="header-tools">
-        <div class="nav-beta"><BetaButton locale={locale} compact href={isAnnualRewind ? annualRewindAppStoreUrl() : undefined} /></div>
+        <div class="nav-beta"><BetaButton locale={locale} compact href={isArticle ? annualRewindAppStoreUrl() : undefined} /></div>
         <div class="theme-toggle" role="group" aria-label={t.themeLabel}>
           <button class="theme-option" type="button" data-theme-option="dark" aria-label={t.themeDark} aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z" /></svg>
@@ -166,7 +176,7 @@ const navLinks = [
             </summary>
             <div class="language-menu">
               <a href={localPath('en', page)} lang={HREFLANG.en} hreflang={HREFLANG.en} aria-current={locale === 'en' ? 'true' : undefined} data-language-switch={locale === 'en' ? undefined : true}>English</a>
-              <a href={localPath('zh', page)} lang={HREFLANG.zh} hreflang={HREFLANG.zh} aria-current={locale === 'zh' ? 'true' : undefined} data-language-switch={locale === 'zh' ? undefined : true}>简体中文</a>
+              <a href={zhSwitchHref} lang={HREFLANG.zh} hreflang={HREFLANG.zh} aria-current={locale === 'zh' ? 'true' : undefined} data-language-switch={locale === 'zh' ? undefined : true}>简体中文</a>
             </div>
           </details>
         </div>
