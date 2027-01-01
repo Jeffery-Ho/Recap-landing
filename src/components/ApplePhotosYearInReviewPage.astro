@@ -1,0 +1,150 @@
+---
+import { Plus } from '@lucide/astro';
+import Base from '../layouts/Base.astro';
+import BetaButton from './BetaButton.astro';
+import { applePhotosYearInReviewCopy, APPLE_PHOTOS_YEAR_IN_REVIEW_PAGE } from '../data/apple-photos-year-in-review';
+import { annualRewindAppStoreUrl, aso, localPath, withBase } from '../data/site';
+
+const page = applePhotosYearInReviewCopy;
+const home = localPath('en');
+const rewindHref = localPath('en', 'annual-rewind');
+const faqHref = localPath('en', 'faq');
+const storeHref = annualRewindAppStoreUrl();
+
+const relatedHref = (item: (typeof page.relatedLinks)[number]) =>
+  `${localPath('en', item.hrefPage)}${'hash' in item && item.hash ? `#${item.hash}` : ''}`;
+---
+<Base
+  locale="en"
+  page={APPLE_PHOTOS_YEAR_IN_REVIEW_PAGE}
+  title={page.title}
+  description={page.description}
+  keywords={page.keywords}
+>
+  <article class="journal rewind-page">
+    <header class="journal-header">
+      <nav class="journal-crumb" aria-label={page.eyebrow}>
+        <a href={home}>{page.crumbHome}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{page.crumbCurrent}</span>
+      </nav>
+      <h1 class="journal-title journal-title-inline">
+        <span>{page.headingLead}</span>
+        <span class="journal-title-muted">{page.headingTail}</span>
+      </h1>
+      <p class="journal-dek">{page.lead}</p>
+      <div class="journal-header-cta">
+        <BetaButton locale="en" variant="dark" href={storeHref} />
+      </div>
+      <div class="journal-byline">
+        <span>{page.meta.kicker}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={page.meta.publishedDate}>{page.meta.publishedLabel}</time>
+      </div>
+    </header>
+
+    <div class="journal-body">
+      <section id="answer" class="journal-section journal-section--first">
+        <h2>{page.answerTitle}</h2>
+        <blockquote class="journal-quote">
+          <p>{page.quote}</p>
+        </blockquote>
+        <p>{page.answerBody}</p>
+        <p>
+          If you want to choose the photos yourself and turn 2026 into a full-screen slideshow, archive grid, and exportable flash video, that is <a href={rewindHref}>Recap 2026 (Annual Rewind)</a>. It runs entirely on your iPhone or iPad, with no Recap account and no upload to Recap servers.
+        </p>
+      </section>
+
+      <section id="native" class="journal-section">
+        <h2>{page.nativeTitle}</h2>
+        <p>{page.nativeLead}</p>
+        <div class="journal-points">
+          {page.nativeItems.map((item) => (
+            <div class="journal-point">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="compare" class="journal-section">
+        <h2>{page.compareTitle}</h2>
+        <div class="journal-table-wrap">
+          <table class="journal-table">
+            <thead>
+              <tr>
+                <th scope="col">{page.compareHeaders.feature}</th>
+                <th scope="col">{page.compareHeaders.photos}</th>
+                <th scope="col">{page.compareHeaders.recap}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {page.compareRows.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.photos}</td>
+                  <td>{row.recap}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="how-to" class="journal-section">
+        <h2>{page.howToTitle}</h2>
+        <p>
+          Recap 2026 is the yearly version of Rewind: pick 4 to 24 photos from the year, then generate a recap you can replay or export. The <a href={rewindHref}>Recap 2026 Annual Rewind</a> page has the product walkthrough; the steps below are the short version.
+        </p>
+        <ol class="rewind-steps">
+          {page.steps.map((step, index) => (
+            <li>
+              <span class="rewind-step-num" aria-hidden="true">{index + 1}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p>{page.plansNote}</p>
+        <p>
+          More detail, including Free vs Recap Pro and saved years, is on the <a href={rewindHref}>Annual Rewind page</a>. Common Recap questions live in the <a href={faqHref}>FAQ</a>.
+        </p>
+      </section>
+
+      <section id="apple-photos-faq" class="journal-section journal-faq">
+        <h2>{page.faqTitle}</h2>
+        <div class="faq-list">
+          {page.faqs.map((item) => (
+            <details>
+              <summary>
+                <span>{item.question}</span>
+                <span aria-hidden="true" class="faq-toggle"><Plus size={20} stroke-width={1.6} /></span>
+              </summary>
+              <div class="faq-answer"><p>{item.answer}</p></div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <aside class="journal-aside" aria-labelledby="journal-related-title">
+        <h2 id="journal-related-title">{page.relatedTitle}</h2>
+        <ul class="journal-related">
+          {page.relatedLinks.map((item) => (
+            <li><a href={relatedHref(item)}>{item.label}</a></li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+
+    <section class="journal-closing" aria-labelledby="journal-closing-title">
+      <img class="journal-closing-icon" src={withBase('/app-icon.png')} width="64" height="64" alt="Recap" loading="lazy" />
+      <h2 id="journal-closing-title" class="journal-closing-title">{aso.subtitle.en}</h2>
+      <div class="journal-closing-cta">
+        <BetaButton locale="en" variant="dark" href={storeHref} />
+      </div>
+    </section>
+  </article>
+</Base>

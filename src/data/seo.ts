@@ -1,3 +1,4 @@
+import { applePhotosYearInReviewCopy, APPLE_PHOTOS_YEAR_IN_REVIEW_PAGE } from './apple-photos-year-in-review';
 import { annualRewindCopy } from './annual-rewind';
 import { faqItems, homeFaqItems, type FaqItem } from './faq';
 import { aso, copy, pricing, site, sitePath, type Locale } from './site';
@@ -5,8 +6,10 @@ import { releases } from './releases';
 
 export const CANONICAL_ORIGIN = 'https://www.recapmoments.app';
 export const HREFLANG = { en: 'en', zh: 'zh-CN', xDefault: 'x-default' } as const;
-export const SITEMAP_LASTMOD = '2026-12-30';
-export const INDEXABLE_PAGES = ['', 'annual-rewind', 'privacy', 'terms', 'credits', 'changelog', 'contact', 'faq'] as const;
+export const SITEMAP_LASTMOD = '2027-01-01';
+export const BILINGUAL_PAGES = ['', 'annual-rewind', 'privacy', 'terms', 'credits', 'changelog', 'contact', 'faq'] as const;
+export const ENGLISH_ONLY_PAGES = [APPLE_PHOTOS_YEAR_IN_REVIEW_PAGE] as const;
+export const INDEXABLE_PAGES = [...BILINGUAL_PAGES, ...ENGLISH_ONLY_PAGES] as const;
 
 export function absoluteUrl(locale: Locale, page = '') {
   return `${site.origin}${sitePath(locale, page)}`;
@@ -20,8 +23,11 @@ export function shareImage(locale: Locale, page = '') {
 }
 
 export function sitemapRoutes() {
-  const pages = INDEXABLE_PAGES.filter((page) => site.legalApproved || !['privacy', 'terms'].includes(page));
-  return pages.flatMap((page) => (['en', 'zh'] as Locale[]).map((locale) => ({ locale, page, loc: absoluteUrl(locale, page) })));
+  const bilingual = BILINGUAL_PAGES.filter((page) => site.legalApproved || !['privacy', 'terms'].includes(page));
+  return [
+    ...bilingual.flatMap((page) => (['en', 'zh'] as Locale[]).map((locale) => ({ locale, page, loc: absoluteUrl(locale, page) }))),
+    ...ENGLISH_ONLY_PAGES.map((page) => ({ locale: 'en' as Locale, page, loc: absoluteUrl('en', page) })),
+  ];
 }
 
 function howToSteps(locale: Locale) {
@@ -45,6 +51,7 @@ function breadcrumbName(locale: Locale, page: string) {
   const t = copy[locale];
   const map: Record<string, string> = {
     'annual-rewind': annualRewindCopy[locale].navLabel,
+    [APPLE_PHOTOS_YEAR_IN_REVIEW_PAGE]: applePhotosYearInReviewCopy.crumbCurrent,
     faq: t.nav.faq,
     changelog: t.updates.title,
     contact: t.contact,
@@ -111,7 +118,7 @@ export function structuredData(locale: Locale, page: string, title: string, desc
     dateModified: SITEMAP_LASTMOD,
     isPartOf: { '@id': websiteId },
     ...(page !== '' ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
-    ...(page === 'annual-rewind' ? {
+    ...(page === 'annual-rewind' || page === APPLE_PHOTOS_YEAR_IN_REVIEW_PAGE ? {
       primaryImageOfPage: shareImage(locale, page),
       mainEntity: { '@id': `${canonical}#article` },
     } : {}),
@@ -122,6 +129,54 @@ export function structuredData(locale: Locale, page: string, title: string, desc
   }
   if (page === 'faq') {
     graph.push(faqPageNode(locale, canonical, faqItems(locale)));
+    return { '@context': 'https://schema.org', '@graph': graph };
+  }
+  if (page === APPLE_PHOTOS_YEAR_IN_REVIEW_PAGE) {
+    const guide = applePhotosYearInReviewCopy;
+    graph.push(
+      {
+        '@type': 'Article',
+        '@id': `${canonical}#article`,
+        url: canonical,
+        headline: guide.heading,
+        description: guide.description,
+        inLanguage,
+        datePublished: guide.meta.publishedDate,
+        dateModified: SITEMAP_LASTMOD,
+        image: shareImage(locale, page),
+        keywords: guide.keywords.join(', '),
+        author: {
+          '@type': 'Person',
+          name: site.developer.name,
+          url: site.developer.url,
+        },
+        publisher: { '@id': organizationId },
+        mainEntityOfPage: { '@id': `${canonical}#webpage` },
+      },
+      {
+        '@type': 'HowTo',
+        '@id': `${canonical}#howto`,
+        name: guide.howToTitle,
+        description: guide.howToLead,
+        inLanguage,
+        step: guide.steps.map((step, index) => ({
+          '@type': 'HowToStep',
+          position: index + 1,
+          name: step.title,
+          text: step.body,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${canonical}#faq`,
+        inLanguage,
+        mainEntity: guide.faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+    );
     return { '@context': 'https://schema.org', '@graph': graph };
   }
   if (page === 'annual-rewind') {

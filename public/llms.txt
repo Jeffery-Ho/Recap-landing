@@ -44,6 +44,7 @@ Full documentation for LLMs: https://www.recapmoments.app/llms-full.txt.
 - [Homepage (EN)](https://www.recapmoments.app/): Overview, scenarios, features, iPhone Duo postures, privacy, pricing, and App Store download steps.
 - [Homepage (ZH)](https://www.recapmoments.app/zh/): 简体中文官网首页。
 - [Recap 2026 / Annual Rewind (EN)](https://www.recapmoments.app/annual-rewind/): How to make Recap 2026 — turn 4–24 photos from your year into a private, on-device slideshow, archive grid, and flash video on iPhone (Free vs Pro comparison & FAQ). Chinese (Recap 2026 年度回顾): https://www.recapmoments.app/zh/annual-rewind/.
+- [Apple Photos year in review (EN)](https://www.recapmoments.app/apple-photos-year-in-review/): Does Apple Photos have a 2026 Year in Review or Wrapped? What Memories and Year view can do natively, and how to make a customizable 2026 photo recap on iPhone with Recap 2026. English-only.
 - [FAQ](https://www.recapmoments.app/faq/): 14 detailed answers on organizing large iPhone libraries, duplicate cleanup, iCloud storage, privacy, On This Day, Annual Rewind, Live Photos, Polaroid frames, and Photo Drift. Chinese: https://www.recapmoments.app/zh/faq/.
 - [Release notes](https://www.recapmoments.app/changelog/): Every Recap build and change list.
 - [Privacy policy](https://www.recapmoments.app/privacy/): On-device processing, permissions, and purchases.

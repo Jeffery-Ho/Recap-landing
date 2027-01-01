@@ -13,7 +13,10 @@ const EN_REWIND_TITLE = 'Recap 2026: Photo Year in Review on iPhone — Annual R
 const ZH_REWIND_TITLE = 'Recap 2026 年度回顾：iPhone 年度照片回顾与快闪视频';
 const EN_REWIND_DESCRIPTION = 'Does Apple Photos do a 2026 year in review? It makes Memories, but no year-end recap. Recap 2026 lets you pick 4 to 24 photos and make a slideshow on iPhone.';
 const ZH_REWIND_DESCRIPTION = '系统「照片」会自动生成回忆，但没有单独的年度回顾。Recap 2026 让你按月份挑 4 至 24 张，在 iPhone 上做成幻灯片和快闪视频。';
-const routes = ['/', '/zh/', '/annual-rewind/', '/zh/annual-rewind/', '/privacy/', '/zh/privacy/', '/terms/', '/zh/terms/', '/credits/', '/zh/credits/', '/changelog/', '/zh/changelog/', '/contact/', '/zh/contact/', '/faq/', '/zh/faq/'];
+const GUIDE_ROUTE = '/apple-photos-year-in-review/';
+const EN_GUIDE_TITLE = 'Does Apple Photos Have a 2026 Year in Review (or Wrapped)?';
+const EN_GUIDE_DESCRIPTION = 'Apple Photos has Memories, not a 2026 Wrapped. See what it can do natively, then make a customizable photo year in review on iPhone with Recap.';
+const routes = ['/', '/zh/', '/annual-rewind/', '/zh/annual-rewind/', '/privacy/', '/zh/privacy/', '/terms/', '/zh/terms/', '/credits/', '/zh/credits/', '/changelog/', '/zh/changelog/', '/contact/', '/zh/contact/', '/faq/', '/zh/faq/', GUIDE_ROUTE];
 const distFile = (urlPath) => join(root, String(urlPath).replace(/^\//, ''));
 const pathFor = (url) => distFile(`${url}index.html`);
 const documents = new Map();
@@ -43,11 +46,15 @@ for (const route of routes) {
   assert.equal(canonical, `${origin}${route}`, `${route}: canonical`);
   assert(!mentionsRetiredV2(canonical), `${route}: canonical must not use /v2/`);
   assert(!mentionsApexHost(canonical), `${route}: canonical must use www`);
-  for (const language of ['en', 'zh-CN', 'x-default']) {
+  const hreflangLanguages = route === GUIDE_ROUTE ? ['en', 'x-default'] : ['en', 'zh-CN', 'x-default'];
+  for (const language of hreflangLanguages) {
     const alternate = nodes.find((node) => attr(node, 'hreflang') === language && attr(node, 'rel') === 'alternate');
     assert(alternate, `${route}: ${language} alternate`);
     assert(!mentionsRetiredV2(attr(alternate, 'href')), `${route}: ${language} hreflang must not use /v2/`);
     assert(!mentionsApexHost(attr(alternate, 'href')), `${route}: ${language} hreflang must use www`);
+  }
+  if (route === GUIDE_ROUTE) {
+    assert(!nodes.some((node) => attr(node, 'hreflang') === 'zh-CN' && attr(node, 'rel') === 'alternate'), `${route}: must not emit a zh-CN hreflang to a missing translation`);
   }
   const ogUrl = attr(nodes.find((node) => attr(node, 'property') === 'og:url'), 'href') ?? attr(nodes.find((node) => attr(node, 'property') === 'og:url'), 'content');
   assert.equal(ogUrl, canonical, `${route}: og:url`);
@@ -66,7 +73,7 @@ for (const route of routes) {
         : route.startsWith('/zh/') ? 'og-home-zh.jpg' : 'og-home.jpg';
   assert.equal(image, `${origin}/${imageFile}`, `${route}: locale share image`);
   const ogType = attr(nodes.find((node) => attr(node, 'property') === 'og:type'), 'content');
-  assert.equal(ogType, route.includes('annual-rewind') ? 'article' : 'website', `${route}: og:type`);
+  assert.equal(ogType, route.includes('annual-rewind') || route === GUIDE_ROUTE ? 'article' : 'website', `${route}: og:type`);
   assert.equal(attr(nodes.find((node) => attr(node, 'name') === 'apple-itunes-app'), 'content'), 'app-id=6806902034', `${route}: Apple Smart App Banner`);
   const rewindNav = route.startsWith('/zh/') ? '/zh/annual-rewind/' : '/annual-rewind/';
   assert(nodes.some((node) => node.tagName === 'a' && attr(node, 'class') === 'header-link' && attr(node, 'href') === rewindNav), `${route}: header nav links to Annual Rewind`);
@@ -166,7 +173,7 @@ assert(!mentionsRetiredV2(notFound), '404 page must not use /v2/');
 const sitemapXml = readFileSync(distFile('sitemap.xml'), 'utf8');
 assert.match(sitemapXml, /<urlset /);
 assert.doesNotMatch(sitemapXml, /<sitemapindex/);
-assert.match(sitemapXml, /<lastmod>2026-12-30<\/lastmod>/);
+assert.match(sitemapXml, /<lastmod>2027-01-01<\/lastmod>/);
 assert.match(sitemapXml, /hreflang="en"/);
 assert.match(sitemapXml, /hreflang="zh-CN"/);
 assert.match(sitemapXml, /hreflang="x-default"/);
@@ -176,6 +183,7 @@ assert.equal([...sitemapXml.matchAll(/<loc>/g)].length, routes.length, `sitemap.
 for (const route of routes) {
   assert(sitemapXml.includes(`${origin}${route}`), `sitemap missing ${route}`);
 }
+assert.doesNotMatch(sitemapXml, /\/zh\/apple-photos-year-in-review\//, 'sitemap must not list a Chinese counterpart for the English-only guide');
 assert.equal(readFileSync(distFile('og-home-preview.jpg')).readUInt16BE(0), 0xffd8, 'og-home-preview.jpg is JPEG');
 assert.equal(readFileSync(distFile('og-home.jpg')).readUInt16BE(0), 0xffd8, 'og-home.jpg is JPEG');
 assert.equal(readFileSync(distFile('og-home-zh.jpg')).readUInt16BE(0), 0xffd8, 'og-home-zh.jpg is JPEG');
@@ -197,7 +205,7 @@ const fontBytes = readFileSync(fontFile).length;
 assert(fontBytes < 80_000, `title font is ${fontBytes} bytes; keep the subset small`);
 assert.equal(fontPreloads(documents.get('/zh/annual-rewind/')).length, 1, 'zh Annual Rewind preloads the title font');
 assert.equal(attr(fontPreloads(documents.get('/zh/annual-rewind/'))[0], 'href'), fontHref, 'zh Annual Rewind preloads the same title font');
-for (const route of ['/', '/privacy/', '/zh/privacy/', '/zh/changelog/', '/annual-rewind/']) {
+for (const route of ['/', '/privacy/', '/zh/privacy/', '/zh/changelog/', '/annual-rewind/', GUIDE_ROUTE]) {
   assert.equal(fontPreloads(documents.get(route)).length, 0, `${route} must not preload the zh title font`);
 }
 const stylesheet = attr(documents.get('/zh/').find((node) => node.tagName === 'link' && attr(node, 'rel') === 'stylesheet'), 'href');
@@ -229,8 +237,10 @@ const llms = readFileSync(distFile('llms.txt'), 'utf8');
 assert.match(llms, /^# Recap$/m);
 assert.match(llms, /https:\/\/www\.recapmoments\.app\//);
 assert.match(llms, /https:\/\/www\.recapmoments\.app\/annual-rewind\//);
+assert.match(llms, /https:\/\/www\.recapmoments\.app\/apple-photos-year-in-review\//);
 assert.match(llms, /https:\/\/www\.recapmoments\.app\/faq\//);
 assert(llmsFull.includes('/annual-rewind/'), 'llms-full.txt links to the Annual Rewind page');
+assert(llmsFull.includes('/apple-photos-year-in-review/'), 'llms-full.txt links to the Apple Photos year in review guide');
 assert(llmsFull.includes('/faq/'), 'llms-full.txt links to the FAQ page');
 assert.doesNotMatch(llms, /polaris-ai\.work|Chrome Web Store|aggregateRating/i);
 
@@ -272,7 +282,7 @@ for (const rewindRoute of ['/annual-rewind/', '/zh/annual-rewind/']) {
   assert.equal(rewindArticle.url, `${origin}${rewindRoute}`, `${rewindRoute}: Article url`);
   assert.match(rewindArticle.headline, /Recap 2026/, `${rewindRoute}: Article headline names Recap 2026`);
   assert.match(rewindArticle.keywords, /Recap 2026/, `${rewindRoute}: Article keywords include Recap 2026`);
-  assert.equal(rewindArticle.dateModified, '2026-12-30', `${rewindRoute}: Article dateModified matches sitemap`);
+  assert.equal(rewindArticle.dateModified, '2027-01-01', `${rewindRoute}: Article dateModified matches sitemap`);
   const rewindPage = rewindGraph.find((node) => node['@type'] === 'WebPage');
   assert.match(rewindPage.name, /Recap 2026/, `${rewindRoute}: WebPage name names Recap 2026`);
   const ogTitle = attr(documents.get(rewindRoute).find((node) => attr(node, 'property') === 'og:title'), 'content');
@@ -312,6 +322,45 @@ assert.match(llmsFull, /Recap 2026/);
 assert.match(llmsFull, /把这一年，做成你的 Recap 2026。/);
 assert.match(llmsFull, /是全年的那一份。/);
 
+const guideHtml = readFileSync(pathFor(GUIDE_ROUTE), 'utf8');
+const guideNodes = documents.get(GUIDE_ROUTE);
+const guideGraph = jsonLd(guideHtml)['@graph'];
+const guideTitle = guideHtml.match(/<title>([^<]*)<\/title>/)[1];
+const guideDescription = attr(guideNodes.find((node) => attr(node, 'name') === 'description'), 'content');
+const guideCanonical = attr(guideNodes.find((node) => attr(node, 'rel') === 'canonical'), 'href');
+assert.equal(guideTitle, EN_GUIDE_TITLE, 'Apple Photos guide title');
+assert.equal(guideDescription, EN_GUIDE_DESCRIPTION, 'Apple Photos guide meta description');
+assert.equal(guideCanonical, `${origin}${GUIDE_ROUTE}`, 'Apple Photos guide canonical');
+assert.match(guideHtml, /<h1 class="journal-title journal-title-inline">[\s\S]*Does Apple Photos have a[\s\S]*2026 Year in Review\?/, 'Apple Photos guide H1');
+assert.match(guideHtml, /No dedicated Wrapped/);
+assert(guideGraph.some((node) => node['@type'] === 'Article' && node.headline === 'Does Apple Photos have a 2026 Year in Review?'), 'Apple Photos guide Article');
+assert(guideGraph.some((node) => node['@type'] === 'HowTo' && node.step.length === 4), 'Apple Photos guide HowTo with 4 steps');
+const guideFaq = guideGraph.find((node) => node['@type'] === 'FAQPage');
+assert(guideFaq && guideFaq.mainEntity.length === 4, 'Apple Photos guide FAQPage with 4 items');
+for (const question of guideFaq.mainEntity) {
+  assert.ok(guideHtml.includes(question.name), `Apple Photos guide visible FAQ ${question.name}`);
+  assert.doesNotMatch(question.acceptedAnswer.text, /<\/?[a-z]/i, 'Apple Photos guide FAQ JSON-LD answers stay plain text');
+  assert.ok(hasFaqAnswer(guideHtml, question.acceptedAnswer.text), `Apple Photos guide answer: ${question.name}`);
+}
+assert(guideGraph.some((node) => node['@type'] === 'BreadcrumbList'), 'Apple Photos guide BreadcrumbList');
+const guideArticle = guideGraph.find((node) => node['@type'] === 'Article');
+assert.equal(guideArticle.url, `${origin}${GUIDE_ROUTE}`);
+assert.equal(guideArticle.description, EN_GUIDE_DESCRIPTION);
+assert.equal(guideArticle.dateModified, '2027-01-01');
+assert.doesNotMatch(guideHtml, /\$1\.99|\/ month|monthly plan/i, 'Apple Photos guide does not mention a monthly plan');
+const guideMain = guideHtml.match(/<main[\s\S]*?<\/main>/)[0];
+assert.match(guideMain, /<a href="\/annual-rewind\/">/, 'Apple Photos guide links to Annual Rewind');
+assert.match(guideMain, /<a href="\/faq\/">/, 'Apple Photos guide links to FAQ');
+const guideCtas = guideNodes.filter((node) => attr(node, 'data-beta-cta') !== undefined);
+assert.equal(guideCtas.length, 3, 'Apple Photos guide: header + page download CTAs');
+for (const cta of guideCtas) {
+  assert.equal(attr(cta, 'href'), expectedRewindStoreUrl, 'Apple Photos guide CTA uses the live App Store event URL');
+}
+const guideZhSwitch = guideNodes.find((node) => node.tagName === 'a' && attr(node, 'hreflang') === 'zh-CN' && attr(node, 'data-language-switch') === 'true');
+assert.equal(attr(guideZhSwitch, 'href'), '/zh/', 'Apple Photos guide Chinese language switch goes to the Chinese homepage, not a 404');
+assert.equal(attr(guideNodes.find((node) => attr(node, 'property') === 'og:description'), 'content'), guideDescription, 'Apple Photos guide og:description matches meta description');
+assert.equal(attr(guideNodes.find((node) => attr(node, 'name') === 'twitter:description'), 'content'), guideDescription, 'Apple Photos guide twitter:description matches meta description');
+
 const homeHtml = readFileSync(pathFor('/'), 'utf8');
 const zhHome = readFileSync(pathFor('/zh/'), 'utf8');
 const mainHtml = (html) => html.match(/<main[\s\S]*?<\/main>/)[0];
@@ -347,12 +396,18 @@ for (const [route, expected] of [['/', 6], ['/zh/', 6], ['/faq/', 14], ['/zh/faq
       const href = attr(link, 'href');
       const url = new URL(href, `${origin}${route}`);
       if (url.pathname === rewindPath) continue;
+      if (url.pathname === GUIDE_ROUTE) {
+        assert.equal(route, '/faq/', `${route} FAQ ${index}: English-only guide is only linked from /faq/`);
+        continue;
+      }
       assert.equal(url.pathname, homePath, `${route} FAQ ${index}: link ${href} must point at the matching homepage or annual-rewind page`);
       assert.ok(faqHomeHashes.has(decodeURIComponent(url.hash.slice(1))), `${route} FAQ ${index}: unexpected hash ${href}`);
     }
   });
 }
 assert.match(faqHtml, /Apple Photos has no separate year-end recap, but it does make Memories automatically/, 'EN FAQ annual-photo-recap opens with the Apple Photos answer');
+assert.match(faqHtml, /<a href="\/apple-photos-year-in-review\/">Apple Photos year in review guide<\/a>/, 'EN FAQ links to the Apple Photos year in review guide');
+assert.doesNotMatch(zhFaqHtml, /apple-photos-year-in-review/, 'zh FAQ does not link the English-only guide');
 assert.match(zhFaqHtml, /系统「照片」没有单独的年度回顾，只有自动生成的「回忆」/, 'zh FAQ annual-photo-recap opens with the Apple Photos answer');
 assert.match(zhFaqHtml, /不一定是你想留下的那几张/, 'zh FAQ annual-photo-recap uses the literary answer');
 assert.match(zhFaqHtml, /不少在线年度总结要你注册账号/, 'zh FAQ year-in-review-privacy uses the literary answer');

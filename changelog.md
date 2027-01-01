@@ -1,5 +1,14 @@
 # Changelog
 
+## 2027-01-01
+
+- 新增英文编辑型指南页 `/apple-photos-year-in-review/`，承接 Apple Photos 有无 2026 Year in Review / Wrapped 以及如何在 iPhone 上自制年度回顾的问答与教程意图，并导流至 `/annual-rewind/` 与 App Store。未改 `/annual-rewind/` 的 title、meta description、H1 与正文，也未改 `/zh/annual-rewind/`。
+  - 开篇直接回答系统「照片」会生成 Memories 与年份浏览，但没有可自定义的 2026 Wrapped / Year in Review recap video；对比系统 Memories、Year view、手动相册幻灯片，并给出 Recap 2026 四步自制流程（4–24 张、全屏幻灯片、档案宫格、可导出快闪视频）。
+  - 英文-only：canonical 自引用；`hreflang` 仅 `en` 与 `x-default`，不输出指向 404 的 `zh-CN`；页脚中文切换到 `/zh/`；sitemap 只收录英文 URL。
+  - JSON-LD：`Article` + `HowTo` + `FAQPage` + `BreadcrumbList`。`/faq/` 的英文年度回顾答案增加指向本指南的上下文内链。
+  - 产品口径仅使用已核实事实：12/1–1/31 且该年至少 4 张带日期照片、免费档 $0 无限导出带水印、Pro Yearly $9.99/年与 Absolute Lifetime $19.99、不提月付、100% 本地处理、iOS 18.6+。
+  - sitemap / JSON-LD `lastmod` 更新为 `2027-01-01`。验证：`npm run check`（0 错误、2 条既有 CircleHelp hint）、`npm run build`（18 页）、`npm run verify`（17 静态路由、606 内部链接；含指南 title/description/canonical、仅 `en`/`x-default` hreflang、Article/HowTo/FAQPage/BreadcrumbList、sitemap 无中文对应 URL、`/faq/` 英文内链、年度回顾 title/H1/description 未改）。浏览器在 `http://127.0.0.1:4321` 点击核对桌面 1280px 指南页 FAQ 展开、Annual Rewind 与 FAQ 内链、App Store 活动 CTA、页脚中文切到 `/zh/`；390px 下无页面横向溢出。
+
 ## 2026-12-30
 
 - 按 Recap 1.0.3 iCloud 云盘回顾草稿同步（commit `8bf2bef`）校正官网隐私与产品口径（`src/data/legal.ts`、`src/data/faq.ts`、`src/data/site.ts`、`src/data/seo.ts`、`public/llms.txt`、`astro.config.mjs`、`scripts/verify-build.mjs`）：
